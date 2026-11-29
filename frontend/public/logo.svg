@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 268 300" width="268" height="300" font-family="Mukta, 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Gurmukhi', 'Noto Sans Gujarati', 'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Tamil', sans-serif" role="img" aria-label="Haq Saathi - हर भाषा, हर आवाज़, हर हक़">
+  <rect x="22" y="128" width="20" height="44" rx="10" fill="#F59E0B"/>
+  <rect x="56" y="112" width="20" height="76" rx="10" fill="#F59E0B"/>
+  <rect x="90" y="96" width="20" height="108" rx="10" fill="#F59E0B"/>
+  <rect x="124" y="90" width="20" height="118" rx="10" fill="#FFFFFF" stroke="#A8A29E" stroke-width="3"/>
+  <rect x="158" y="96" width="20" height="108" rx="10" fill="#166534"/>
+  <rect x="192" y="112" width="20" height="76" rx="10" fill="#166534"/>
+  <rect x="226" y="128" width="20" height="44" rx="10" fill="#166534"/>
+  <g font-weight="700" text-anchor="middle">
+  <text x="32" y="116" font-size="22" fill="#B45309">ह</text>
+  <text x="66" y="100" font-size="22" fill="#B45309">হ</text>
+  <text x="100" y="84" font-size="22" fill="#B45309">ਹ</text>
+  <text x="134" y="78" font-size="26" fill="#1C1917">હ</text>
+  <text x="168" y="84" font-size="22" fill="#166534">హ</text>
+  <text x="202" y="100" font-size="22" fill="#166534">ಹ</text>
+  <text x="236" y="116" font-size="22" fill="#166534">ஹ</text>
+  </g>
+  <text x="134" y="266" text-anchor="middle" font-size="46" font-weight="800" fill="#166534">हक़ साथी</text>
+  <text x="134" y="296" text-anchor="middle" font-size="16" font-weight="600" letter-spacing="5" fill="#44403C">HAQ SAATHI</text>
+  <text x="134" y="326" text-anchor="middle" font-size="17" fill="#57534E">हर भाषा, हर आवाज़, हर हक़</text>
+</svg>

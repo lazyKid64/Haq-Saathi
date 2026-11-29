@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    ports:
+      - '8080:8080'
+    env_file:
+      # Optional: without .env the app runs in demo (mock) mode.
+      - path: .env
+        required: false
+    restart: unless-stopped
