@@ -319,9 +319,10 @@ export function ReadbackStep({
       </main>
 
       {cur.status !== 'editing' && (
-        <div className="sticky bottom-0 border-t border-border bg-white/95 px-4 py-3 backdrop-blur">
+        <div className="sticky bottom-0 border-t border-border bg-white/95 px-3 py-2 backdrop-blur">
           <InputBar
             compact
+            dense
             onSubmit={onSpoken}
             processing={busy}
             idleLabel={t('readback.answer_by_voice')}

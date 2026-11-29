@@ -38,16 +38,16 @@
 }
 @media (min-width: 768px) and (min-height: 620px) {
   .phone-stage {
-    --frame-h: min(868px, calc(100dvh - 48px));
-    --bezel: 12px;
-    --status-h: 30px;
-    --home-h: 20px;
+    --frame-h: min(940px, calc(100dvh - 16px));
+    --bezel: 10px;
+    --status-h: 24px;
+    --home-h: 16px;
     --app-h: calc(var(--frame-h) - 2 * var(--bezel) - var(--status-h) - var(--home-h));
     display: flex;
     min-height: 100dvh;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 8px;
   }
   .phone-device {
     display: block;

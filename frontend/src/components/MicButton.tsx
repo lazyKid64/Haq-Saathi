@@ -12,13 +12,13 @@ export function MicButton({
 }: {
   state: MicState;
   onClick: () => void;
-  size?: 124 | 72;
+  size?: 124 | 72 | 56;
   disabled?: boolean;
 }) {
   const { t } = useI18n();
   const big = size === 124;
-  const halo1 = big ? 160 : 92;
-  const halo2 = big ? 196 : 108;
+  const halo1 = big ? 160 : size === 72 ? 92 : 68;
+  const halo2 = big ? 196 : size === 72 ? 108 : 76;
   const listening = state === 'listening';
   const label = listening ? t('mic.stop') : t('mic.start');
 
@@ -51,9 +51,9 @@ export function MicButton({
         style={{ width: size, height: size }}
       >
         {state === 'processing' ? (
-          <SpinnerIcon size={big ? 52 : 32} />
+          <SpinnerIcon size={big ? 52 : size === 72 ? 32 : 26} />
         ) : (
-          <MicIcon size={big ? 56 : 32} strokeWidth={2.2} />
+          <MicIcon size={big ? 56 : size === 72 ? 32 : 26} strokeWidth={2.2} />
         )}
       </button>
     </div>

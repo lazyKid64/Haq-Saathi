@@ -39,7 +39,7 @@ export function AppHeader({
 
   return (
     <header className={`sticky top-0 z-20 shadow-soft ${bg}`}>
-      <div className="flex min-h-[60px] items-center gap-2 px-3 py-2">
+      <div className="flex min-h-[60px] items-center gap-2 px-3 py-2 framed:min-h-[52px] framed:py-1">
         {onBack && (
           <button
             type="button"
@@ -52,8 +52,18 @@ export function AppHeader({
         )}
         {colored ? (
           <div className="min-w-0 flex-1">
-            <h1 className="break-words text-lg font-extrabold leading-tight">{title}</h1>
-            {subtitle && <p className="break-words text-sm leading-snug opacity-90">{subtitle}</p>}
+            <h1 className="line-clamp-2 break-words text-lg font-extrabold leading-tight framed:text-base">
+              {title}
+            </h1>
+            {/* One line only, so the conversation below keeps the screen. */}
+            {subtitle && (
+              <p
+                className="truncate text-sm leading-snug opacity-90 framed:text-xs"
+                title={subtitle}
+              >
+                {subtitle}
+              </p>
+            )}
           </div>
         ) : (
           <div className="flex min-w-0 flex-1 items-center gap-2">

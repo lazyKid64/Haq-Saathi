@@ -26,6 +26,11 @@ interface InputBarProps {
   compact?: boolean;
   /** Label under the mic while idle. */
   idleLabel?: string;
+  /**
+   * One slim row (mic · status · speak/write · mic settings) for chat screens,
+   * so the conversation above keeps most of the screen.
+   */
+  dense?: boolean;
 }
 
 const ERROR_KEY: Record<CaptureError, string> = {
@@ -46,7 +51,14 @@ const FATAL: CaptureError[] = ['not-allowed', 'audio-capture', 'language-not-sup
  * plain textarea (works with Wispr Flow / any voice keyboard — no interception)
  * + send. After 2 failed voice attempts, switches to keyboard automatically.
  */
-export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel }: InputBarProps) {
+export function InputBar({
+  onSubmit,
+  processing,
+  placeholder,
+  compact,
+  idleLabel,
+  dense,
+}: InputBarProps) {
   const { t, language } = useI18n();
   const voice = useVoice();
   const failuresRef = useRef(0);
@@ -130,6 +142,148 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
 
   const showSttError =
     effectiveMode === 'mic' && stt.status === 'error' && stt.error && !FATAL.includes(stt.error);
+
+  const statusText =
+    micState === 'listening'
+      ? t('speak.listening')
+      : stt.status === 'transcribing'
+        ? t('speak.transcribing')
+        : micState === 'processing'
+          ? t('speak.processing')
+          : (idleLabel ?? t('speak.tap_to_speak'));
+  const sttErrorText =
+    stt.error === 'stt-failed' || stt.error === 'network'
+      ? t(ERROR_KEY[stt.error])
+      : `${t('speak.no_speech')} — ${t('speak.tip_close')}`;
+  const sendButton = (size: string, icon: number) => (
+    <button
+      type="button"
+      onClick={send}
+      disabled={processing || !text.trim()}
+      aria-label={t('common.send')}
+      data-testid="send-button"
+      className={`inline-flex ${size} shrink-0 items-center justify-center rounded-full bg-saffron text-ink shadow-soft disabled:opacity-50`}
+    >
+      {processing ? (
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-ink border-t-transparent" />
+      ) : (
+        <SendIcon size={icon} className="rtl:-scale-x-100" />
+      )}
+    </button>
+  );
+
+  if (dense) {
+    return (
+      <div className="flex w-full flex-col gap-2" data-testid="input-bar" data-mode={effectiveMode}>
+        {!stt.supported && (
+          <InfoNote testId="stt-unavailable">{t('voice.stt_unavailable')}</InfoNote>
+        )}
+        {note && (
+          <InfoNote tone="warning" testId="input-note">
+            {note}
+          </InfoNote>
+        )}
+        {micPanel && (
+          <MicSettings
+            devices={mics.devices}
+            selected={mics.selected}
+            onSelect={mics.setSelected}
+            onRefresh={() => void mics.refresh()}
+            canChoose={stt.serverOk}
+            onClose={() => setMicPanel(false)}
+          />
+        )}
+        {showSttError && <ErrorBanner message={sttErrorText} />}
+        {effectiveMode === 'mic' && (stt.transcript || micState === 'listening') && (
+          <TranscriptCard
+            label={t('speak.transcript_label')}
+            text={stt.transcript}
+            interim={stt.interim}
+          />
+        )}
+
+        <div className="flex w-full items-center gap-2">
+          {effectiveMode === 'mic' ? (
+            <>
+              <MicButton state={micState} onClick={toggleMic} size={56} />
+              <div className="min-w-0 flex-1">
+                <p
+                  className="break-words text-sm font-semibold leading-snug text-ink-2"
+                  aria-live="polite"
+                >
+                  {statusText}
+                </p>
+                {stt.engine === 'server' && micState === 'listening' && (
+                  <LevelMeter level={stt.level} testId="mic-level" />
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <textarea
+                ref={textareaRef}
+                rows={1}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    send();
+                  }
+                }}
+                placeholder={placeholder ?? t('speak.placeholder')}
+                aria-label={placeholder ?? t('speak.placeholder')}
+                data-testid="text-input"
+                disabled={processing}
+                className="min-h-[48px] min-w-0 flex-1 resize-none rounded-2xl border-2 border-green/60 bg-cream px-3 py-2.5 text-base leading-snug text-ink placeholder:text-muted focus:border-green focus:outline-none"
+              />
+              {sendButton('h-12 w-12', 22)}
+            </>
+          )}
+
+          {stt.supported && (
+            <div
+              role="group"
+              className="inline-flex shrink-0 rounded-full bg-stone p-0.5"
+              aria-label={`${t('common.speak')} / ${t('common.write')}`}
+            >
+              {(['mic', 'keyboard'] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  aria-pressed={effectiveMode === m}
+                  aria-label={m === 'mic' ? t('common.speak') : t('common.write')}
+                  title={m === 'mic' ? t('common.speak') : t('common.write')}
+                  data-testid={`mode-${m}`}
+                  onClick={() => {
+                    if (m === 'keyboard' && stt.status === 'listening') stt.reset();
+                    setMode(m);
+                  }}
+                  className={`inline-flex min-h-touch min-w-touch items-center justify-center rounded-full ${
+                    effectiveMode === m ? 'bg-white text-green shadow-soft' : 'text-muted'
+                  }`}
+                >
+                  {m === 'mic' ? <MicIcon size={20} /> : <KeyboardIcon size={20} />}
+                </button>
+              ))}
+            </div>
+          )}
+          {effectiveMode === 'mic' && canRecord() && micState === 'idle' && !micPanel && (
+            <button
+              type="button"
+              data-testid="mic-settings-open"
+              onClick={() => setMicPanel(true)}
+              aria-label={t('mic.settings')}
+              title={t('mic.settings')}
+              className="inline-flex min-h-touch min-w-touch shrink-0 items-center justify-center rounded-full border border-border text-green"
+            >
+              <SettingsIcon />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -256,5 +410,26 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
         </div>
       )}
     </div>
+  );
+}
+
+/** "Microphone settings" (sliders) icon for the slim chat bar. */
+function SettingsIcon() {
+  return (
+    <svg
+      width={20}
+      height={20}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+      <circle cx="16" cy="6" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="18" cy="18" r="2" />
+    </svg>
   );
 }
