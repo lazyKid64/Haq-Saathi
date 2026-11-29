@@ -10,6 +10,9 @@ import { TranscriptCard } from './TranscriptCard';
 
 export type InputMode = 'mic' | 'keyboard';
 
+/** The user's last chosen input mode, kept for the session across steps. */
+let preferredMode: InputMode = 'mic';
+
 interface InputBarProps {
   /** Same callback for speech and typed text. */
   onSubmit: (text: string) => void;
@@ -45,7 +48,11 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
   const failuresRef = useRef(0);
   const [note, setNote] = useState<string | null>(null);
   const [text, setText] = useState('');
-  const [mode, setMode] = useState<InputMode>('mic');
+  const [mode, setModeState] = useState<InputMode>(preferredMode);
+  const setMode = (m: InputMode) => {
+    preferredMode = m;
+    setModeState(m);
+  };
 
   const stt = useSpeechRecognition({
     lang: language.stt,

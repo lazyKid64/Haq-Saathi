@@ -177,9 +177,8 @@ test.describe('voice capability fallbacks', () => {
     await page.goto('/app?lang=hinglish');
     await page.getByTestId('mic-button').click();
     await expect(page.getByTestId('transcript')).toContainText('Main Sunita hoon');
-    // Auto-stops after 2.5s of silence and submits.
-    await expect(page.getByTestId('bubble-user')).toHaveText('Main Sunita hoon', { timeout: 5000 });
-    await expect(page.getByTestId('mic-button')).toHaveAttribute('data-state', 'idle');
+    // Auto-stops after 2.5s of silence, submits, and the flow moves on to a follow-up question.
+    await expect(page.getByTestId('followup')).toBeVisible({ timeout: 8000 });
     expect(problems).toEqual([]);
   });
 });

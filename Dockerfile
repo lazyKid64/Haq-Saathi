@@ -45,6 +45,8 @@ RUN npm ci --omit=dev --workspace server --no-audit --no-fund \
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/server/data server/data
 COPY --from=build /app/frontend/dist frontend/dist
+# Locale JSON is the single source of truth for PDF text too.
+COPY --from=build /app/frontend/src/i18n/locales frontend/src/i18n/locales
 
 USER node
 EXPOSE 8080

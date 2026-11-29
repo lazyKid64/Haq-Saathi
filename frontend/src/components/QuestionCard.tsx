@@ -14,7 +14,10 @@ export function QuestionCard({
   counter?: string;
 }) {
   return (
-    <section className="flex flex-col items-center rounded-card-lg bg-white px-5 py-6 text-center shadow-soft">
+    <section
+      data-testid="question-card"
+      className="flex flex-col items-center rounded-card-lg bg-white px-5 py-6 text-center shadow-soft"
+    >
       {counter && (
         <p className="text-sm font-bold uppercase tracking-wider text-muted">{counter}</p>
       )}

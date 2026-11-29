@@ -1,0 +1,105 @@
+import { useEffect, useState } from 'react';
+import { DocumentList } from '../../components/DocumentList';
+import { ErrorBanner } from '../../components/ErrorBanner';
+import { InfoNote } from '../../components/InfoNote';
+import { CheckIcon, DownloadIcon, SpinnerIcon } from '../../components/icons';
+import { ProgressBar } from '../../components/ProgressBar';
+import { useVoice } from '../../hooks/voiceContext';
+import { useI18n } from '../../i18n/context';
+import { ApiError, downloadPdf, type PdfField } from '../../services/api';
+import type { SchemeInfo } from '../../services/types';
+
+/** Step 5: form ready — documents to carry, PDF download, next scheme. */
+export function DoneStep({
+  scheme,
+  fields,
+  nextScheme,
+  onNext,
+  onStartOver,
+  onDownloaded,
+}: {
+  scheme: SchemeInfo;
+  fields: PdfField[];
+  nextScheme: SchemeInfo | null;
+  onNext: () => void;
+  onStartOver: () => void;
+  onDownloaded?: () => void;
+}) {
+  const { t, lang } = useI18n();
+  const voice = useVoice();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const docs = scheme.documents.map((d) => t(d));
+  const spoken = `${t('done.spoken')} ${docs.join(', ')}.`;
+
+  useEffect(() => {
+    voice.speak(spoken);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per scheme
+  }, [scheme.id]);
+
+  const download = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await downloadPdf({ type: 'application', lang, scheme: scheme.id, fields });
+      onDownloaded?.();
+    } catch (err) {
+      setError(t(err instanceof ApiError ? err.messageKey : 'error.pdf_failed'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="flex flex-1 flex-col" data-testid="done">
+      <ProgressBar current={5} />
+      <div className="flex flex-1 flex-col gap-4 px-4 pb-6">
+        <section className="flex flex-col items-center rounded-card-lg bg-white px-5 py-6 text-center shadow-soft">
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-green text-white">
+            <CheckIcon size={48} strokeWidth={3} />
+          </span>
+          <h2 className="mt-4 break-words text-2xl font-extrabold text-ink">{t('done.title')}</h2>
+          <p className="mt-1 break-words text-base text-ink-2">
+            {t('done.subtitle', { scheme: t(scheme.nameKey), n: fields.length })}
+          </p>
+        </section>
+
+        <DocumentList title={t('done.docs_title')} items={docs} speakText={spoken} />
+
+        {error && (
+          <ErrorBanner message={error} onRetry={download} onDismiss={() => setError(null)} />
+        )}
+
+        <button
+          type="button"
+          onClick={download}
+          disabled={busy}
+          data-testid="download-pdf"
+          className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full bg-green px-6 text-lg font-extrabold text-white shadow-soft hover:bg-green-dark disabled:opacity-70"
+        >
+          {busy ? <SpinnerIcon size={26} /> : <DownloadIcon size={26} />}
+          <span className="break-words">{busy ? t('done.downloading') : t('done.download')}</span>
+        </button>
+
+        {nextScheme && (
+          <button
+            type="button"
+            onClick={onNext}
+            data-testid="next-scheme"
+            className="min-h-[56px] break-words rounded-full border-[2.5px] border-saffron bg-saffron-tint px-6 text-lg font-bold text-saffron-text"
+          >
+            {t('done.next_scheme', { scheme: t(nextScheme.nameKey) })}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={onStartOver}
+          className="mx-auto min-h-touch px-4 text-base font-semibold text-muted underline underline-offset-4"
+        >
+          {t('done.start_over')}
+        </button>
+        <InfoNote>{t('common.disclaimer')}</InfoNote>
+      </div>
+    </main>
+  );
+}

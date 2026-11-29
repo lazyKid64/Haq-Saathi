@@ -62,3 +62,17 @@ export async function findSmallTargets(page: Page): Promise<string[]> {
       ),
   );
 }
+
+/** Extracts all text from a PDF file (whitespace removed, for script-safe matching). */
+export async function pdfText(file: string): Promise<string> {
+  const fs = await import('node:fs');
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(fs.readFileSync(file)) }).promise;
+  let out = '';
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    out += content.items.map((it) => ('str' in it ? it.str : '')).join('');
+  }
+  return out.replace(/\s+/g, '');
+}

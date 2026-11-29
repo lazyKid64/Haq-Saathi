@@ -8,6 +8,7 @@ export function SchemeCard({
   applyLabel,
   onApply,
   note,
+  testId,
 }: {
   icon: string;
   name: string;
@@ -15,6 +16,7 @@ export function SchemeCard({
   applyLabel: string;
   onApply?: () => void;
   note?: string;
+  testId?: string;
 }) {
   return (
     <article
@@ -33,6 +35,7 @@ export function SchemeCard({
         <button
           type="button"
           onClick={onApply}
+          data-testid={testId}
           className="inline-flex min-h-[48px] max-w-[40%] shrink-0 items-center justify-center rounded-full bg-saffron px-4 text-base font-extrabold leading-tight text-ink shadow-soft hover:brightness-95"
         >
           <span className="[overflow-wrap:anywhere]">{applyLabel}</span>

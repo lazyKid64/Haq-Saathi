@@ -5,11 +5,14 @@ import type { AppConfig } from './config';
 import type { LlmProvider } from './llm';
 import { rateLimit } from './middleware/rateLimit';
 import { engineRouter } from './routes/engine';
+import { pdfRouter } from './routes/pdf';
 import { healthRouter } from './routes/health';
 
 export interface AppDeps {
   /** null = mock / rule-based mode. */
   llm?: LlmProvider | null;
+  /** HTML → PDF renderer (injectable for tests). */
+  htmlToPdf?: (html: string) => Promise<Buffer>;
 }
 
 export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
@@ -23,8 +26,12 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   const effective = { ...config, mock: config.mock || !llm };
 
   app.use('/api', healthRouter(effective));
-  app.use('/api', rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin }));
+  // Only expensive endpoints (LLM calls, PDF rendering) are rate-limited per IP;
+  // cheap rule checks are not, so many users behind one Wi-Fi/NAT don't get blocked.
+  const limiter = rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin });
+  app.use(['/api/extract', '/api/normalize-answer', '/api/complaint', '/api/pdf'], limiter);
   app.use('/api', engineRouter(llm));
+  app.use('/api', pdfRouter(config.staticDir, deps.htmlToPdf));
 
   // Unknown API routes → JSON 404 (never fall through to the SPA).
   app.use('/api', (_req, res) => {

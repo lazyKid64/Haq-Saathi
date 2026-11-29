@@ -327,8 +327,14 @@ describe('health + rate limit', () => {
 
   it('returns 429 after the per-minute limit', async () => {
     const app = createApp({ ...loadConfig({ RATE_LIMIT_PER_MIN: '3' }), staticDir: '/x' });
-    for (let i = 0; i < 3; i++) expect((await request(app).get('/api/schemes')).status).toBe(200);
-    const res = await request(app).get('/api/schemes');
+    const post = () =>
+      request(app)
+        .post('/api/normalize-answer')
+        .send({ field: 'age', transcript: '45', lang: 'hi' });
+    for (let i = 0; i < 3; i++) expect((await post()).status).toBe(200);
+    // Cheap endpoints are never limited.
+    for (let i = 0; i < 5; i++) expect((await request(app).get('/api/schemes')).status).toBe(200);
+    const res = await post();
     expect(res.status).toBe(429);
     expect(res.body).toEqual({ error: 'rate_limited' });
   });

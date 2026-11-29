@@ -1,10 +1,12 @@
 import { createApp } from './app';
 import { loadConfig } from './config';
 import { getSchemes } from './eligibility/schemes';
+import { assertLocales } from './lib/locales';
 import { createLlm } from './llm';
 
 const config = loadConfig();
 getSchemes(); // fail fast on invalid schemes.json
+assertLocales(); // …and on missing locale files (PDF text)
 const llm = createLlm(config, process.env.LLM_API_KEY?.trim());
 const app = createApp(config, { llm });
 
