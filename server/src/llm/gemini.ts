@@ -26,7 +26,8 @@ export class GeminiProvider implements LlmProvider {
     try {
       return await this.call(req);
     } catch (err) {
-      if (this.thinkingOff && err instanceof LlmError && /thinking/i.test(err.message)) {
+      // Some models reject thinkingBudget with a generic 400 "invalid argument".
+      if (this.thinkingOff && err instanceof LlmError && /thinking|HTTP 400/i.test(err.message)) {
         this.thinkingOff = false; // model doesn't support thinkingBudget: 0
         return this.call(req);
       }

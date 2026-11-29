@@ -1,0 +1,80 @@
+import type { ReactNode } from 'react';
+import { useI18n } from '../i18n/context';
+import { ArrowBackIcon } from './icons';
+import { LanguageSwitcher } from './LanguageSwitcher';
+
+interface AppHeaderProps {
+  /** Opens the language picker; hides the switcher when omitted. */
+  onLanguage?: () => void;
+  /** Coloured header with title (read-back = green, Shikayat = rust). */
+  variant?: 'default' | 'green' | 'shikayat';
+  title?: string;
+  subtitle?: string;
+  onBack?: () => void;
+  demo?: boolean;
+  /** Extra content under the title row (e.g. a progress strip). */
+  children?: ReactNode;
+}
+
+export function AppHeader({
+  onLanguage,
+  variant = 'default',
+  title,
+  subtitle,
+  onBack,
+  demo,
+  children,
+}: AppHeaderProps) {
+  const { t } = useI18n();
+  const colored = variant !== 'default';
+  const bg =
+    variant === 'green'
+      ? 'bg-green text-white'
+      : variant === 'shikayat'
+        ? 'bg-shikayat text-white'
+        : 'bg-white text-ink';
+
+  return (
+    <header className={`sticky top-0 z-20 shadow-soft ${bg}`}>
+      <div className="flex min-h-[60px] items-center gap-2 px-3 py-2">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label={t('common.back')}
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${colored ? 'hover:bg-white/15' : 'hover:bg-stone'}`}
+          >
+            <ArrowBackIcon />
+          </button>
+        )}
+        {colored ? (
+          <div className="min-w-0 flex-1">
+            <h1 className="break-words text-lg font-extrabold leading-tight">{title}</h1>
+            {subtitle && <p className="break-words text-sm leading-snug opacity-90">{subtitle}</p>}
+          </div>
+        ) : (
+          <div className="flex min-w-0 flex-1 items-center gap-2">
+            <img
+              src="/logo-mark.svg"
+              alt=""
+              width={268}
+              height={176}
+              className="h-9 w-auto shrink-0"
+            />
+            <span className="truncate text-xl font-extrabold text-green">{t('app.name')}</span>
+          </div>
+        )}
+        {demo && (
+          <span
+            data-testid="demo-badge"
+            className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${colored ? 'bg-white/15 text-white' : 'bg-saffron-tint text-saffron-text'}`}
+          >
+            {t('common.demo_mode')}
+          </span>
+        )}
+        {onLanguage && <LanguageSwitcher onOpen={onLanguage} tone={colored ? 'dark' : 'light'} />}
+      </div>
+      {children}
+    </header>
+  );
+}

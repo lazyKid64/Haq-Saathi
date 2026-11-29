@@ -71,6 +71,15 @@ export default {
       minWidth: {
         touch: '44px',
       },
+      keyframes: {
+        halo: {
+          '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+          '50%': { transform: 'scale(0.9)', opacity: '0.5' },
+        },
+      },
+      animation: {
+        halo: 'halo 1.4s ease-in-out infinite',
+      },
     },
   },
   plugins: [],

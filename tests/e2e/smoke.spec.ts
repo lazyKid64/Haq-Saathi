@@ -1,16 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-
-/** Collects console errors/warnings and uncaught page errors. */
-function trackConsole(page: Page): string[] {
-  const problems: string[] = [];
-  page.on('console', (msg) => {
-    if (msg.type() === 'error' || msg.type() === 'warning') {
-      problems.push(`[${msg.type()}] ${msg.text()}`);
-    }
-  });
-  page.on('pageerror', (err) => problems.push(`[pageerror] ${err.message}`));
-  return problems;
-}
+import { expect, test } from '@playwright/test';
+import { findOverflow, trackConsole } from './helpers';
 
 test('health endpoint reports ok', async ({ request }) => {
   const res = await request.get('/api/health');
@@ -25,12 +14,8 @@ for (const route of ['/', '/app', '/metrics']) {
     const problems = trackConsole(page);
     await page.goto(route);
     await page.waitForLoadState('networkidle');
-    await expect(page.locator('h1')).toBeVisible();
-    // No horizontal overflow at 390px.
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-    expect(overflow).toBe(false);
+    await expect(page.locator('h1').first()).toBeVisible();
+    expect(await findOverflow(page)).toEqual([]);
     expect(problems).toEqual([]);
   });
 }

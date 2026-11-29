@@ -1,0 +1,64 @@
+import type { Page } from '@playwright/test';
+
+/** Collects console errors/warnings and uncaught page errors. */
+export function trackConsole(page: Page): string[] {
+  const problems: string[] = [];
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' || msg.type() === 'warning') {
+      problems.push(`[${msg.type()}] ${msg.text()}`);
+    }
+  });
+  page.on('pageerror', (err) => problems.push(`[pageerror] ${err.message}`));
+  return problems;
+}
+
+/**
+ * Finds visible elements whose content overflows horizontally (text clipped or
+ * pushing the layout), plus page-level horizontal scroll.
+ */
+export async function findOverflow(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const out: string[] = [];
+    const doc = document.documentElement;
+    if (doc.scrollWidth > doc.clientWidth + 1) {
+      out.push(`page scrollWidth ${doc.scrollWidth} > ${doc.clientWidth}`);
+    }
+    const vw = doc.clientWidth;
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>('body *'))) {
+      if (el instanceof SVGElement || el.closest('svg')) continue;
+      const style = getComputedStyle(el);
+      if (style.display === 'inline' || style.visibility === 'hidden') continue;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) continue;
+      // Ignore intentionally scrollable regions and truncated pills.
+      if (['auto', 'scroll'].includes(style.overflowX) || style.textOverflow === 'ellipsis')
+        continue;
+      if (el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0) {
+        out.push(
+          `${el.tagName.toLowerCase()}[${el.dataset.testid ?? el.className.toString().slice(0, 40)}] scroll ${el.scrollWidth} > ${el.clientWidth}: "${(el.textContent ?? '').slice(0, 40)}"`,
+        );
+      }
+      if (r.right > vw + 1 || r.left < -1) {
+        out.push(
+          `${el.tagName.toLowerCase()} outside viewport (${Math.round(r.left)}..${Math.round(r.right)} of ${vw}): "${(el.textContent ?? '').slice(0, 40)}"`,
+        );
+      }
+    }
+    return out.slice(0, 15);
+  });
+}
+
+/** Buttons/links smaller than 44×44 (spec: every button ≥ 44px). */
+export async function findSmallTargets(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    Array.from(document.querySelectorAll<HTMLElement>('button, a[href], [role="button"]'))
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && (r.width < 43.5 || r.height < 43.5);
+      })
+      .map(
+        (el) =>
+          `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') ?? el.textContent ?? '').trim().slice(0, 30)}" ${Math.round(el.getBoundingClientRect().width)}×${Math.round(el.getBoundingClientRect().height)}`,
+      ),
+  );
+}
