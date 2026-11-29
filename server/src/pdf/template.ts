@@ -83,6 +83,8 @@ function page(lang: Lang, title: string, body: string, staticDir: string): strin
   footer { margin-top: 14px; border-top: 1px solid #E7E5E4; padding-top: 10px; font-size: 9.5pt; color: #57534E; }
   .ltr { direction: ltr; unicode-bidi: embed; }
   a { color: #166534; word-break: break-all; }
+  .att { break-before: page; page-break-before: always; }
+  .att img { display: block; max-width: 100%; max-height: 235mm; margin: 8px auto 0; object-fit: contain; border: 1px solid #E7E5E4; border-radius: 6px; }
 </style>
 </head>
 <body>
@@ -100,13 +102,15 @@ export interface ApplicationPdfInput {
   scheme: Scheme;
   /** Confirmed fields in form order; values already formatted for display. */
   fields: Array<{ key: ProfileField; value: string }>;
+  /** Validated image data URLs of the user's documents (one page each). */
+  attachments?: Array<{ doc: string; dataUrl: string }>;
   date: Date;
   staticDir: string;
 }
 
 /** "Application details — pre-filled by Haq Saathi". Not presented as an official form. */
 export function renderApplicationHtml(input: ApplicationPdfInput): string {
-  const { lang, scheme, fields, date, staticDir } = input;
+  const { lang, scheme, fields, date, staticDir, attachments = [] } = input;
   const t = (k: string, p?: Record<string, string | number>) => escapeHtml(translate(lang, k, p));
   const rows = fields
     .map((f) => `<tr><td class="k">${t(`field.${f.key}`)}</td><td>${escapeHtml(f.value)}</td></tr>`)
@@ -130,7 +134,15 @@ ${notes}
   <p>${t('pdf.disclaimer')}</p>
   <p>${t('pdf.date')}: <span class="ltr">${date.toISOString().slice(0, 10)}</span></p>
   <p>${t('pdf.source')}: ${sources}</p>
-</footer>`;
+</footer>
+${attachments
+  .map(
+    (a, i) => `<section class="att">
+<h2>${i === 0 ? `${t('pdf.attachments')} — ` : ''}${t(a.doc)}</h2>
+<img src="${escapeHtml(a.dataUrl)}" alt="${t(a.doc)}" />
+</section>`,
+  )
+  .join('\n')}`;
   return page(lang, translate(lang, 'pdf.title'), body, staticDir);
 }
 

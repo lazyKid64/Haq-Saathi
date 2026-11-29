@@ -10,6 +10,9 @@ import { findOverflow, pdfText, trackConsole } from './helpers';
  *   E2E_BASE_URL=http://localhost:8081 npx playwright test flow
  */
 
+const PNG_1PX =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
 const SUNITA = {
   hi: 'मैं सुनीता हूँ, विधवा हूँ, उम्र 45 साल, दो बच्चे हैं, दो बीघा ज़मीन है, बीपीएल कार्ड है, गैस कनेक्शन नहीं है',
   hinglish:
@@ -118,10 +121,34 @@ for (const lang of ['hi', 'hinglish'] as const) {
     await expect(page.getByTestId('done')).toContainText('9/9');
     await expect(page.getByTestId('document-list').locator('li')).toHaveCount(6);
     await page.screenshot({ path: info.outputPath(`done-${lang}.png`), fullPage: true });
+
+    // Optional photo of a document goes into the PDF (Hindi run only).
+    await expect(page.getByTestId('photo-note')).toBeVisible();
+    if (lang === 'hi') {
+      await page.getByTestId('photo-input-doc-death_certificate').setInputFiles({
+        name: 'certificate.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(PNG_1PX, 'base64'),
+      });
+      await expect(page.getByTestId('photo-added-doc-death_certificate')).toBeAttached();
+      await expect(page.getByTestId('photo-remove-doc-death_certificate')).toBeVisible();
+      expect(await findOverflow(page)).toEqual([]);
+    }
+    const pdfReq = page.waitForRequest('**/api/pdf');
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByTestId('download-pdf').click(),
     ]);
+    const sent = (await pdfReq).postDataJSON() as {
+      attachments?: Array<{ doc: string; dataUrl: string }>;
+    };
+    if (lang === 'hi') {
+      expect(sent.attachments).toHaveLength(1);
+      expect(sent.attachments![0].doc).toBe('doc.death_certificate');
+      expect(sent.attachments![0].dataUrl).toMatch(/^data:image\/jpeg;base64,/);
+    } else {
+      expect(sent.attachments).toBeUndefined();
+    }
     expect(download.suggestedFilename()).toMatch(/^HaqSaathi_nsap_widow_\d{4}-\d{2}-\d{2}\.pdf$/);
     const file = info.outputPath(download.suggestedFilename());
     await download.saveAs(file);

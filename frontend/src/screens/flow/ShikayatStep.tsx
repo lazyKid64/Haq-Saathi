@@ -202,7 +202,7 @@ export function ShikayatStep({
   const inputStage = stage === 'listen' || stage === 'district' || stage === 'village';
 
   return (
-    <div className="flex min-h-dvh flex-col" data-testid="shikayat" data-stage={stage}>
+    <div className="flex min-h-[var(--app-h)] flex-col" data-testid="shikayat" data-stage={stage}>
       <AppHeader
         variant="shikayat"
         title={t('shikayat.title')}

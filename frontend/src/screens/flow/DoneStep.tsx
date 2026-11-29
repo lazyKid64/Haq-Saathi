@@ -7,8 +7,12 @@ import { ProgressBar } from '../../components/ProgressBar';
 import { useVoice } from '../../hooks/voiceContext';
 import { ComplaintLink } from '../../components/ComplaintLink';
 import { useI18n } from '../../i18n/context';
+import { photoToJpeg } from '../../lib/image';
 import { ApiError, downloadPdf, type PdfField } from '../../services/api';
 import type { SchemeInfo } from '../../services/types';
+
+/** Not papers you can photograph. */
+const NO_PHOTO = new Set(['doc.mobile_number']);
 
 /** Step 5: form ready — documents to carry, PDF download, next scheme. */
 export function DoneStep({
@@ -33,6 +37,26 @@ export function DoneStep({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const docs = scheme.documents.map((d) => t(d));
+  // Photos live only in this screen's memory; they're sent once, to build the PDF.
+  const [photos, setPhotos] = useState<Record<string, string>>({});
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const photoKeys = scheme.documents.map((d) => (NO_PHOTO.has(d) ? '' : d));
+  const onPick = async (key: string, file: File) => {
+    setPhotoError(null);
+    try {
+      const url = await photoToJpeg(file);
+      setPhotos((p) => ({ ...p, [key]: url }));
+    } catch {
+      setPhotoError(t('doc.photo_failed'));
+    }
+  };
+  const onRemove = (key: string) =>
+    setPhotos((p) => {
+      const next = { ...p };
+      delete next[key];
+      return next;
+    });
+  const needsAadhaar = scheme.documents.some((d) => d.startsWith('doc.aadhaar'));
   const spoken = `${t('done.spoken')} ${docs.join(', ')}.`;
 
   useEffect(() => {
@@ -44,7 +68,16 @@ export function DoneStep({
     setBusy(true);
     setError(null);
     try {
-      await downloadPdf({ type: 'application', lang, scheme: scheme.id, fields });
+      const attachments = scheme.documents
+        .filter((d) => photos[d])
+        .map((d) => ({ doc: d, dataUrl: photos[d] }));
+      await downloadPdf({
+        type: 'application',
+        lang,
+        scheme: scheme.id,
+        fields,
+        ...(attachments.length ? { attachments } : {}),
+      });
       onDownloaded?.();
     } catch (err) {
       setError(t(err instanceof ApiError ? err.messageKey : 'error.pdf_failed'));
@@ -67,7 +100,17 @@ export function DoneStep({
           </p>
         </section>
 
-        <DocumentList title={t('done.docs_title')} items={docs} speakText={spoken} />
+        <DocumentList
+          title={t('done.docs_title')}
+          items={docs}
+          speakText={spoken}
+          attach={{ keys: photoKeys, photos, onPick, onRemove }}
+        />
+        <InfoNote testId="photo-note">
+          {t('doc.photo_note')}
+          {needsAadhaar && <span className="mt-1 block">{t('doc.mask_aadhaar')}</span>}
+        </InfoNote>
+        {photoError && <ErrorBanner message={photoError} onDismiss={() => setPhotoError(null)} />}
 
         {error && (
           <ErrorBanner message={error} onRetry={download} onDismiss={() => setError(null)} />

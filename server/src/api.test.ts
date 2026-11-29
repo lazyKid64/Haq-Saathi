@@ -405,3 +405,58 @@ describe('GeminiProvider', () => {
     });
   });
 });
+
+describe('POST /api/transcribe (backup speech engine)', () => {
+  const audio = Buffer.alloc(4000, 1);
+  it('demo mode → 503 stt_unavailable', async () => {
+    const res = await request(mockApp())
+      .post('/api/transcribe?lang=hi')
+      .set('Content-Type', 'audio/webm')
+      .send(audio);
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ error: 'stt_unavailable' });
+  });
+
+  it('sends the audio to the LLM and returns the transcript', async () => {
+    let seen: { mime?: string; bytes?: number; prompt?: string } = {};
+    const llm: LlmProvider = {
+      name: 'fake',
+      model: 'f',
+      async generate(req) {
+        seen = { mime: req.audio?.mimeType, bytes: req.audio?.data.length, prompt: req.prompt };
+        return '“मैं सुनीता हूँ”';
+      },
+    };
+    const res = await request(llmApp(llm))
+      .post('/api/transcribe?lang=hi')
+      .set('Content-Type', 'audio/webm;codecs=opus')
+      .send(audio);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ transcript: 'मैं सुनीता हूँ' });
+    expect(seen).toMatchObject({ mime: 'audio/webm', bytes: 4000 });
+    expect(seen.prompt).toContain('Devanagari');
+  });
+
+  it.each([
+    ['?lang=klingon', 'audio/webm', audio],
+    ['?lang=hi', 'text/plain', audio],
+    ['?lang=hi', 'audio/webm', Buffer.alloc(10)],
+  ])('rejects bad input %s %s', async (q, type, body) => {
+    const res = await request(llmApp(fakeLlm([])))
+      .post(`/api/transcribe${q}`)
+      .set('Content-Type', type)
+      .send(body);
+    expect(res.status).toBe(400);
+  });
+
+  it('LLM failure → friendly 503', async () => {
+    const res = await request(
+      llmApp(fakeLlm([new LlmError('llm_timeout', 't'), new LlmError('llm_timeout', 't')])),
+    )
+      .post('/api/transcribe?lang=ta')
+      .set('Content-Type', 'audio/ogg')
+      .send(audio);
+    expect(res.status).toBe(503);
+    expect(res.body).toEqual({ error: 'stt_failed' });
+  });
+});

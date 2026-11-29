@@ -113,7 +113,13 @@ export function useSpeechRecognition({
       setStatus('error');
       return;
     }
-    recRef.current?.abort();
+    // Detach the previous attempt before cancelling it, so its late "end" event
+    // can't reset this new attempt (it used to report "nothing heard" mid-sentence).
+    const prev = recRef.current;
+    if (prev) {
+      prev.onstart = prev.onresult = prev.onerror = prev.onend = null;
+      prev.abort();
+    }
     finalRef.current = '';
     interimRef.current = '';
     heardRef.current = false;
@@ -129,11 +135,13 @@ export function useSpeechRecognition({
     rec.maxAlternatives = 1;
 
     rec.onstart = () => {
+      if (recRef.current !== rec) return;
       setStatus('listening');
       onStartRef.current?.();
       arm(noSpeechMs, 'no-speech');
     };
     rec.onresult = (e) => {
+      if (recRef.current !== rec) return;
       let fin = '';
       let inter = '';
       for (let i = 0; i < e.results.length; i++) {
@@ -151,11 +159,13 @@ export function useSpeechRecognition({
       }
     };
     rec.onerror = (e) => {
+      if (recRef.current !== rec) return;
       // 'aborted' happens on our own abort(); not a user-facing error.
       if (e.error === 'aborted') return;
       errorRef.current = mapError(e.error);
     };
     rec.onend = () => {
+      if (recRef.current !== rec) return;
       clearTimer();
       recRef.current = null;
       const text = [finalRef.current, interimRef.current].filter(Boolean).join(' ').trim();

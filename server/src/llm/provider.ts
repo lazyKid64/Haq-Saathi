@@ -9,6 +9,8 @@ export interface LlmRequest {
   prompt: string;
   /** Ask the model for strict JSON output. */
   json?: boolean;
+  /** Optional audio sent alongside the prompt (speech-to-text). */
+  audio?: { data: Buffer; mimeType: string };
   timeoutMs?: number;
 }
 

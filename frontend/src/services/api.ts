@@ -54,6 +54,43 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
   return (await res.json()) as HealthResponse;
 }
 
+let healthOnce: Promise<HealthResponse | null> | null = null;
+/** /api/health fetched once per page load (null if unreachable). */
+export function getHealthOnce(): Promise<HealthResponse | null> {
+  healthOnce ??= getHealth().catch(() => {
+    healthOnce = null; // retry next time
+    return null;
+  });
+  return healthOnce;
+}
+
+/**
+ * Backup speech engine: send one recorded answer to the server to be written as
+ * text. Not stored. Throws ApiError (error.stt_failed when the AI couldn't do it).
+ */
+export async function transcribe(
+  audio: Blob,
+  lang: LangCode,
+  signal?: AbortSignal,
+): Promise<string> {
+  let res: Response;
+  try {
+    res = await fetch(`/api/transcribe?lang=${encodeURIComponent(lang)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': audio.type || 'audio/webm' },
+      body: audio,
+      signal,
+    });
+  } catch (err) {
+    if ((err as Error)?.name === 'AbortError') throw err;
+    throw new ApiError('error.network');
+  }
+  if (res.status === 429) throw new ApiError('error.rate_limited');
+  if (!res.ok) throw new ApiError('voice.stt_failed');
+  const body = (await res.json()) as { transcript?: string };
+  return (body.transcript ?? '').trim();
+}
+
 export function extract(
   transcript: string,
   lang: LangCode,
@@ -95,7 +132,14 @@ export interface PdfField {
 /** Requests a PDF and triggers a browser download. Returns the file name. */
 export async function downloadPdf(
   body:
-    | { type: 'application'; lang: LangCode; scheme: string; fields: PdfField[] }
+    | {
+        type: 'application';
+        lang: LangCode;
+        scheme: string;
+        fields: PdfField[];
+        /** Optional document photos (JPEG data URLs) — used for this PDF only. */
+        attachments?: Array<{ doc: string; dataUrl: string }>;
+      }
     | { type: 'complaint'; lang: LangCode; letterLocal: string; letterEnglish?: string },
 ): Promise<string> {
   const res = await call('/api/pdf', {

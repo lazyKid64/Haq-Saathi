@@ -38,7 +38,24 @@ export class GeminiProvider implements LlmProvider {
   private async call(req: LlmRequest): Promise<string> {
     const body = {
       systemInstruction: { parts: [{ text: req.system }] },
-      contents: [{ role: 'user', parts: [{ text: req.prompt }] }],
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: req.prompt },
+            ...(req.audio
+              ? [
+                  {
+                    inlineData: {
+                      mimeType: req.audio.mimeType,
+                      data: req.audio.data.toString('base64'),
+                    },
+                  },
+                ]
+              : []),
+          ],
+        },
+      ],
       generationConfig: {
         temperature: 0,
         ...(req.json ? { responseMimeType: 'application/json' } : {}),

@@ -9,6 +9,7 @@ import { engineRouter } from './routes/engine';
 import { pdfRouter } from './routes/pdf';
 import { healthRouter } from './routes/health';
 import { shikayatRouter } from './routes/shikayat';
+import { transcribeRouter } from './routes/transcribe';
 import { MetricsStore } from './metrics/store';
 
 export interface AppDeps {
@@ -26,6 +27,8 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   // gzip text responses (JS, CSS, JSON, SVG): ~3× smaller on slow rural networks.
   // Already-compressed files (fonts, PNGs) and PDFs are left alone by its filter.
   app.use(compression({ threshold: 1024 }));
+  // Application PDFs may carry document photos (validated in the route); everything else stays small.
+  app.use('/api/pdf', express.json({ limit: '12mb' }));
   app.use(express.json({ limit: '256kb' }));
 
   const llm = deps.llm ?? null;
@@ -36,12 +39,16 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   // Only expensive endpoints (LLM calls, PDF rendering) are rate-limited per IP;
   // cheap rule checks are not, so many users behind one Wi-Fi/NAT don't get blocked.
   const limiter = rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin });
-  app.use(['/api/extract', '/api/normalize-answer', '/api/complaint', '/api/pdf'], limiter);
+  app.use(
+    ['/api/extract', '/api/normalize-answer', '/api/complaint', '/api/pdf', '/api/transcribe'],
+    limiter,
+  );
   app.use('/api/metrics/event', rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin * 5 }));
   const metrics = deps.metrics ?? new MetricsStore();
   app.use('/api', engineRouter(llm, metrics));
   app.use('/api', pdfRouter(config.staticDir, deps.htmlToPdf, metrics));
   app.use('/api', shikayatRouter(llm, metrics));
+  app.use('/api', transcribeRouter(llm));
 
   // Unknown API routes → JSON 404 (never fall through to the SPA).
   app.use('/api', (_req, res) => {

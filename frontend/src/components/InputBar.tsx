@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSpeechRecognition, type SttError } from '../hooks/useSpeechRecognition';
+import { useMicDevices } from '../hooks/useMicDevices';
+import { useVoiceCapture, type CaptureError } from '../hooks/useVoiceCapture';
+import { canRecord } from '../lib/recorder';
 import { useVoice } from '../hooks/voiceContext';
 import { useI18n } from '../i18n/context';
 import { ErrorBanner } from './ErrorBanner';
 import { InfoNote } from './InfoNote';
 import { KeyboardIcon, MicIcon, SendIcon } from './icons';
 import { MicButton, type MicState } from './MicButton';
+import { LevelMeter, MicSettings } from './MicSettings';
 import { TranscriptCard } from './TranscriptCard';
 
 export type InputMode = 'mic' | 'keyboard';
@@ -25,17 +28,18 @@ interface InputBarProps {
   idleLabel?: string;
 }
 
-const ERROR_KEY: Record<SttError, string> = {
+const ERROR_KEY: Record<CaptureError, string> = {
   'no-speech': 'speak.no_speech',
   'audio-capture': 'voice.audio_capture',
   'not-allowed': 'voice.mic_denied',
   network: 'voice.network',
   'language-not-supported': 'voice.lang_unsupported',
   unknown: 'speak.no_speech',
+  'stt-failed': 'voice.stt_failed',
 };
 
 /** Errors that mean voice can't work here at all → switch to keyboard at once. */
-const FATAL: SttError[] = ['not-allowed', 'audio-capture', 'language-not-supported'];
+const FATAL: CaptureError[] = ['not-allowed', 'audio-capture', 'language-not-supported'];
 
 /**
  * Mic ⇄ keyboard input. Mic mode: giant mic + live transcript. Keyboard mode:
@@ -55,8 +59,17 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
     setModeState(m);
   };
 
-  const stt = useSpeechRecognition({
-    lang: language.stt,
+  const mics = useMicDevices();
+  const [micPanel, setMicPanel] = useState(false);
+  const stt = useVoiceCapture({
+    lang: language.code,
+    sttLang: language.stt,
+    deviceId: mics.selected,
+    onSwitched: () => {
+      setNote(t('voice.switched_server'));
+      // Carry straight on with the backup engine (it is active on the next render).
+      window.setTimeout(() => sttRef.current?.start(), 0);
+    },
     onStart: () => {
       startedRef.current = Date.now();
       voice.cancel();
@@ -80,6 +93,8 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
     },
   });
 
+  const sttRef = useRef(stt);
+  sttRef.current = stt;
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const effectiveMode: InputMode = stt.supported ? mode : 'keyboard';
 
@@ -88,18 +103,20 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
       textareaRef.current?.focus({ preventScroll: true });
   }, [effectiveMode, mode]);
 
-  const micState: MicState = processing
-    ? 'processing'
-    : stt.status === 'listening'
-      ? 'listening'
-      : stt.status === 'error'
-        ? 'error'
-        : 'idle';
+  const micState: MicState =
+    processing || stt.status === 'transcribing'
+      ? 'processing'
+      : stt.status === 'listening'
+        ? 'listening'
+        : stt.status === 'error'
+          ? 'error'
+          : 'idle';
 
   const toggleMic = () => {
     if (stt.status === 'listening') stt.stop();
-    else {
+    else if (stt.status !== 'transcribing') {
       setNote(null);
+      setMicPanel(false);
       stt.start();
     }
   };
@@ -160,12 +177,46 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
           <p className="text-center text-base font-semibold text-ink-2" aria-live="polite">
             {micState === 'listening'
               ? t('speak.listening')
-              : micState === 'processing'
-                ? t('speak.processing')
-                : (idleLabel ?? t('speak.tap_to_speak'))}
+              : stt.status === 'transcribing'
+                ? t('speak.transcribing')
+                : micState === 'processing'
+                  ? t('speak.processing')
+                  : (idleLabel ?? t('speak.tap_to_speak'))}
           </p>
+          {stt.engine === 'server' && micState === 'listening' && (
+            <div className="w-full max-w-[240px]">
+              <LevelMeter level={stt.level} testId="mic-level" />
+            </div>
+          )}
+          {canRecord() && micState === 'idle' && !micPanel && (
+            <button
+              type="button"
+              data-testid="mic-settings-open"
+              onClick={() => setMicPanel(true)}
+              className="inline-flex min-h-touch items-center gap-2 rounded-full px-4 text-sm font-semibold text-green underline underline-offset-2"
+            >
+              <MicIcon size={16} />
+              {t('mic.settings')}
+            </button>
+          )}
+          {micPanel && (
+            <MicSettings
+              devices={mics.devices}
+              selected={mics.selected}
+              onSelect={mics.setSelected}
+              onRefresh={() => void mics.refresh()}
+              canChoose={stt.serverOk}
+              onClose={() => setMicPanel(false)}
+            />
+          )}
           {showSttError && (
-            <ErrorBanner message={`${t('speak.no_speech')} — ${t('speak.tip_close')}`} />
+            <ErrorBanner
+              message={
+                stt.error === 'stt-failed' || stt.error === 'network'
+                  ? t(ERROR_KEY[stt.error])
+                  : `${t('speak.no_speech')} — ${t('speak.tip_close')}`
+              }
+            />
           )}
           {(stt.transcript || micState === 'listening') && (
             <TranscriptCard

@@ -24,15 +24,15 @@
 
 ## What it does
 
-| | |
-|---|---|
-| 🗣️ **Speak (or type)** | Tell it about yourself in any of 14 languages — code-mixed speech like Hinglish is fine. Typing works too (including voice keyboards such as Wispr Flow). |
-| ❓ **Only the questions that matter** | It asks one question at a time, only for facts needed to decide a scheme — by voice, with big Yes/No buttons. |
-| ✅ **Eligibility for 4 schemes** | PM-KISAN, Widow Pension (NSAP-IGNWPS), PM Ujjwala (LPG), PMAY-Gramin. Rules live in one JSON file. |
-| 🔁 **Read-back** | Every pre-filled field is read aloud and confirmed. Anything the app isn't sure about is read back as “I heard ‘…’ — is that right?”. Say “no” and only that field is re-recorded; after two tries you can type it. |
-| 📄 **PDF + papers to carry** | A pre-filled *application details* PDF (clearly **not** an official form) in your language, plus the list of documents to take to the office. |
-| 📣 **Shikayat** | Speak a complaint — get a formal letter in your language **and** English, with placeholders (never invented details) for anything you didn't say. |
-| 📊 **/metrics** | Anonymous counters for the research angle (see below). |
+|                                       |                                                                                                                                                                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🗣️ **Speak (or type)**                | Tell it about yourself in any of 14 languages — code-mixed speech like Hinglish is fine. Typing works too (including voice keyboards such as Wispr Flow).                                                           |
+| ❓ **Only the questions that matter** | It asks one question at a time, only for facts needed to decide a scheme — by voice, with big Yes/No buttons.                                                                                                       |
+| ✅ **Eligibility for 4 schemes**      | PM-KISAN, Widow Pension (NSAP-IGNWPS), PM Ujjwala (LPG), PMAY-Gramin. Rules live in one JSON file.                                                                                                                  |
+| 🔁 **Read-back**                      | Every pre-filled field is read aloud and confirmed. Anything the app isn't sure about is read back as “I heard ‘…’ — is that right?”. Say “no” and only that field is re-recorded; after two tries you can type it. |
+| 📄 **PDF + papers to carry**          | A pre-filled _application details_ PDF (clearly **not** an official form) in your language, plus the list of documents to take to the office.                                                                       |
+| 📣 **Shikayat**                       | Speak a complaint — get a formal letter in your language **and** English, with placeholders (never invented details) for anything you didn't say.                                                                   |
+| 📊 **/metrics**                       | Anonymous counters for the research angle (see below).                                                                                                                                                              |
 
 ### Languages (14)
 
@@ -64,7 +64,7 @@ flowchart LR
 
 - **Frontend:** React 18 · TypeScript · Vite · Tailwind · self-hosted Mukta + Noto fonts (per-script subsets). **Backend:** Express · TypeScript · zod validation. One Docker service serves both.
 - **LLM** is used only to (a) extract the profile as JSON, (b) normalize one spoken answer when the rules can't, (c) draft the complaint letter. Deterministic code goes first: Hindi/Hinglish number words (“saade teen” → 3.5, “dedh lakh” → 150000), dialect words (“bewa” → widow, “mitti ka ghar” → kaccha), digits in every Indic script.
-- **Eligibility** is a pure function over `server/data/schemes.json`. *Adding a scheme is a data change, not a code change.*
+- **Eligibility** is a pure function over `server/data/schemes.json`. _Adding a scheme is a data change, not a code change._
 
 ## Run it
 
@@ -79,16 +79,22 @@ Open **http://localhost:8080** (landing page) or **http://localhost:8080/app** (
 
 ### With or without an API key
 
-| | What works |
-|---|---|
-| **No key (demo mode)** — `LLM_API_KEY` empty or `MOCK_LLM=true` | Everything runs. A rule-based extractor handles the scripted demo sentences in **Hindi, Hinglish and English**; complaint letters use templates around your own words. A “Demo mode” badge is shown. |
-| **With a key** — `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, `LLM_API_KEY=…` | Full multilingual understanding in all 14 languages and AI-drafted complaint letters. If the AI is slow or fails, the app falls back to the rules automatically. |
+|                                                                                            | What works                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **No key (demo mode)** — `LLM_API_KEY` empty or `MOCK_LLM=true`                            | Everything runs. A rule-based extractor handles the scripted demo sentences in **Hindi, Hinglish and English**; complaint letters use templates around your own words. A “Demo mode” badge is shown. |
+| **With a key** — `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, `LLM_API_KEY=…` | Full multilingual understanding in all 14 languages and AI-drafted complaint letters. If the AI is slow or fails, the app falls back to the rules automatically.                                     |
 
 > Free Gemini keys have small **daily request limits** per model. For a live event, use a paid key or keep a spare.
 
 ### Microphone on a phone
 
 Browsers only allow the microphone on **HTTPS or `localhost`**. To test on an Android phone with your laptop's server: connect by USB, open `chrome://inspect/#devices` on the laptop, add port forwarding `8080 → localhost:8080`, then open `http://localhost:8080/app` on the phone. (Or use an HTTPS deployment/tunnel.) See [`docs/MANUAL_VOICE_TEST.md`](docs/MANUAL_VOICE_TEST.md).
+
+### Microphones: laptop, phone, earbuds, headset
+
+Tap **Microphone** under the mic button to see every microphone the browser can use, pick one, and check it with a live level bar. Chrome's built-in speech engine always uses the system **default** mic, so when you pick a specific one the app records from it directly and Gemini writes down what you said (needs an AI key). On a phone, connected Bluetooth earbuds usually become the default mic automatically.
+
+On laptops the app is shown inside a portrait phone frame; on phones it is full-screen.
 
 ### Development
 
@@ -102,25 +108,27 @@ npm run build && npx playwright install chromium && npx playwright test   # end-
 
 ## Privacy & data flow — stated honestly
 
-- **No login. No database.** Your answers live only in your browser tab's memory and disappear when you close it. Only your chosen *language code* is saved on your device.
+- **No login. No database.** Your answers live only in your browser tab's memory and disappear when you close it. Only your chosen _language code_ (and, if you pick one, your _microphone's device id_) is saved on your device.
 - **Our server stores nothing** about you. `/metrics` keeps only anonymous counts (e.g. “3 fields corrected”) in memory; it rejects any event containing names or text.
 - **But your words do leave your phone:**
   - **Speech recognition** is done by your browser. In Chrome, audio is sent to **Google's speech service** to be turned into text.
+  - **Backup voice engine:** if you choose a specific microphone (earbuds, headset…), or the browser's speech service fails or doesn't support your language, the app records your answer and sends the **audio** to our server, which passes it to **Gemini** to write it as text. It isn't stored. (Off in demo mode.)
+  - **Document photos** you add are shrunk on your phone (location data removed) and sent to our server **only to build your PDF**. They are not saved.
   - **Text you speak or type** is sent to our server and, when an AI key is configured, to the **LLM provider (Google Gemini)** to understand it and to draft complaint letters. Google's free tier may use prompts to improve its products.
   - **Text-to-speech** uses voices installed on your phone.
   - **Fonts are served by our own server** (no Google Fonts or other third-party requests just to display text).
-- That is why the app says *“We don't save your information”* — and never *“your data stays on your phone”*.
+- That is why the app says _“We don't save your information”_ — and never _“your data stays on your phone”_.
 
 ## Scheme sources
 
 Every scheme fact carries a source and a verification flag in [`server/data/schemes.json`](server/data/schemes.json). Last checked 2026-11-29.
 
-| Scheme | Source | Eligibility | Benefit | Documents |
-|---|---|---|---|---|
-| PM-KISAN | [pmkisan.gov.in](https://pmkisan.gov.in/) | ⚠️ unverified (site unreachable) | ⚠️ unverified | ⚠️ unverified |
-| Widow Pension (NSAP-IGNWPS) | [nsap.nic.in](https://nsap.nic.in/) | ⚠️ unverified (site unreachable) | ⚠️ unverified | ⚠️ unverified |
-| PM Ujjwala Yojana | [pmuy.gov.in](https://www.pmuy.gov.in/) | ✅ verified (proxy: BPL/ration card for “poor household”) | ✅ verified | ✅ verified |
-| PMAY-Gramin | [pmayg.dord.gov.in](https://pmayg.dord.gov.in/) | ✅ verified (partial) | ⚠️ unverified | ⚠️ unverified |
+| Scheme                      | Source                                          | Eligibility                                               | Benefit       | Documents     |
+| --------------------------- | ----------------------------------------------- | --------------------------------------------------------- | ------------- | ------------- |
+| PM-KISAN                    | [pmkisan.gov.in](https://pmkisan.gov.in/)       | ⚠️ unverified (site unreachable)                          | ⚠️ unverified | ⚠️ unverified |
+| Widow Pension (NSAP-IGNWPS) | [nsap.nic.in](https://nsap.nic.in/)             | ⚠️ unverified (site unreachable)                          | ⚠️ unverified | ⚠️ unverified |
+| PM Ujjwala Yojana           | [pmuy.gov.in](https://www.pmuy.gov.in/)         | ✅ verified (proxy: BPL/ration card for “poor household”) | ✅ verified   | ✅ verified   |
+| PMAY-Gramin                 | [pmayg.dord.gov.in](https://pmayg.dord.gov.in/) | ✅ verified (partial)                                     | ⚠️ unverified | ⚠️ unverified |
 
 Eligibility shown in the app is **indicative**; the final decision is always made by the government office.
 
@@ -134,7 +142,7 @@ Eligibility shown in the app is **indicative**; the final decision is always mad
 
 ## Research angle
 
-Does reading every field back aloud catch errors before they reach the office? `/metrics` records — anonymously — how many fields people **confirmed** versus **corrected** during read-back (the correction rate is the error rate *before* read-back), how many follow-up questions were needed, and the median time from first utterance to PDF.
+Does reading every field back aloud catch errors before they reach the office? `/metrics` records — anonymously — how many fields people **confirmed** versus **corrected** during read-back (the correction rate is the error rate _before_ read-back), how many follow-up questions were needed, and the median time from first utterance to PDF.
 
 ## Tests
 

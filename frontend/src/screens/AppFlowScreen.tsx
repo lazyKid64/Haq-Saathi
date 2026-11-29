@@ -301,7 +301,7 @@ export default function AppFlowScreen() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col">
+    <div className="mx-auto flex min-h-[var(--app-h)] max-w-[480px] flex-col">
       <AppHeader
         demo={health?.mock}
         onLanguage={step === 'language' ? undefined : openLanguage}

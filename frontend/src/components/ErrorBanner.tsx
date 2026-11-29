@@ -50,7 +50,7 @@ export function Toast({ message }: { message: string }) {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto w-fit max-w-[90vw] rounded-full bg-ink px-5 py-3 text-center font-semibold text-white shadow-lg"
+      className="pointer-events-none fixed inset-x-0 bottom-6 z-50 mx-auto w-fit max-w-[min(90vw,360px)] rounded-full bg-ink px-5 py-3 text-center font-semibold text-white shadow-lg"
     >
       {message}
     </div>
