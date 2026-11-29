@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "ஹக் சாத்தி",
   "app.tagline": "ஒவ்வொரு மொழி, ஒவ்வொரு குரல், ஒவ்வொரு உரிமை",
   "common.replay": "மீண்டும் கேளுங்கள்",
@@ -208,5 +210,15 @@
   "pdf.details": "உங்கள் தகவல்கள்",
   "pdf.date": "தேதி",
   "pdf.source": "அதிகாரப்பூர்வ ஆதாரம்",
-  "pdf.complaint_title": "புகார் கடிதம்"
+  "pdf.complaint_title": "புகார் கடிதம்",
+  "letter.to": "பெறுநர்,\nவட்டார வளர்ச்சி அலுவலர் (BDO)\nவட்டார / வட்டாட்சியர் அலுவலகம்",
+  "letter.subject": "பொருள்: புகார் மற்றும் நடவடிக்கைக்கான கோரிக்கை",
+  "letter.greeting": "மதிப்பிற்குரிய ஐயா/அம்மா,",
+  "letter.intro": "நான், {name}, கிராமம் {village}, மாவட்டம் {district}-இல் வசிப்பவர். கீழ்க்கண்ட பிரச்சனையை உங்கள் கவனத்திற்குக் கொண்டு வருகிறேன்:",
+  "letter.request": "தயவுசெய்து இதைப் பரிசீலித்து விரைவில் நடவடிக்கை எடுக்கவும். நன்றியுடன் இருப்பேன்.",
+  "letter.closing": "தங்கள் உண்மையுள்ள,",
+  "letter.name_placeholder": "[பெயர்]",
+  "letter.date": "தேதி: {date}",
+  "letter.original_note": "(மேலே உள்ள புகார் விண்ணப்பதாரரின் சொந்த வார்த்தைகளில், {language}-இல் உள்ளது.)",
+  "shikayat.letter_ready": "கடிதம் தயார்"
 }

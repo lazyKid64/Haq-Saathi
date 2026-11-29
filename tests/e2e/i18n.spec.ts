@@ -26,7 +26,8 @@ test.describe('LanguagePicker (§14 Phase 3)', () => {
       await page.goto('/app');
       await page.getByTestId('language-switcher').click();
       await expect(page.getByTestId('language-grid')).toBeVisible();
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('load');
+      await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => document.fonts.ready);
 
       await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ur' ? 'rtl' : 'ltr');
@@ -67,7 +68,8 @@ test.describe('component gallery in all 14 languages', () => {
       const problems = trackConsole(page);
       await page.goto(`/dev/components?lang=${lang}`);
       await expect(page.getByTestId('gallery')).toBeVisible();
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('load');
+      await page.evaluate(() => document.fonts.ready);
       await page.evaluate(() => document.fonts.ready);
       // Locale loaded (not the English fallback) — except for English itself.
       if (lang !== 'en')

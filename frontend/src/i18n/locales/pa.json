@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "ਹੱਕ ਸਾਥੀ",
   "app.tagline": "ਹਰ ਭਾਸ਼ਾ, ਹਰ ਆਵਾਜ਼, ਹਰ ਹੱਕ",
   "common.replay": "ਦੁਬਾਰਾ ਸੁਣੋ",
@@ -208,5 +210,15 @@
   "pdf.details": "ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ",
   "pdf.date": "ਤਾਰੀਖ਼",
   "pdf.source": "ਸਰਕਾਰੀ ਸਰੋਤ",
-  "pdf.complaint_title": "ਸ਼ਿਕਾਇਤ ਪੱਤਰ"
+  "pdf.complaint_title": "ਸ਼ਿਕਾਇਤ ਪੱਤਰ",
+  "letter.to": "ਸੇਵਾ ਵਿਖੇ,\nਬਲਾਕ ਵਿਕਾਸ ਅਤੇ ਪੰਚਾਇਤ ਅਫ਼ਸਰ (BDPO)\nਬਲਾਕ / ਤਹਿਸੀਲ ਦਫ਼ਤਰ",
+  "letter.subject": "ਵਿਸ਼ਾ: ਸ਼ਿਕਾਇਤ ਅਤੇ ਕਾਰਵਾਈ ਲਈ ਬੇਨਤੀ",
+  "letter.greeting": "ਸਤਿਕਾਰਯੋਗ ਸ੍ਰੀਮਾਨ ਜੀ/ਸ੍ਰੀਮਤੀ ਜੀ,",
+  "letter.intro": "ਮੈਂ, {name}, ਪਿੰਡ {village}, ਜ਼ਿਲ੍ਹਾ {district} ਤੋਂ ਹਾਂ। ਮੇਰੀ ਸਮੱਸਿਆ ਇਹ ਹੈ:",
+  "letter.request": "ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਮਾਮਲੇ ਦੀ ਜਾਂਚ ਕਰਕੇ ਜਲਦੀ ਕਾਰਵਾਈ ਕਰੋ। ਧੰਨਵਾਦ।",
+  "letter.closing": "ਬੇਨਤੀ ਕਰਤਾ,",
+  "letter.name_placeholder": "[ਨਾਂ]",
+  "letter.date": "ਤਾਰੀਖ਼: {date}",
+  "letter.original_note": "(ਉੱਪਰਲੀ ਸ਼ਿਕਾਇਤ ਬਿਨੈਕਾਰ ਦੇ ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, {language} ਵਿੱਚ ਹੈ।)",
+  "shikayat.letter_ready": "ਚਿੱਠੀ ਤਿਆਰ"
 }

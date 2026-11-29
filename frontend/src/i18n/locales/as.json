@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "হক সাথী",
   "app.tagline": "প্ৰতিটো ভাষা, প্ৰতিটো কণ্ঠ, প্ৰতিটো অধিকাৰ",
   "common.replay": "আকৌ শুনক",
@@ -208,5 +210,15 @@
   "pdf.details": "আপোনাৰ তথ্য",
   "pdf.date": "তাৰিখ",
   "pdf.source": "চৰকাৰী উৎস",
-  "pdf.complaint_title": "অভিযোগ পত্ৰ"
+  "pdf.complaint_title": "অভিযোগ পত্ৰ",
+  "letter.to": "প্ৰতি,\nউন্নয়ন খণ্ড বিষয়া (BDO)\nউন্নয়ন খণ্ড / চক্ৰ কাৰ্যালয়",
+  "letter.subject": "বিষয়: অভিযোগ আৰু ব্যৱস্থা গ্ৰহণৰ আবেদন",
+  "letter.greeting": "মাননীয় মহোদয়/মহোদয়া,",
+  "letter.intro": "মই, {name}, গাঁও {village}, জিলা {district}ৰ বাসিন্দা। তলৰ সমস্যাটোলৈ আপোনাৰ দৃষ্টি আকৰ্ষণ কৰিছোঁ:",
+  "letter.request": "অনুগ্ৰহ কৰি বিষয়টো চাই সোনকালে ব্যৱস্থা লওক। মই কৃতজ্ঞ থাকিম।",
+  "letter.closing": "বিনীত,",
+  "letter.name_placeholder": "[নাম]",
+  "letter.date": "তাৰিখ: {date}",
+  "letter.original_note": "(ওপৰৰ অভিযোগটো আবেদনকাৰীৰ নিজৰ ভাষাত, {language}ত আছে।)",
+  "shikayat.letter_ready": "চিঠি সাজু"
 }

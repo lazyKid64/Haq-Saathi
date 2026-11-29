@@ -116,3 +116,41 @@ export async function downloadPdf(
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
   return name;
 }
+
+export interface ComplaintResult {
+  letterLocal: string;
+  letterEnglish: string;
+  summaryLocal: string;
+  source: 'llm' | 'rules';
+}
+
+export function draftComplaint(body: {
+  transcript: string;
+  lang: LangCode;
+  profile?: { name?: string | null };
+  district?: string;
+  village?: string;
+}): Promise<ComplaintResult> {
+  return postJson('/api/complaint', body);
+}
+
+export interface MetricsSnapshot {
+  since: string;
+  sessionsStarted: number;
+  languages: Record<string, number>;
+  extractions: number;
+  fieldsExtracted: number;
+  followupsAsked: number;
+  fieldsConfirmed: number;
+  fieldsCorrected: number;
+  correctionRate: number | null;
+  medianMsFirstUtteranceToPdf: number | null;
+  timeToPdfSamples: number;
+  pdfsGenerated: number;
+  complaintsDrafted: number;
+}
+
+export async function getMetrics(): Promise<MetricsSnapshot> {
+  const res = await call('/api/metrics', { cache: 'no-store' });
+  return (await res.json()) as MetricsSnapshot;
+}

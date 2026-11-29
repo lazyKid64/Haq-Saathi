@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { checkEligibility } from '../eligibility/engine';
 import { getSchemes } from '../eligibility/schemes';
 import type { LlmProvider } from '../llm';
+import type { MetricsStore } from '../metrics/store';
 import { completeProfile, LangSchema, PartialProfileSchema, PROFILE_FIELDS } from '../profile';
 import { extractProfile } from '../services/extract';
 import { normalizeAnswer } from '../services/normalizeAnswer';
@@ -29,14 +30,17 @@ function invalid(res: Response) {
 }
 
 /** /api/extract, /api/normalize-answer, /api/eligibility, /api/schemes */
-export function engineRouter(llm: LlmProvider | null): Router {
+export function engineRouter(llm: LlmProvider | null, metrics?: MetricsStore): Router {
   const router = Router();
 
   router.post('/extract', async (req: Request, res: Response, next) => {
     const body = ExtractBody.safeParse(req.body);
     if (!body.success) return invalid(res);
     try {
-      res.json(await extractProfile(body.data, llm));
+      const result = await extractProfile(body.data, llm);
+      // Count only how many fields were found — never which values.
+      metrics?.extracted(Object.keys(result.confidence).length);
+      res.json(result);
     } catch (err) {
       next(err);
     }

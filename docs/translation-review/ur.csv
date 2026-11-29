@@ -187,7 +187,7 @@ HIGH,readback.unsure,"I heard “{heard}”. Is that right?","मैंने �
 ,error.llm_unavailable,"The helper is busy. Using simple mode.","सहायक अभी व्यस्त है। सरल तरीका चल रहा है।","مددگار ابھی مصروف ہے۔ آسان طریقہ چل رہا ہے۔",,
 ,shikayat.title,"File a complaint","शिकायत दर्ज करें","شکایت درج کریں",,
 ,shikayat.subtitle,"Speak about your problem, we'll write the letter","अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे","اپنی پریشانی بولیں، خط ہم لکھیں گے",,
-,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","کیا پریشانی ہے؟ بولیں، میں سن رہی ہوں۔",,
+HIGH,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","کیا پریشانی ہے؟ بولیں، میں سن رہی ہوں۔",,
 ,shikayat.example,"Example: My pension hasn't come for three months","जैसे: तीन महीने से पेंशन नहीं आई","جیسے: تین مہینے سے پنشن نہیں آئی",,
 ,shikayat.voice_note,"Voice note","वॉइस नोट","وائس نوٹ",,
 ,shikayat.drafting,"Writing your letter…","आपकी चिट्ठी लिख रहे हैं…","آپ کا خط لکھ رہے ہیں…",,
@@ -208,3 +208,19 @@ HIGH,pdf.disclaimer,"The final decision is made by the government office. Take t
 ,pdf.date,"Date","तारीख़","تاریخ",,
 ,pdf.source,"Official source","आधिकारिक स्रोत","سرکاری ذریعہ",,
 ,pdf.complaint_title,"Complaint letter","शिकायत पत्र","شکایت نامہ",,
+HIGH,letter.to,"To,
+The Block Development Officer (BDO)
+Block / Tehsil Office","सेवा में,
+खंड विकास अधिकारी (BDO)
+ब्लॉक / तहसील कार्यालय","بخدمت،
+بلاک ڈیولپمنٹ آفیسر (BDO)
+بلاک / تحصیل دفتر",,
+,letter.subject,"Subject: Complaint and request for action","विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना","موضوع: شکایت اور کارروائی کی درخواست",,
+,letter.greeting,"Respected Sir/Madam,","आदरणीय महोदय/महोदया,","محترم جناب/محترمہ،",,
+HIGH,letter.intro,"I, {name}, resident of village {village}, district {district}, request your attention to the following problem:","मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:","میں، {name}، گاؤں {village}، ضلع {district} سے ہوں۔ میرا مسئلہ یہ ہے:",,
+HIGH,letter.request,"Kindly look into this matter and take action at the earliest. I will be grateful.","कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।","براہ کرم اس معاملے کی جانچ کرکے جلد از جلد کارروائی کریں۔ شکریہ۔",,
+HIGH,letter.closing,"Yours faithfully,","भवदीय,","العارض،",,
+,letter.name_placeholder,"[Name]","[नाम]","[نام]",,
+,letter.date,"Date: {date}","दिनांक: {date}","تاریخ: {date}",,
+,letter.original_note,"(The complaint above is in the applicant's own words, in {language}.)","(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)","(اوپر کی شکایت درخواست دہندہ کے اپنے الفاظ میں، {language} میں ہے۔)",,
+,shikayat.letter_ready,"Letter ready","चिट्ठी तैयार","خط تیار",,

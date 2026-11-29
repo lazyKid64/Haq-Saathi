@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "હક સાથી",
   "app.tagline": "દરેક ભાષા, દરેક અવાજ, દરેક હક",
   "common.replay": "ફરી સાંભળો",
@@ -208,5 +210,15 @@
   "pdf.details": "તમારી માહિતી",
   "pdf.date": "તારીખ",
   "pdf.source": "સત્તાવાર સ્ત્રોત",
-  "pdf.complaint_title": "ફરિયાદ પત્ર"
+  "pdf.complaint_title": "ફરિયાદ પત્ર",
+  "letter.to": "પ્રતિ,\nતાલુકા વિકાસ અધિકારી (TDO/BDO)\nતાલુકા / મામલતદાર કચેરી",
+  "letter.subject": "વિષય: ફરિયાદ અને કાર્યવાહી માટે વિનંતી",
+  "letter.greeting": "માનનીય સાહેબ/બહેન,",
+  "letter.intro": "હું, {name}, ગામ {village}, જિલ્લો {district}થી છું. મારી તકલીફ આ પ્રમાણે છે:",
+  "letter.request": "મહેરબાની કરી આ બાબતની તપાસ કરી વહેલી તકે કાર્યવાહી કરશો. આભાર.",
+  "letter.closing": "લિ.,",
+  "letter.name_placeholder": "[નામ]",
+  "letter.date": "તારીખ: {date}",
+  "letter.original_note": "(ઉપરની ફરિયાદ અરજદારના પોતાના શબ્દોમાં, {language}માં છે.)",
+  "shikayat.letter_ready": "પત્ર તૈયાર"
 }

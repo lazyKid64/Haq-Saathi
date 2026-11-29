@@ -10,6 +10,7 @@ import { useI18n } from '../../i18n/context';
 import { FIELD_ICON } from '../../lib/fieldIcons';
 import { detectYesNo, isShortAnswer } from '../../lib/yesno';
 import { ApiError, normalizeAnswer } from '../../services/api';
+import { track } from '../../services/metrics';
 import { ENUM_CHOICES, FIELD_KIND, type FieldValue, type Profile } from '../../services/types';
 import type { Question } from '../../state/followup';
 
@@ -57,6 +58,7 @@ export function FollowupStep({
 
   useEffect(() => {
     voice.speak(text);
+    track({ type: 'followup_asked' });
     setError(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- speak once per question
   }, [text]);

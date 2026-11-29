@@ -13,7 +13,8 @@ for (const route of ['/', '/app', '/metrics']) {
   test(`${route} loads with zero console errors`, async ({ page }) => {
     const problems = trackConsole(page);
     await page.goto(route);
-    await page.waitForLoadState('networkidle');
+    await page.waitForLoadState('load');
+    await page.evaluate(() => document.fonts.ready);
     await expect(page.locator('h1').first()).toBeVisible();
     expect(await findOverflow(page)).toEqual([]);
     expect(problems).toEqual([]);

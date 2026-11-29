@@ -212,5 +212,15 @@
   "pdf.details": "तुमची माहिती",
   "pdf.date": "दिनांक",
   "pdf.source": "अधिकृत स्रोत",
-  "pdf.complaint_title": "तक्रार पत्र"
+  "pdf.complaint_title": "तक्रार पत्र",
+  "letter.to": "प्रति,\nगट विकास अधिकारी (BDO)\nतालुका / तहसील कार्यालय",
+  "letter.subject": "विषय: तक्रार व कारवाईसाठी विनंती",
+  "letter.greeting": "आदरणीय महोदय/महोदया,",
+  "letter.intro": "मी, {name}, गाव {village}, जिल्हा {district} येथून आहे. माझी समस्या पुढीलप्रमाणे आहे:",
+  "letter.request": "कृपया या प्रकरणाची चौकशी करून लवकरात लवकर कारवाई करावी. धन्यवाद.",
+  "letter.closing": "कळावे,",
+  "letter.name_placeholder": "[नाव]",
+  "letter.date": "दिनांक: {date}",
+  "letter.original_note": "(वरील तक्रार अर्जदाराच्या स्वतःच्या शब्दांत, {language} मध्ये आहे.)",
+  "shikayat.letter_ready": "पत्र तयार"
 }

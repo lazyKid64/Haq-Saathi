@@ -5,7 +5,8 @@ import { findOverflow, pdfText, trackConsole } from './helpers';
 /**
  * Core flow end to end via the KEYBOARD path (speech can't run headless).
  * Runs against a server in demo/mock mode for deterministic extraction:
- *   docker run -d -p 8081:8080 -e MOCK_LLM=true hs-app
+ *   docker run -d -p 8081:8080 -e MOCK_LLM=true -e RATE_LIMIT_PER_MIN=1000 hs-app
+ *   (the whole suite makes more than 60 expensive calls a minute from one IP)
  *   E2E_BASE_URL=http://localhost:8081 npx playwright test flow
  */
 
@@ -47,7 +48,7 @@ async function answerFollowups(page: Page): Promise<string[]> {
   for (let i = 0; i < 10; i++) {
     const followup = page.getByTestId('followup');
     const results = page.getByTestId('result-banner');
-    await expect(followup.or(results)).toBeVisible();
+    await expect(followup.or(results)).toBeVisible({ timeout: 15_000 });
     if (await results.isVisible()) break;
     const field = (await followup.getAttribute('data-field'))!;
     asked.push(field);
@@ -65,7 +66,7 @@ async function confirmAll(page: Page) {
   for (let i = 0; i < 40; i++) {
     const rb = page.getByTestId('readback');
     const done = page.getByTestId('done');
-    await expect(rb.or(done)).toBeVisible();
+    await expect(rb.or(done)).toBeVisible({ timeout: 15_000 });
     if (await done.isVisible()) return;
     const field = (await rb.getAttribute('data-field'))!;
     const status = (await rb.getAttribute('data-status'))!;

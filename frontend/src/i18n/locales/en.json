@@ -1,9 +1,9 @@
 {
-  "_meta": { "status": "source" },
-
+  "_meta": {
+    "status": "source"
+  },
   "app.name": "Haq Saathi",
   "app.tagline": "Every language, every voice, every right",
-
   "common.replay": "Listen again",
   "common.yes": "Yes",
   "common.no": "No",
@@ -24,14 +24,12 @@
   "common.complaint": "File a complaint",
   "common.question_of": "Question {current} / {total}",
   "common.step_of": "Step {current} of {total}",
-
   "lang.title": "Choose your language",
   "lang.subtitle": "Tap or say its name",
   "lang.voice_hint": "Or just say: “Tamil”, “বাংলা”, “मराठी”…",
   "lang.not_caught": "Didn't catch that. Please tap your language.",
   "lang.listening": "Listening…",
   "lang.say_language": "Say your language",
-
   "speak.title": "Namaste! Tell us about yourself",
   "speak.subtitle": "Who you are, family, land, work — speak in your own language.",
   "speak.prompt": "Namaste! Tell me about yourself — family, land and work.",
@@ -44,10 +42,8 @@
   "speak.switched_keyboard": "Voice isn't working well. You can type instead.",
   "speak.placeholder": "Write about yourself here…",
   "speak.example": "Example: My name is Sunita, I am a widow, 45 years old…",
-
   "mic.start": "Start speaking",
   "mic.stop": "Stop listening",
-
   "voice.stt_unavailable": "Speaking isn't available in this browser. Please type.",
   "voice.tts_unavailable": "Voice isn't available for this language on your phone. Please read the text.",
   "voice.mic_denied": "The microphone is blocked. Allow it in browser settings, or type instead.",
@@ -56,7 +52,6 @@
   "voice.lang_unsupported": "Speaking in this language isn't supported here. Please type.",
   "voice.yes_words": "yes|yeah|correct|right|ok",
   "voice.no_words": "no|wrong|not",
-
   "followup.hint": "Say yes or no, or tap below",
   "followup.hint_value": "Speak your answer, or type it",
   "followup.name": "What is your name?",
@@ -83,7 +78,6 @@
   "followup.is_govt_employee": "Does anyone in your family have a government job?",
   "followup.conflict.marital_status": "I heard two different things. Are you a widow?",
   "followup.conflict.generic": "I heard two different answers. Please tell me again.",
-
   "field.name": "Name",
   "field.age": "Age",
   "field.gender": "Gender",
@@ -108,7 +102,6 @@
   "field.house_type": "House",
   "field.is_income_tax_payer": "Pays income tax",
   "field.is_govt_employee": "Government job in family",
-
   "value.yes": "Yes",
   "value.no": "No",
   "value.unknown": "Not known",
@@ -134,7 +127,6 @@
   "unit.guntha": "guntha",
   "unit.kanal": "kanal",
   "unit.cent": "cent",
-
   "results.banner_title": "schemes you are eligible for",
   "results.banner_sub": "{name} ji, let's apply one by one",
   "results.banner_sub_noname": "Let's apply one by one",
@@ -145,7 +137,6 @@
   "results.none_title": "We couldn't find a scheme yet",
   "results.none_body": "Your nearest CSC or Gram Panchayat can help you. You can also file a complaint here.",
   "results.none_spoken": "We couldn't find a scheme yet. Your Panchayat or CSC can help.",
-
   "scheme.pm_kisan.name": "PM-KISAN",
   "scheme.pm_kisan.benefit": "₹6,000 a year, in 3 instalments of ₹2,000",
   "scheme.nsap_widow.name": "Widow Pension",
@@ -154,12 +145,10 @@
   "scheme.pmuy.benefit": "Gas connection without deposit; first refill and stove free",
   "scheme.pmay_g.name": "PM Awaas (Gramin)",
   "scheme.pmay_g.benefit": "₹1.20 lakh (₹1.30 lakh in hilly areas) to build a pucca house",
-
   "note.pm_kisan.other_exclusions": "Some other exclusions may apply.",
   "note.nsap_widow.state_topup": "The state may add more to this amount.",
   "note.pmuy.poor_household": "The gas agency checks that the household is poor.",
   "note.pmay_g.survey_list": "Selection is from the government survey list; the office will confirm.",
-
   "doc.aadhaar": "Aadhaar card",
   "doc.aadhaar_family": "Aadhaar of applicant and adult family members",
   "doc.bank_passbook": "Bank passbook",
@@ -173,7 +162,6 @@
   "doc.ration_card": "Ration card",
   "doc.deprivation_declaration": "Poor household declaration form",
   "doc.job_card": "MGNREGA job card (if you have one)",
-
   "readback.title": "{scheme} · Form check",
   "readback.subtitle": "Listen to each detail and confirm",
   "readback.counter": "{current} / {total}",
@@ -186,7 +174,6 @@
   "readback.type_it": "Please type it here.",
   "readback.answer_by_voice": "Answer by speaking",
   "readback.confirmed": "Confirmed",
-
   "done.title": "Your form is ready!",
   "done.subtitle": "{scheme} · {n}/{n} details confirmed",
   "done.spoken": "Your form is ready. Take these papers to the office.",
@@ -195,14 +182,12 @@
   "done.downloading": "Making your PDF…",
   "done.next_scheme": "Next scheme: {scheme}",
   "done.start_over": "Start again",
-
   "error.generic": "Something went wrong. Please try again.",
   "error.network": "No internet connection. Please try again.",
   "error.rate_limited": "Too many tries. Please wait a minute.",
   "error.invalid_input": "I couldn't understand that. Please try again.",
   "error.pdf_failed": "Couldn't make the PDF. Please try again.",
   "error.llm_unavailable": "The helper is busy. Using simple mode.",
-
   "shikayat.title": "File a complaint",
   "shikayat.subtitle": "Speak about your problem, we'll write the letter",
   "shikayat.prompt": "What is the problem? Speak, I'm listening.",
@@ -218,7 +203,6 @@
   "shikayat.spoken_ready": "Your complaint letter is ready.",
   "shikayat.placeholder_district": "[District]",
   "shikayat.placeholder_village": "[Village]",
-
   "pdf.title": "Application details — pre-filled by Haq Saathi",
   "pdf.not_official": "This is not an official government form.",
   "pdf.disclaimer": "The final decision is made by the government office. Take these details to your Gram Panchayat, CSC or scheme office.",
@@ -226,5 +210,15 @@
   "pdf.details": "Your details",
   "pdf.date": "Date",
   "pdf.source": "Official source",
-  "pdf.complaint_title": "Complaint letter"
+  "pdf.complaint_title": "Complaint letter",
+  "letter.to": "To,\nThe Block Development Officer (BDO)\nBlock / Tehsil Office",
+  "letter.subject": "Subject: Complaint and request for action",
+  "letter.greeting": "Respected Sir/Madam,",
+  "letter.intro": "I, {name}, resident of village {village}, district {district}, request your attention to the following problem:",
+  "letter.request": "Kindly look into this matter and take action at the earliest. I will be grateful.",
+  "letter.closing": "Yours faithfully,",
+  "letter.name_placeholder": "[Name]",
+  "letter.date": "Date: {date}",
+  "letter.original_note": "(The complaint above is in the applicant's own words, in {language}.)",
+  "shikayat.letter_ready": "Letter ready"
 }

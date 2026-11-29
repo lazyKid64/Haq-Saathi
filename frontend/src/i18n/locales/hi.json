@@ -1,9 +1,9 @@
 {
-  "_meta": { "status": "source" },
-
+  "_meta": {
+    "status": "source"
+  },
   "app.name": "हक़ साथी",
   "app.tagline": "हर भाषा, हर आवाज़, हर हक़",
-
   "common.replay": "दोबारा सुनें",
   "common.yes": "हाँ",
   "common.no": "नहीं",
@@ -24,14 +24,12 @@
   "common.complaint": "शिकायत दर्ज करें",
   "common.question_of": "सवाल {current} / {total}",
   "common.step_of": "चरण {current} / {total}",
-
   "lang.title": "अपनी भाषा चुनें",
   "lang.subtitle": "दबाइए या भाषा का नाम बोलिए",
   "lang.voice_hint": "या बस बोलिए: “Tamil”, “বাংলা”, “मराठी”…",
   "lang.not_caught": "समझ नहीं आया। कृपया अपनी भाषा दबाइए।",
   "lang.listening": "सुन रही हूँ…",
   "lang.say_language": "अपनी भाषा बोलिए",
-
   "speak.title": "नमस्ते! अपने बारे में बोलिए",
   "speak.subtitle": "आप कौन हैं, परिवार, ज़मीन, काम — सब अपनी भाषा में बोलिए।",
   "speak.prompt": "नमस्ते! अपने बारे में बोलिए — आप कौन हैं, परिवार, ज़मीन, काम।",
@@ -44,10 +42,8 @@
   "speak.switched_keyboard": "आवाज़ ठीक से नहीं आ रही। आप लिखकर भी बता सकते हैं।",
   "speak.placeholder": "यहाँ अपने बारे में लिखिए…",
   "speak.example": "जैसे: मैं सुनीता हूँ, विधवा हूँ, उम्र 45 साल…",
-
   "mic.start": "बोलना शुरू करें",
   "mic.stop": "सुनना बंद करें",
-
   "voice.stt_unavailable": "इस ब्राउज़र में बोलकर लिखना उपलब्ध नहीं है। कृपया लिखिए।",
   "voice.tts_unavailable": "आपके फ़ोन पर इस भाषा की आवाज़ उपलब्ध नहीं है। कृपया लिखा हुआ पढ़िए।",
   "voice.mic_denied": "माइक बंद है। ब्राउज़र सेटिंग में माइक की इजाज़त दें, या लिखिए।",
@@ -56,7 +52,6 @@
   "voice.lang_unsupported": "यहाँ इस भाषा में बोलना उपलब्ध नहीं है। कृपया लिखिए।",
   "voice.yes_words": "हाँ|हां|जी|जी हाँ|सही|ठीक है|बिल्कुल|haan|ha|ji|yes",
   "voice.no_words": "नहीं|नही|ना|गलत|nahi|na|no",
-
   "followup.hint": "हाँ या नहीं बोलिए, या नीचे दबाइए",
   "followup.hint_value": "जवाब बोलिए, या लिखिए",
   "followup.name": "आपका नाम क्या है?",
@@ -83,7 +78,6 @@
   "followup.is_govt_employee": "क्या परिवार में किसी की सरकारी नौकरी है?",
   "followup.conflict.marital_status": "मैंने दो अलग बातें सुनीं। क्या आप विधवा हैं?",
   "followup.conflict.generic": "मैंने दो अलग जवाब सुने। कृपया फिर से बताइए।",
-
   "field.name": "नाम",
   "field.age": "उम्र",
   "field.gender": "लिंग",
@@ -108,7 +102,6 @@
   "field.house_type": "घर",
   "field.is_income_tax_payer": "इनकम टैक्स भरते हैं",
   "field.is_govt_employee": "परिवार में सरकारी नौकरी",
-
   "value.yes": "हाँ",
   "value.no": "नहीं",
   "value.unknown": "पता नहीं",
@@ -134,7 +127,6 @@
   "unit.guntha": "गुंठा",
   "unit.kanal": "कनाल",
   "unit.cent": "सेंट",
-
   "results.banner_title": "योजनाओं के लिए आप योग्य हैं",
   "results.banner_sub": "{name} जी, एक-एक करके आवेदन करते हैं",
   "results.banner_sub_noname": "एक-एक करके आवेदन करते हैं",
@@ -145,7 +137,6 @@
   "results.none_title": "अभी कोई योजना पक्की नहीं हो पाई",
   "results.none_body": "पास के CSC या ग्राम पंचायत में जाइए, वे मदद करेंगे। आप यहाँ शिकायत भी दर्ज कर सकते हैं।",
   "results.none_spoken": "अभी कोई योजना पक्की नहीं हुई। पंचायत या CSC मदद करेंगे।",
-
   "scheme.pm_kisan.name": "पीएम-किसान",
   "scheme.pm_kisan.benefit": "साल में ₹6,000, ₹2,000 की 3 किस्तों में",
   "scheme.nsap_widow.name": "विधवा पेंशन",
@@ -154,12 +145,10 @@
   "scheme.pmuy.benefit": "बिना जमा राशि के गैस कनेक्शन; पहला सिलेंडर और चूल्हा मुफ़्त",
   "scheme.pmay_g.name": "पीएम आवास (ग्रामीण)",
   "scheme.pmay_g.benefit": "पक्का घर बनाने के लिए ₹1.20 लाख (पहाड़ी इलाकों में ₹1.30 लाख)",
-
   "note.pm_kisan.other_exclusions": "कुछ और शर्तें भी लागू हो सकती हैं।",
   "note.nsap_widow.state_topup": "राज्य इस रकम में और जोड़ सकता है।",
   "note.pmuy.poor_household": "गैस एजेंसी जाँचेगी कि परिवार गरीब है।",
   "note.pmay_g.survey_list": "चयन सरकारी सर्वे सूची से होता है; दफ़्तर पक्का करेगा।",
-
   "doc.aadhaar": "आधार कार्ड",
   "doc.aadhaar_family": "आवेदक और परिवार के बड़े सदस्यों का आधार",
   "doc.bank_passbook": "बैंक पासबुक",
@@ -173,7 +162,6 @@
   "doc.ration_card": "राशन कार्ड",
   "doc.deprivation_declaration": "गरीब परिवार घोषणा पत्र",
   "doc.job_card": "मनरेगा जॉब कार्ड (अगर हो)",
-
   "readback.title": "{scheme} · फ़ॉर्म जाँच",
   "readback.subtitle": "हर जानकारी सुनकर पक्की करें",
   "readback.counter": "{current} / {total}",
@@ -186,7 +174,6 @@
   "readback.type_it": "कृपया यहाँ लिखिए।",
   "readback.answer_by_voice": "बोलकर जवाब दें",
   "readback.confirmed": "पक्का",
-
   "done.title": "आपका फ़ॉर्म तैयार है!",
   "done.subtitle": "{scheme} · {n}/{n} जानकारी पक्की",
   "done.spoken": "आपका फ़ॉर्म तैयार है। ये काग़ज़ दफ़्तर ले जाएँ।",
@@ -195,14 +182,12 @@
   "done.downloading": "PDF बन रहा है…",
   "done.next_scheme": "अगली योजना: {scheme}",
   "done.start_over": "फिर से शुरू करें",
-
   "error.generic": "कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें।",
   "error.network": "इंटरनेट नहीं है। कृपया फिर से कोशिश करें।",
   "error.rate_limited": "बहुत बार कोशिश हुई। एक मिनट रुकिए।",
   "error.invalid_input": "बात समझ नहीं आई। कृपया फिर से बोलिए।",
   "error.pdf_failed": "PDF नहीं बन पाया। कृपया फिर से कोशिश करें।",
   "error.llm_unavailable": "सहायक अभी व्यस्त है। सरल तरीका चल रहा है।",
-
   "shikayat.title": "शिकायत दर्ज करें",
   "shikayat.subtitle": "अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे",
   "shikayat.prompt": "क्या परेशानी है? बोलिए, मैं सुन रही हूँ।",
@@ -218,7 +203,6 @@
   "shikayat.spoken_ready": "आपका शिकायत पत्र तैयार है।",
   "shikayat.placeholder_district": "[ज़िला]",
   "shikayat.placeholder_village": "[गाँव]",
-
   "pdf.title": "आवेदन की जानकारी — हक़ साथी द्वारा भरी गई",
   "pdf.not_official": "यह सरकारी फ़ॉर्म नहीं है।",
   "pdf.disclaimer": "अंतिम फ़ैसला सरकारी दफ़्तर करेगा। ये जानकारी अपनी ग्राम पंचायत, CSC या योजना दफ़्तर ले जाएँ।",
@@ -226,5 +210,15 @@
   "pdf.details": "आपकी जानकारी",
   "pdf.date": "तारीख़",
   "pdf.source": "आधिकारिक स्रोत",
-  "pdf.complaint_title": "शिकायत पत्र"
+  "pdf.complaint_title": "शिकायत पत्र",
+  "letter.to": "सेवा में,\nखंड विकास अधिकारी (BDO)\nब्लॉक / तहसील कार्यालय",
+  "letter.subject": "विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना",
+  "letter.greeting": "आदरणीय महोदय/महोदया,",
+  "letter.intro": "मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:",
+  "letter.request": "कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।",
+  "letter.closing": "भवदीय,",
+  "letter.name_placeholder": "[नाम]",
+  "letter.date": "दिनांक: {date}",
+  "letter.original_note": "(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)",
+  "shikayat.letter_ready": "चिट्ठी तैयार"
 }

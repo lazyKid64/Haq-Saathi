@@ -212,5 +212,15 @@
   "pdf.details": "మీ వివరాలు",
   "pdf.date": "తేదీ",
   "pdf.source": "అధికారిక సమాచారం",
-  "pdf.complaint_title": "ఫిర్యాదు ఉత్తరం"
+  "pdf.complaint_title": "ఫిర్యాదు ఉత్తరం",
+  "letter.to": "గౌరవనీయులైన\nమండల అభివృద్ధి అధికారి (BDO) గారికి\nమండల / తహసీల్ కార్యాలయం",
+  "letter.subject": "విషయం: ఫిర్యాదు మరియు చర్య కోసం విన్నపం",
+  "letter.greeting": "గౌరవనీయులైన అయ్యా/అమ్మా,",
+  "letter.intro": "నేను, {name}, గ్రామం {village}, జిల్లా {district} నుండి. నా సమస్య ఇది:",
+  "letter.request": "దయచేసి ఈ విషయాన్ని పరిశీలించి త్వరగా చర్య తీసుకోండి. ధన్యవాదాలు.",
+  "letter.closing": "ఇట్లు,",
+  "letter.name_placeholder": "[పేరు]",
+  "letter.date": "తేదీ: {date}",
+  "letter.original_note": "(పై ఫిర్యాదు దరఖాస్తుదారు సొంత మాటల్లో, {language}లో ఉంది.)",
+  "shikayat.letter_ready": "లేఖ సిద్ధం"
 }

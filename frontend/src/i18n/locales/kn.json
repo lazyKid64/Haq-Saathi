@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "ಹಕ್ ಸಾಥಿ",
   "app.tagline": "ಪ್ರತಿ ಭಾಷೆ, ಪ್ರತಿ ಧ್ವನಿ, ಪ್ರತಿ ಹಕ್ಕು",
   "common.replay": "ಮತ್ತೆ ಕೇಳಿ",
@@ -208,5 +210,15 @@
   "pdf.details": "ನಿಮ್ಮ ಮಾಹಿತಿ",
   "pdf.date": "ದಿನಾಂಕ",
   "pdf.source": "ಅಧಿಕೃತ ಮೂಲ",
-  "pdf.complaint_title": "ದೂರು ಪತ್ರ"
+  "pdf.complaint_title": "ದೂರು ಪತ್ರ",
+  "letter.to": "ಗೆ,\nತಾಲ್ಲೂಕು ಪಂಚಾಯಿತಿ ಕಾರ್ಯನಿರ್ವಾಹಕ ಅಧಿಕಾರಿ / BDO\nತಾಲ್ಲೂಕು / ತಹಶೀಲ್ ಕಚೇರಿ",
+  "letter.subject": "ವಿಷಯ: ದೂರು ಮತ್ತು ಕ್ರಮಕ್ಕಾಗಿ ಮನವಿ",
+  "letter.greeting": "ಮಾನ್ಯರೇ,",
+  "letter.intro": "ನಾನು, {name}, ಗ್ರಾಮ {village}, ಜಿಲ್ಲೆ {district}ರ ನಿವಾಸಿ. ಕೆಳಗಿನ ಸಮಸ್ಯೆಯ ಕಡೆಗೆ ತಮ್ಮ ಗಮನ ಸೆಳೆಯುತ್ತಿದ್ದೇನೆ:",
+  "letter.request": "ದಯವಿಟ್ಟು ಈ ವಿಷಯವನ್ನು ಪರಿಶೀಲಿಸಿ ಶೀಘ್ರ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ. ಧನ್ಯವಾದಗಳು.",
+  "letter.closing": "ತಮ್ಮ ವಿಶ್ವಾಸಿ,",
+  "letter.name_placeholder": "[ಹೆಸರು]",
+  "letter.date": "ದಿನಾಂಕ: {date}",
+  "letter.original_note": "(ಮೇಲಿನ ದೂರು ಅರ್ಜಿದಾರರ ಸ್ವಂತ ಮಾತುಗಳಲ್ಲಿ, {language}ಯಲ್ಲಿ ಇದೆ.)",
+  "shikayat.letter_ready": "ಪತ್ರ ಸಿದ್ಧ"
 }

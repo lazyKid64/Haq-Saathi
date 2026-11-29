@@ -187,7 +187,7 @@ HIGH,readback.unsure,"I heard “{heard}”. Is that right?","मैंने �
 ,error.llm_unavailable,"The helper is busy. Using simple mode.","सहायक अभी व्यस्त है। सरल तरीका चल रहा है।","সহায়ক এতিয়া ব্যস্ত। সহজ পদ্ধতি চলি আছে।",,
 ,shikayat.title,"File a complaint","शिकायत दर्ज करें","অভিযোগ দিয়ক",,
 ,shikayat.subtitle,"Speak about your problem, we'll write the letter","अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे","আপোনাৰ সমস্যা কওক, চিঠি আমি লিখিম",,
-,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","কি সমস্যা? কওক, মই শুনি আছোঁ।",,
+HIGH,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","কি সমস্যা? কওক, মই শুনি আছোঁ।",,
 ,shikayat.example,"Example: My pension hasn't come for three months","जैसे: तीन महीने से पेंशन नहीं आई","যেনে: তিনি মাহৰ পৰা পেঞ্চন অহা নাই",,
 ,shikayat.voice_note,"Voice note","वॉइस नोट","ভইচ ন'ট",,
 ,shikayat.drafting,"Writing your letter…","आपकी चिट्ठी लिख रहे हैं…","আপোনাৰ চিঠি লিখি আছোঁ…",,
@@ -208,3 +208,19 @@ HIGH,pdf.disclaimer,"The final decision is made by the government office. Take t
 ,pdf.date,"Date","तारीख़","তাৰিখ",,
 ,pdf.source,"Official source","आधिकारिक स्रोत","চৰকাৰী উৎস",,
 ,pdf.complaint_title,"Complaint letter","शिकायत पत्र","অভিযোগ পত্ৰ",,
+HIGH,letter.to,"To,
+The Block Development Officer (BDO)
+Block / Tehsil Office","सेवा में,
+खंड विकास अधिकारी (BDO)
+ब्लॉक / तहसील कार्यालय","প্ৰতি,
+উন্নয়ন খণ্ড বিষয়া (BDO)
+উন্নয়ন খণ্ড / চক্ৰ কাৰ্যালয়",,
+,letter.subject,"Subject: Complaint and request for action","विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना","বিষয়: অভিযোগ আৰু ব্যৱস্থা গ্ৰহণৰ আবেদন",,
+,letter.greeting,"Respected Sir/Madam,","आदरणीय महोदय/महोदया,","মাননীয় মহোদয়/মহোদয়া,",,
+HIGH,letter.intro,"I, {name}, resident of village {village}, district {district}, request your attention to the following problem:","मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:","মই, {name}, গাঁও {village}, জিলা {district}ৰ বাসিন্দা। তলৰ সমস্যাটোলৈ আপোনাৰ দৃষ্টি আকৰ্ষণ কৰিছোঁ:",,
+HIGH,letter.request,"Kindly look into this matter and take action at the earliest. I will be grateful.","कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।","অনুগ্ৰহ কৰি বিষয়টো চাই সোনকালে ব্যৱস্থা লওক। মই কৃতজ্ঞ থাকিম।",,
+HIGH,letter.closing,"Yours faithfully,","भवदीय,","বিনীত,",,
+,letter.name_placeholder,"[Name]","[नाम]","[নাম]",,
+,letter.date,"Date: {date}","दिनांक: {date}","তাৰিখ: {date}",,
+,letter.original_note,"(The complaint above is in the applicant's own words, in {language}.)","(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)","(ওপৰৰ অভিযোগটো আবেদনকাৰীৰ নিজৰ ভাষাত, {language}ত আছে।)",,
+,shikayat.letter_ready,"Letter ready","चिट्ठी तैयार","চিঠি সাজু",,

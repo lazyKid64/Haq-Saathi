@@ -35,8 +35,10 @@ import { FollowupStep, type Answer } from './flow/FollowupStep';
 import { ReadbackStep } from './flow/ReadbackStep';
 import { ResultsStep } from './flow/ResultsStep';
 import { DoneStep } from './flow/DoneStep';
+import { ShikayatStep } from './flow/ShikayatStep';
+import { track } from '../services/metrics';
 
-type Step = 'language' | 'speak' | 'followup' | 'results' | 'readback' | 'done';
+type Step = 'language' | 'speak' | 'followup' | 'results' | 'readback' | 'done' | 'shikayat';
 
 /**
  * The whole app flow on one route (shared state):
@@ -69,6 +71,17 @@ export default function AppFlowScreen() {
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [doneFields, setDoneFields] = useState<PdfField[]>([]);
   const advanceSeq = useRef(0);
+  const [shikayatFrom, setShikayatFrom] = useState<Step>('speak');
+  const firstUtteranceAt = useRef(0);
+  const sessionTracked = useRef(false);
+
+  // Anonymous counters: one session per page load, once a language is known.
+  useEffect(() => {
+    if (chosen && !sessionTracked.current) {
+      sessionTracked.current = true;
+      track({ type: 'session_start', lang });
+    }
+  }, [chosen, lang]);
 
   useEffect(() => {
     getSchemes()
@@ -105,6 +118,7 @@ export default function AppFlowScreen() {
   };
 
   const onSpeak = async (text: string) => {
+    if (!firstUtteranceAt.current) firstUtteranceAt.current = Date.now();
     setSaid(text);
     setBusy(true);
     setError(null);
@@ -196,10 +210,18 @@ export default function AppFlowScreen() {
     setStep('language');
   };
   const pickLanguage = (code: LangCode) => {
+    track({ type: 'language_selected', lang: code });
     setLang(code);
     setStep(returnTo);
   };
+  const openShikayat = () => {
+    setShikayatFrom(step === 'shikayat' || step === 'language' ? 'speak' : step);
+    setStep('shikayat');
+  };
+  const complaintEntry = step === 'language' ? undefined : openShikayat;
+
   const startOver = () => {
+    firstUtteranceAt.current = 0;
     setProfile(emptyProfile());
     setConfidence({});
     setTerms({});
@@ -214,6 +236,21 @@ export default function AppFlowScreen() {
     setStep('speak');
   };
 
+  if (step === 'shikayat') {
+    return (
+      <div className="mx-auto max-w-[480px] bg-cream">
+        <ShikayatStep
+          name={typeof profile.name === 'string' ? profile.name : null}
+          district={typeof profile.district === 'string' ? profile.district : null}
+          village={typeof profile.village === 'string' ? profile.village : null}
+          onBack={() => setStep(shikayatFrom)}
+          onLanguage={openLanguage}
+          demo={health?.mock}
+        />
+      </div>
+    );
+  }
+
   if (step === 'readback' && activeScheme) {
     return (
       <div className="mx-auto max-w-[480px] bg-cream">
@@ -225,6 +262,7 @@ export default function AppFlowScreen() {
           onDone={finishReadback}
           onBack={() => setStep('results')}
           onLanguage={openLanguage}
+          onComplaint={openShikayat}
           demo={health?.mock}
         />
       </div>
@@ -233,7 +271,11 @@ export default function AppFlowScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col bg-cream">
-      <AppHeader demo={health?.mock} onLanguage={step === 'language' ? undefined : openLanguage} />
+      <AppHeader
+        demo={health?.mock}
+        onLanguage={step === 'language' ? undefined : openLanguage}
+        onComplaint={complaintEntry}
+      />
 
       {voice.voiceAvailable === false && step !== 'language' && (
         <div className="px-4 pt-3">
@@ -285,6 +327,7 @@ export default function AppFlowScreen() {
           undecided={undecided}
           name={typeof profile.name === 'string' ? profile.name : null}
           completed={completed}
+          onComplaint={openShikayat}
           onApply={startReadback}
           onAsk={(field) => {
             setSkipped((s) => {
@@ -305,6 +348,12 @@ export default function AppFlowScreen() {
           nextScheme={nextScheme}
           onNext={() => nextScheme && startReadback(nextScheme.id)}
           onStartOver={startOver}
+          onComplaint={openShikayat}
+          onDownloaded={() => {
+            if (firstUtteranceAt.current) {
+              track({ type: 'time_to_pdf', ms: Date.now() - firstUtteranceAt.current });
+            }
+          }}
         />
       )}
     </div>

@@ -187,7 +187,7 @@ HIGH,readback.unsure,"I heard “{heard}”. Is that right?","मैंने �
 ,error.llm_unavailable,"The helper is busy. Using simple mode.","सहायक अभी व्यस्त है। सरल तरीका चल रहा है।","मदतनीस सध्या व्यस्त आहे. साध्या मोडचा वापर केला जात आहे.",,
 ,shikayat.title,"File a complaint","शिकायत दर्ज करें","तक्रार नोंदवा",,
 ,shikayat.subtitle,"Speak about your problem, we'll write the letter","अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे","तुमची अडचण बोला, पत्र आम्ही लिहू",,
-,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","काय अडचण आहे? बोला, मी ऐकत आहे.",,
+HIGH,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","काय अडचण आहे? बोला, मी ऐकत आहे.",,
 ,shikayat.example,"Example: My pension hasn't come for three months","जैसे: तीन महीने से पेंशन नहीं आई","उदाहरण: माझी पेन्शन तीन महिन्यांपासून आली नाही",,
 ,shikayat.voice_note,"Voice note","वॉइस नोट","व्हॉइस टीप",,
 ,shikayat.drafting,"Writing your letter…","आपकी चिट्ठी लिख रहे हैं…","तुमचे पत्र लिहीत आहे…",,
@@ -208,3 +208,19 @@ HIGH,pdf.disclaimer,"The final decision is made by the government office. Take t
 ,pdf.date,"Date","तारीख़","दिनांक",,
 ,pdf.source,"Official source","आधिकारिक स्रोत","अधिकृत स्रोत",,
 ,pdf.complaint_title,"Complaint letter","शिकायत पत्र","तक्रार पत्र",,
+HIGH,letter.to,"To,
+The Block Development Officer (BDO)
+Block / Tehsil Office","सेवा में,
+खंड विकास अधिकारी (BDO)
+ब्लॉक / तहसील कार्यालय","प्रति,
+गट विकास अधिकारी (BDO)
+तालुका / तहसील कार्यालय",,
+,letter.subject,"Subject: Complaint and request for action","विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना","विषय: तक्रार व कारवाईसाठी विनंती",,
+,letter.greeting,"Respected Sir/Madam,","आदरणीय महोदय/महोदया,","आदरणीय महोदय/महोदया,",,
+HIGH,letter.intro,"I, {name}, resident of village {village}, district {district}, request your attention to the following problem:","मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:","मी, {name}, गाव {village}, जिल्हा {district} येथून आहे. माझी समस्या पुढीलप्रमाणे आहे:",,
+HIGH,letter.request,"Kindly look into this matter and take action at the earliest. I will be grateful.","कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।","कृपया या प्रकरणाची चौकशी करून लवकरात लवकर कारवाई करावी. धन्यवाद.",,
+HIGH,letter.closing,"Yours faithfully,","भवदीय,","कळावे,",,
+,letter.name_placeholder,"[Name]","[नाम]","[नाव]",,
+,letter.date,"Date: {date}","दिनांक: {date}","दिनांक: {date}",,
+,letter.original_note,"(The complaint above is in the applicant's own words, in {language}.)","(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)","(वरील तक्रार अर्जदाराच्या स्वतःच्या शब्दांत, {language} मध्ये आहे.)",,
+,shikayat.letter_ready,"Letter ready","चिट्ठी तैयार","पत्र तयार",,

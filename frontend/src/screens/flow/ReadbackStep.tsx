@@ -12,6 +12,7 @@ import { useI18n } from '../../i18n/context';
 import { formatValue, readbackSentence } from '../../lib/formatValue';
 import { detectYesNo, isShortAnswer } from '../../lib/yesno';
 import { ApiError, normalizeAnswer } from '../../services/api';
+import { track } from '../../services/metrics';
 import {
   ENUM_CHOICES,
   FIELD_KIND,
@@ -46,6 +47,7 @@ export function ReadbackStep({
   onDone,
   onBack,
   onLanguage,
+  onComplaint,
   demo,
 }: {
   scheme: SchemeInfo;
@@ -54,6 +56,7 @@ export function ReadbackStep({
   onDone: (fields: ReadbackField[]) => void;
   onBack: () => void;
   onLanguage: () => void;
+  onComplaint: () => void;
   demo?: boolean;
 }) {
   const { t, lang } = useI18n();
@@ -131,11 +134,13 @@ export function ReadbackStep({
   const confirmYes = () => {
     push('app', prompt);
     push('user', t('common.yes'));
+    track({ type: 'field_confirmed' });
     update(onYes(cur));
   };
   const confirmNo = () => {
     push('app', prompt);
     push('user', t('common.no'));
+    track({ type: 'field_corrected' });
     update(onNo(cur));
   };
   const setValue = (
@@ -216,6 +221,7 @@ export function ReadbackStep({
         subtitle={t('readback.subtitle')}
         onBack={onBack}
         onLanguage={onLanguage}
+        onComplaint={onComplaint}
         demo={demo}
       >
         <div className="flex items-center gap-3 px-4 pb-3">

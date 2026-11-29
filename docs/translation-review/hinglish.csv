@@ -187,7 +187,7 @@ HIGH,readback.unsure,"I heard “{heard}”. Is that right?","मैंने �
 ,error.llm_unavailable,"The helper is busy. Using simple mode.","सहायक अभी व्यस्त है। सरल तरीका चल रहा है।","Sahaayak abhi vyast hai. Saral tareeka chal raha hai.",,
 ,shikayat.title,"File a complaint","शिकायत दर्ज करें","Shikayat darj karein",,
 ,shikayat.subtitle,"Speak about your problem, we'll write the letter","अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे","Apni pareshaani boliye, chitthi hum likhenge",,
-,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","Kya pareshaani hai? Boliye, main sun rahi hoon.",,
+HIGH,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","Kya pareshaani hai? Boliye, main sun rahi hoon.",,
 ,shikayat.example,"Example: My pension hasn't come for three months","जैसे: तीन महीने से पेंशन नहीं आई","Jaise: Teen mahine se pension nahi aayi",,
 ,shikayat.voice_note,"Voice note","वॉइस नोट","Voice note",,
 ,shikayat.drafting,"Writing your letter…","आपकी चिट्ठी लिख रहे हैं…","Aapki chitthi likh rahe hain…",,
@@ -208,3 +208,19 @@ HIGH,pdf.disclaimer,"The final decision is made by the government office. Take t
 ,pdf.date,"Date","तारीख़","Tareekh",,
 ,pdf.source,"Official source","आधिकारिक स्रोत","Aadhikarik srot",,
 ,pdf.complaint_title,"Complaint letter","शिकायत पत्र","Shikayat patra",,
+HIGH,letter.to,"To,
+The Block Development Officer (BDO)
+Block / Tehsil Office","सेवा में,
+खंड विकास अधिकारी (BDO)
+ब्लॉक / तहसील कार्यालय","Seva mein,
+Khand Vikas Adhikari (BDO)
+Block / Tehsil karyalay",,
+,letter.subject,"Subject: Complaint and request for action","विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना","Vishay: Shikayat aur karyavahi hetu prarthna",,
+,letter.greeting,"Respected Sir/Madam,","आदरणीय महोदय/महोदया,","Aadarniya Mahoday/Mahodaya,",,
+HIGH,letter.intro,"I, {name}, resident of village {village}, district {district}, request your attention to the following problem:","मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:","Main, {name}, gram {village}, zila {district} se hoon. Meri samasya is prakaar hai:",,
+HIGH,letter.request,"Kindly look into this matter and take action at the earliest. I will be grateful.","कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।","Kripya is maamle ki jaanch karke jald se jald karyavahi karein. Dhanyavaad.",,
+HIGH,letter.closing,"Yours faithfully,","भवदीय,","Bhavdiya,",,
+,letter.name_placeholder,"[Name]","[नाम]","[Naam]",,
+,letter.date,"Date: {date}","दिनांक: {date}","Dinank: {date}",,
+,letter.original_note,"(The complaint above is in the applicant's own words, in {language}.)","(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)","(Upar ki shikayat aavedak ke apne shabdon mein, {language} mein hai.)",,
+,shikayat.letter_ready,"Letter ready","चिट्ठी तैयार","Chitthi taiyaar",,

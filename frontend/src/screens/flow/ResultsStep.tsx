@@ -5,6 +5,7 @@ import { ReplayButton } from '../../components/ReplayButton';
 import { ResultBanner } from '../../components/ResultBanner';
 import { SchemeCard } from '../../components/SchemeCard';
 import { useVoice } from '../../hooks/voiceContext';
+import { ComplaintLink } from '../../components/ComplaintLink';
 import { useI18n } from '../../i18n/context';
 import type { ProfileField, SchemeInfo } from '../../services/types';
 
@@ -16,6 +17,7 @@ export function ResultsStep({
   completed,
   onApply,
   onAsk,
+  onComplaint,
 }: {
   eligible: SchemeInfo[];
   undecided: Array<{ scheme: SchemeInfo; field: ProfileField }>;
@@ -23,6 +25,7 @@ export function ResultsStep({
   completed: Set<string>;
   onApply: (id: string) => void;
   onAsk: (field: ProfileField) => void;
+  onComplaint: () => void;
 }) {
   const { t } = useI18n();
   const voice = useVoice();
@@ -86,6 +89,7 @@ export function ResultsStep({
           </InfoNote>
         ))}
         <InfoNote>{t('common.disclaimer')}</InfoNote>
+        <ComplaintLink onClick={onComplaint} />
       </div>
     </main>
   );

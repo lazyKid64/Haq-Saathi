@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "حق ساتھی",
   "app.tagline": "ہر زبان، ہر آواز، ہر حق",
   "common.replay": "دوبارہ سنیں",
@@ -208,5 +210,15 @@
   "pdf.details": "آپ کی معلومات",
   "pdf.date": "تاریخ",
   "pdf.source": "سرکاری ذریعہ",
-  "pdf.complaint_title": "شکایت نامہ"
+  "pdf.complaint_title": "شکایت نامہ",
+  "letter.to": "بخدمت،\nبلاک ڈیولپمنٹ آفیسر (BDO)\nبلاک / تحصیل دفتر",
+  "letter.subject": "موضوع: شکایت اور کارروائی کی درخواست",
+  "letter.greeting": "محترم جناب/محترمہ،",
+  "letter.intro": "میں، {name}، گاؤں {village}، ضلع {district} سے ہوں۔ میرا مسئلہ یہ ہے:",
+  "letter.request": "براہ کرم اس معاملے کی جانچ کرکے جلد از جلد کارروائی کریں۔ شکریہ۔",
+  "letter.closing": "العارض،",
+  "letter.name_placeholder": "[نام]",
+  "letter.date": "تاریخ: {date}",
+  "letter.original_note": "(اوپر کی شکایت درخواست دہندہ کے اپنے الفاظ میں، {language} میں ہے۔)",
+  "shikayat.letter_ready": "خط تیار"
 }

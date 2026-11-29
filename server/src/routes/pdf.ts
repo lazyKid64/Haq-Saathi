@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getScheme } from '../eligibility/schemes';
 import { htmlToPdf as defaultHtmlToPdf } from '../pdf/render';
 import { renderApplicationHtml, renderComplaintHtml } from '../pdf/template';
+import type { MetricsStore } from '../metrics/store';
 import { LangSchema, PROFILE_FIELDS } from '../profile';
 
 const Body = z.discriminatedUnion('type', [
@@ -26,6 +27,7 @@ const Body = z.discriminatedUnion('type', [
 export function pdfRouter(
   staticDir: string,
   htmlToPdf: (html: string) => Promise<Buffer> = defaultHtmlToPdf,
+  metrics?: MetricsStore,
 ): Router {
   const router = Router();
 
@@ -61,6 +63,7 @@ export function pdfRouter(
 
     try {
       const pdf = await htmlToPdf(html);
+      if (metrics) metrics.pdfsGenerated++;
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
       res.setHeader('Cache-Control', 'no-store');

@@ -1,9 +1,9 @@
 {
-  "_meta": { "status": "hand-written (Hindi in Roman script); needs native review" },
-
+  "_meta": {
+    "status": "hand-written (Hindi in Roman script); needs native review"
+  },
   "app.name": "Haq Saathi",
   "app.tagline": "Har bhasha, har awaaz, har haq",
-
   "common.replay": "Dobara sunein",
   "common.yes": "Haan",
   "common.no": "Nahi",
@@ -24,14 +24,12 @@
   "common.complaint": "Shikayat darj karein",
   "common.question_of": "Sawaal {current} / {total}",
   "common.step_of": "Charan {current} / {total}",
-
   "lang.title": "Apni bhasha chunein",
   "lang.subtitle": "Dabaiye ya bhasha ka naam boliye",
   "lang.voice_hint": "Ya bas boliye: “Tamil”, “বাংলা”, “मराठी”…",
   "lang.not_caught": "Samajh nahi aaya. Kripya apni bhasha dabaiye.",
   "lang.listening": "Sun rahi hoon…",
   "lang.say_language": "Apni bhasha boliye",
-
   "speak.title": "Namaste! Apne baare mein boliye",
   "speak.subtitle": "Aap kaun hain, parivaar, zameen, kaam — sab apni bhasha mein boliye.",
   "speak.prompt": "Namaste! Apne baare mein boliye — aap kaun hain, parivaar, zameen, kaam.",
@@ -44,10 +42,8 @@
   "speak.switched_keyboard": "Awaaz theek se nahi aa rahi. Aap likh kar bhi bata sakte hain.",
   "speak.placeholder": "Yahan apne baare mein likhiye…",
   "speak.example": "Jaise: Main Sunita hoon, vidhwa hoon, umar 45 saal…",
-
   "mic.start": "Bolna shuru karein",
   "mic.stop": "Sunna band karein",
-
   "voice.stt_unavailable": "Is browser mein bol kar likhna nahi hai. Kripya likhiye.",
   "voice.tts_unavailable": "Aapke phone par is bhasha ki awaaz nahi hai. Kripya likha hua padhiye.",
   "voice.mic_denied": "Mic band hai. Browser settings mein mic ki ijaazat dein, ya likhiye.",
@@ -56,7 +52,6 @@
   "voice.lang_unsupported": "Yahan is bhasha mein bolna nahi hai. Kripya likhiye.",
   "voice.yes_words": "haan|han|ha|ji|ji haan|sahi|theek hai|bilkul|yes|हाँ|हां|जी",
   "voice.no_words": "nahi|nahin|na|galat|no|नहीं|ना",
-
   "followup.hint": "Haan ya nahi boliye, ya neeche dabaiye",
   "followup.hint_value": "Jawaab boliye, ya likhiye",
   "followup.name": "Aapka naam kya hai?",
@@ -83,7 +78,6 @@
   "followup.is_govt_employee": "Kya parivaar mein kisi ki sarkari naukri hai?",
   "followup.conflict.marital_status": "Maine do alag baatein suni. Kya aap vidhwa hain?",
   "followup.conflict.generic": "Maine do alag jawaab sune. Kripya phir se bataiye.",
-
   "field.name": "Naam",
   "field.age": "Umar",
   "field.gender": "Ling",
@@ -108,7 +102,6 @@
   "field.house_type": "Ghar",
   "field.is_income_tax_payer": "Income tax bharte hain",
   "field.is_govt_employee": "Parivaar mein sarkari naukri",
-
   "value.yes": "Haan",
   "value.no": "Nahi",
   "value.unknown": "Pata nahi",
@@ -134,7 +127,6 @@
   "unit.guntha": "guntha",
   "unit.kanal": "kanal",
   "unit.cent": "cent",
-
   "results.banner_title": "yojanaon ke liye aap yogya hain",
   "results.banner_sub": "{name} ji, ek-ek karke aavedan karte hain",
   "results.banner_sub_noname": "Ek-ek karke aavedan karte hain",
@@ -145,7 +137,6 @@
   "results.none_title": "Abhi koi yojana pakki nahi ho paayi",
   "results.none_body": "Paas ke CSC ya Gram Panchayat mein jaiye, woh madad karenge. Aap yahan shikayat bhi darj kar sakte hain.",
   "results.none_spoken": "Abhi koi yojana pakki nahi hui. Panchayat ya CSC madad karenge.",
-
   "scheme.pm_kisan.name": "PM-Kisan",
   "scheme.pm_kisan.benefit": "Saal mein ₹6,000, ₹2,000 ki 3 kiston mein",
   "scheme.nsap_widow.name": "Vidhwa Pension",
@@ -154,12 +145,10 @@
   "scheme.pmuy.benefit": "Bina jama raashi ke gas connection; pehla cylinder aur chulha muft",
   "scheme.pmay_g.name": "PM Awaas (Gramin)",
   "scheme.pmay_g.benefit": "Pakka ghar banane ke liye ₹1.20 lakh (pahadi ilaakon mein ₹1.30 lakh)",
-
   "note.pm_kisan.other_exclusions": "Kuch aur sharten bhi laagu ho sakti hain.",
   "note.nsap_widow.state_topup": "Rajya is rakam mein aur jod sakta hai.",
   "note.pmuy.poor_household": "Gas agency jaanchegi ki parivaar gareeb hai.",
   "note.pmay_g.survey_list": "Chayan sarkari survey soochi se hota hai; daftar pakka karega.",
-
   "doc.aadhaar": "Aadhaar card",
   "doc.aadhaar_family": "Aavedak aur parivaar ke bade sadasyon ka Aadhaar",
   "doc.bank_passbook": "Bank passbook",
@@ -173,7 +162,6 @@
   "doc.ration_card": "Ration card",
   "doc.deprivation_declaration": "Gareeb parivaar ghoshna patra",
   "doc.job_card": "MGNREGA job card (agar ho)",
-
   "readback.title": "{scheme} · Form jaanch",
   "readback.subtitle": "Har jaankari sun kar pakki karein",
   "readback.counter": "{current} / {total}",
@@ -186,7 +174,6 @@
   "readback.type_it": "Kripya yahan likhiye.",
   "readback.answer_by_voice": "Bol kar jawaab dein",
   "readback.confirmed": "Pakka",
-
   "done.title": "Aapka form taiyaar hai!",
   "done.subtitle": "{scheme} · {n}/{n} jaankari pakki",
   "done.spoken": "Aapka form taiyaar hai. Ye kaagaz daftar le jaayein.",
@@ -195,14 +182,12 @@
   "done.downloading": "PDF ban raha hai…",
   "done.next_scheme": "Agli yojana: {scheme}",
   "done.start_over": "Phir se shuru karein",
-
   "error.generic": "Kuch gadbad hui. Kripya phir se koshish karein.",
   "error.network": "Internet nahi hai. Kripya phir se koshish karein.",
   "error.rate_limited": "Bahut baar koshish hui. Ek minute rukiye.",
   "error.invalid_input": "Baat samajh nahi aayi. Kripya phir se boliye.",
   "error.pdf_failed": "PDF nahi ban paaya. Kripya phir se koshish karein.",
   "error.llm_unavailable": "Sahaayak abhi vyast hai. Saral tareeka chal raha hai.",
-
   "shikayat.title": "Shikayat darj karein",
   "shikayat.subtitle": "Apni pareshaani boliye, chitthi hum likhenge",
   "shikayat.prompt": "Kya pareshaani hai? Boliye, main sun rahi hoon.",
@@ -218,7 +203,6 @@
   "shikayat.spoken_ready": "Aapka shikayat patra taiyaar hai.",
   "shikayat.placeholder_district": "[Zila]",
   "shikayat.placeholder_village": "[Gaon]",
-
   "pdf.title": "Aavedan ki jaankari — Haq Saathi dwara bhari gayi",
   "pdf.not_official": "Yeh sarkari form nahi hai.",
   "pdf.disclaimer": "Antim faisla sarkari daftar karega. Ye jaankari apni Gram Panchayat, CSC ya yojana daftar le jaayein.",
@@ -226,5 +210,15 @@
   "pdf.details": "Aapki jaankari",
   "pdf.date": "Tareekh",
   "pdf.source": "Aadhikarik srot",
-  "pdf.complaint_title": "Shikayat patra"
+  "pdf.complaint_title": "Shikayat patra",
+  "letter.to": "Seva mein,\nKhand Vikas Adhikari (BDO)\nBlock / Tehsil karyalay",
+  "letter.subject": "Vishay: Shikayat aur karyavahi hetu prarthna",
+  "letter.greeting": "Aadarniya Mahoday/Mahodaya,",
+  "letter.intro": "Main, {name}, gram {village}, zila {district} se hoon. Meri samasya is prakaar hai:",
+  "letter.request": "Kripya is maamle ki jaanch karke jald se jald karyavahi karein. Dhanyavaad.",
+  "letter.closing": "Bhavdiya,",
+  "letter.name_placeholder": "[Naam]",
+  "letter.date": "Dinank: {date}",
+  "letter.original_note": "(Upar ki shikayat aavedak ke apne shabdon mein, {language} mein hai.)",
+  "shikayat.letter_ready": "Chitthi taiyaar"
 }

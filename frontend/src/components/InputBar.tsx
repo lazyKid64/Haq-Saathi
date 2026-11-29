@@ -15,7 +15,7 @@ let preferredMode: InputMode = 'mic';
 
 interface InputBarProps {
   /** Same callback for speech and typed text. */
-  onSubmit: (text: string) => void;
+  onSubmit: (text: string, meta?: { via: 'voice' | 'keyboard'; durationMs?: number }) => void;
   /** Parent is working on the answer (shows spinner, blocks input). */
   processing?: boolean;
   placeholder?: string;
@@ -46,6 +46,7 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
   const { t, language } = useI18n();
   const voice = useVoice();
   const failuresRef = useRef(0);
+  const startedRef = useRef(0);
   const [note, setNote] = useState<string | null>(null);
   const [text, setText] = useState('');
   const [mode, setModeState] = useState<InputMode>(preferredMode);
@@ -56,10 +57,13 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
 
   const stt = useSpeechRecognition({
     lang: language.stt,
-    onStart: () => voice.cancel(),
+    onStart: () => {
+      startedRef.current = Date.now();
+      voice.cancel();
+    },
     onFinal: (heard) => {
       failuresRef.current = 0;
-      onSubmit(heard);
+      onSubmit(heard, { via: 'voice', durationMs: Date.now() - startedRef.current });
     },
     // Each failed attempt is reported exactly once.
     onError: (err) => {
@@ -103,7 +107,7 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
   const send = () => {
     const v = text.trim();
     if (!v || processing) return;
-    onSubmit(v);
+    onSubmit(v, { via: 'keyboard' });
     setText('');
   };
 

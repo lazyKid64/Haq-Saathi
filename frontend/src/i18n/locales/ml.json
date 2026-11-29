@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "ഹഖ് സാഥി",
   "app.tagline": "എല്ലാ ഭാഷയും, എല്ലാ ശബ്ദവും, എല്ലാ അവകാശവും",
   "common.replay": "വീണ്ടും കേൾക്കുക",
@@ -208,5 +210,15 @@
   "pdf.details": "നിങ്ങളുടെ വിവരങ്ങൾ",
   "pdf.date": "തീയതി",
   "pdf.source": "ഔദ്യോഗിക ഉറവിടം",
-  "pdf.complaint_title": "പരാതിക്കത്ത്"
+  "pdf.complaint_title": "പരാതിക്കത്ത്",
+  "letter.to": "സ്വീകർത്താവ്,\nബ്ലോക്ക് ഡെവലപ്മെന്റ് ഓഫീസർ (BDO)\nബ്ലോക്ക് / താലൂക്ക് ഓഫീസ്",
+  "letter.subject": "വിഷയം: പരാതിയും നടപടിക്കുള്ള അപേക്ഷയും",
+  "letter.greeting": "ബഹുമാനപ്പെട്ട സർ/മാഡം,",
+  "letter.intro": "ഞാൻ, {name}, ഗ്രാമം {village}, ജില്ല {district}-ൽ നിന്നാണ്. എന്റെ പ്രശ്നം ഇതാണ്:",
+  "letter.request": "ദയവായി ഈ വിഷയം പരിശോധിച്ച് എത്രയും വേഗം നടപടി സ്വീകരിക്കണം. നന്ദി.",
+  "letter.closing": "വിശ്വസ്തതയോടെ,",
+  "letter.name_placeholder": "[പേര്]",
+  "letter.date": "തീയതി: {date}",
+  "letter.original_note": "(മുകളിലെ പരാതി അപേക്ഷകയുടെ സ്വന്തം വാക്കുകളിൽ, {language}-ൽ ആണ്.)",
+  "shikayat.letter_ready": "കത്ത് തയ്യാർ"
 }

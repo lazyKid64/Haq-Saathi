@@ -187,7 +187,7 @@ HIGH,readback.unsure,"I heard “{heard}”. Is that right?","मैंने �
 ,error.llm_unavailable,"The helper is busy. Using simple mode.","सहायक अभी व्यस्त है। सरल तरीका चल रहा है।","സഹായി ഇപ്പോൾ തിരക്കിലാണ്. ലളിത രീതി പ്രവർത്തിക്കുന്നു.",,
 ,shikayat.title,"File a complaint","शिकायत दर्ज करें","പരാതി നൽകുക",,
 ,shikayat.subtitle,"Speak about your problem, we'll write the letter","अपनी परेशानी बोलिए, चिट्ठी हम लिखेंगे","നിങ്ങളുടെ പ്രശ്നം പറയൂ, കത്ത് ഞങ്ങൾ എഴുതാം",,
-,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","എന്താണ് പ്രശ്നം? പറയൂ, ഞാൻ കേൾക്കുന്നു.",,
+HIGH,shikayat.prompt,"What is the problem? Speak, I'm listening.","क्या परेशानी है? बोलिए, मैं सुन रही हूँ।","എന്താണ് പ്രശ്നം? പറയൂ, ഞാൻ കേൾക്കുന്നു.",,
 ,shikayat.example,"Example: My pension hasn't come for three months","जैसे: तीन महीने से पेंशन नहीं आई","ഉദാ: മൂന്ന് മാസമായി പെൻഷൻ വന്നിട്ടില്ല",,
 ,shikayat.voice_note,"Voice note","वॉइस नोट","വോയ്സ് നോട്ട്",,
 ,shikayat.drafting,"Writing your letter…","आपकी चिट्ठी लिख रहे हैं…","നിങ്ങളുടെ കത്ത് എഴുതുന്നു…",,
@@ -208,3 +208,19 @@ HIGH,pdf.disclaimer,"The final decision is made by the government office. Take t
 ,pdf.date,"Date","तारीख़","തീയതി",,
 ,pdf.source,"Official source","आधिकारिक स्रोत","ഔദ്യോഗിക ഉറവിടം",,
 ,pdf.complaint_title,"Complaint letter","शिकायत पत्र","പരാതിക്കത്ത്",,
+HIGH,letter.to,"To,
+The Block Development Officer (BDO)
+Block / Tehsil Office","सेवा में,
+खंड विकास अधिकारी (BDO)
+ब्लॉक / तहसील कार्यालय","സ്വീകർത്താവ്,
+ബ്ലോക്ക് ഡെവലപ്മെന്റ് ഓഫീസർ (BDO)
+ബ്ലോക്ക് / താലൂക്ക് ഓഫീസ്",,
+,letter.subject,"Subject: Complaint and request for action","विषय: शिकायत एवं कार्रवाई हेतु प्रार्थना","വിഷയം: പരാതിയും നടപടിക്കുള്ള അപേക്ഷയും",,
+,letter.greeting,"Respected Sir/Madam,","आदरणीय महोदय/महोदया,","ബഹുമാനപ്പെട്ട സർ/മാഡം,",,
+HIGH,letter.intro,"I, {name}, resident of village {village}, district {district}, request your attention to the following problem:","मैं, {name}, ग्राम {village}, ज़िला {district} से हूँ। मेरी समस्या इस प्रकार है:","ഞാൻ, {name}, ഗ്രാമം {village}, ജില്ല {district}-ൽ നിന്നാണ്. എന്റെ പ്രശ്നം ഇതാണ്:",,
+HIGH,letter.request,"Kindly look into this matter and take action at the earliest. I will be grateful.","कृपया इस मामले की जाँच करके जल्द से जल्द कार्रवाई करें। धन्यवाद।","ദയവായി ഈ വിഷയം പരിശോധിച്ച് എത്രയും വേഗം നടപടി സ്വീകരിക്കണം. നന്ദി.",,
+HIGH,letter.closing,"Yours faithfully,","भवदीय,","വിശ്വസ്തതയോടെ,",,
+,letter.name_placeholder,"[Name]","[नाम]","[പേര്]",,
+,letter.date,"Date: {date}","दिनांक: {date}","തീയതി: {date}",,
+,letter.original_note,"(The complaint above is in the applicant's own words, in {language}.)","(ऊपर की शिकायत आवेदक के अपने शब्दों में, {language} में है।)","(മുകളിലെ പരാതി അപേക്ഷകയുടെ സ്വന്തം വാക്കുകളിൽ, {language}-ൽ ആണ്.)",,
+,shikayat.letter_ready,"Letter ready","चिट्ठी तैयार","കത്ത് തയ്യാർ",,

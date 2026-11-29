@@ -7,12 +7,15 @@ import { rateLimit } from './middleware/rateLimit';
 import { engineRouter } from './routes/engine';
 import { pdfRouter } from './routes/pdf';
 import { healthRouter } from './routes/health';
+import { shikayatRouter } from './routes/shikayat';
+import { MetricsStore } from './metrics/store';
 
 export interface AppDeps {
   /** null = mock / rule-based mode. */
   llm?: LlmProvider | null;
   /** HTML → PDF renderer (injectable for tests). */
   htmlToPdf?: (html: string) => Promise<Buffer>;
+  metrics?: MetricsStore;
 }
 
 export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
@@ -30,8 +33,11 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   // cheap rule checks are not, so many users behind one Wi-Fi/NAT don't get blocked.
   const limiter = rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin });
   app.use(['/api/extract', '/api/normalize-answer', '/api/complaint', '/api/pdf'], limiter);
-  app.use('/api', engineRouter(llm));
-  app.use('/api', pdfRouter(config.staticDir, deps.htmlToPdf));
+  app.use('/api/metrics/event', rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin * 5 }));
+  const metrics = deps.metrics ?? new MetricsStore();
+  app.use('/api', engineRouter(llm, metrics));
+  app.use('/api', pdfRouter(config.staticDir, deps.htmlToPdf, metrics));
+  app.use('/api', shikayatRouter(llm, metrics));
 
   // Unknown API routes → JSON 404 (never fall through to the SPA).
   app.use('/api', (_req, res) => {

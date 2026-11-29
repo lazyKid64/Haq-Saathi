@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "ହକ୍ ସାଥୀ",
   "app.tagline": "ପ୍ରତ୍ୟେକ ଭାଷା, ପ୍ରତ୍ୟେକ ସ୍ୱର, ପ୍ରତ୍ୟେକ ଅଧିକାର",
   "common.replay": "ପୁଣି ଶୁଣନ୍ତୁ",
@@ -208,5 +210,15 @@
   "pdf.details": "ଆପଣଙ୍କ ତଥ୍ୟ",
   "pdf.date": "ତାରିଖ",
   "pdf.source": "ସରକାରୀ ଉତ୍ସ",
-  "pdf.complaint_title": "ଅଭିଯୋଗ ପତ୍ର"
+  "pdf.complaint_title": "ଅଭିଯୋଗ ପତ୍ର",
+  "letter.to": "ପ୍ରତି,\nଗୋଷ୍ଠୀ ଉନ୍ନୟନ ଅଧିକାରୀ (BDO)\nବ୍ଲକ / ତହସିଲ କାର୍ଯ୍ୟାଳୟ",
+  "letter.subject": "ବିଷୟ: ଅଭିଯୋଗ ଓ କାର୍ଯ୍ୟାନୁଷ୍ଠାନ ପାଇଁ ଆବେଦନ",
+  "letter.greeting": "ମାନ୍ୟବର ମହାଶୟ/ମହାଶୟା,",
+  "letter.intro": "ମୁଁ, {name}, ଗ୍ରାମ {village}, ଜିଲ୍ଲା {district}ର ବାସିନ୍ଦା। ନିମ୍ନଲିଖିତ ସମସ୍ୟା ପ୍ରତି ଆପଣଙ୍କ ଦୃଷ୍ଟି ଆକର୍ଷଣ କରୁଛି:",
+  "letter.request": "ଦୟାକରି ଏହି ବିଷୟ ଯାଞ୍ଚ କରି ଶୀଘ୍ର ପଦକ୍ଷେପ ନିଅନ୍ତୁ। ମୁଁ କୃତଜ୍ଞ ରହିବି।",
+  "letter.closing": "ଭବଦୀୟ,",
+  "letter.name_placeholder": "[ନାଁ]",
+  "letter.date": "ତାରିଖ: {date}",
+  "letter.original_note": "(ଉପର ଅଭିଯୋଗଟି ଆବେଦନକାରୀଙ୍କ ନିଜ ଶବ୍ଦରେ, {language}ରେ ଅଛି।)",
+  "shikayat.letter_ready": "ଚିଠି ପ୍ରସ୍ତୁତ"
 }

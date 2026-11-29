@@ -5,6 +5,7 @@ import { InfoNote } from '../../components/InfoNote';
 import { CheckIcon, DownloadIcon, SpinnerIcon } from '../../components/icons';
 import { ProgressBar } from '../../components/ProgressBar';
 import { useVoice } from '../../hooks/voiceContext';
+import { ComplaintLink } from '../../components/ComplaintLink';
 import { useI18n } from '../../i18n/context';
 import { ApiError, downloadPdf, type PdfField } from '../../services/api';
 import type { SchemeInfo } from '../../services/types';
@@ -17,6 +18,7 @@ export function DoneStep({
   onNext,
   onStartOver,
   onDownloaded,
+  onComplaint,
 }: {
   scheme: SchemeInfo;
   fields: PdfField[];
@@ -24,6 +26,7 @@ export function DoneStep({
   onNext: () => void;
   onStartOver: () => void;
   onDownloaded?: () => void;
+  onComplaint: () => void;
 }) {
   const { t, lang } = useI18n();
   const voice = useVoice();
@@ -99,6 +102,7 @@ export function DoneStep({
           {t('done.start_over')}
         </button>
         <InfoNote>{t('common.disclaimer')}</InfoNote>
+        <ComplaintLink onClick={onComplaint} />
       </div>
     </main>
   );

@@ -1,5 +1,7 @@
 {
-  "_meta": { "status": "machine-translated, needs native review" },
+  "_meta": {
+    "status": "machine-translated, needs native review"
+  },
   "app.name": "হক সাথী",
   "app.tagline": "প্রতিটি ভাষা, প্রতিটি কণ্ঠ, প্রতিটি অধিকার",
   "common.replay": "আবার শুনুন",
@@ -208,5 +210,15 @@
   "pdf.details": "আপনার তথ্য",
   "pdf.date": "তারিখ",
   "pdf.source": "সরকারি সূত্র",
-  "pdf.complaint_title": "অভিযোগপত্র"
+  "pdf.complaint_title": "অভিযোগপত্র",
+  "letter.to": "প্রতি,\nব্লক উন্নয়ন আধিকারিক (BDO)\nব্লক / তহসিল অফিস",
+  "letter.subject": "বিষয়: অভিযোগ ও ব্যবস্থা গ্রহণের আবেদন",
+  "letter.greeting": "মাননীয় মহাশয়/মহাশয়া,",
+  "letter.intro": "আমি, {name}, গ্রাম {village}, জেলা {district}-এর বাসিন্দা। নিচের সমস্যার প্রতি আপনার দৃষ্টি আকর্ষণ করছি:",
+  "letter.request": "অনুগ্রহ করে বিষয়টি দেখে দ্রুত ব্যবস্থা নিন। আমি কৃতজ্ঞ থাকব।",
+  "letter.closing": "বিনীত,",
+  "letter.name_placeholder": "[নাম]",
+  "letter.date": "তারিখ: {date}",
+  "letter.original_note": "(উপরের অভিযোগটি আবেদনকারীর নিজের ভাষায়, {language}-এ।)",
+  "shikayat.letter_ready": "চিঠি তৈরি"
 }
