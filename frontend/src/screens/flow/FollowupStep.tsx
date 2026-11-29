@@ -103,7 +103,7 @@ export function FollowupStep({
       data-kind={question.kind}
     >
       <ProgressBar current={2} />
-      <div className="flex flex-1 flex-col gap-5 px-4 pb-6">
+      <div className="flex flex-1 flex-col gap-5 px-4 pb-6 framed:gap-3 framed:pb-2">
         <QuestionCard
           icon={isConflict ? 'users' : (FIELD_ICON[field] ?? 'info')}
           counter={t('common.question_of', { current: index, total: Math.max(total, index) })}

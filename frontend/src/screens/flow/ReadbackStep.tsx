@@ -214,7 +214,7 @@ export function ReadbackStep({
   const asking = cur.status === 'asking' || cur.status === 'rerecord';
 
   return (
-    <div className="flex min-h-[var(--app-h)] flex-col">
+    <div className="flex min-h-[var(--app-h)] flex-col framed:h-[var(--app-h)] framed:min-h-0">
       <AppHeader
         variant="green"
         title={t('readback.title', { scheme: t(scheme.nameKey) })}
@@ -238,7 +238,7 @@ export function ReadbackStep({
       </AppHeader>
 
       <main
-        className="flex flex-1 flex-col gap-3 px-4 py-4"
+        className="flex flex-1 flex-col gap-3 px-4 py-4 framed:min-h-0 framed:overflow-y-auto"
         data-testid="readback"
         data-field={cur.key}
         data-status={cur.status}

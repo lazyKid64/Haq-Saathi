@@ -11,7 +11,7 @@ export function ProgressBar({ current, total = 5 }: { current: number; total?: n
       aria-valuemin={1}
       aria-valuemax={total}
       aria-valuenow={current}
-      className="flex gap-1.5 px-4 py-3"
+      className="flex gap-1.5 px-4 py-3 framed:py-2"
     >
       {Array.from({ length: total }, (_, i) => (
         <span

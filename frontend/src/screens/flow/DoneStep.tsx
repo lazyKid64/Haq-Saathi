@@ -89,15 +89,19 @@ export function DoneStep({
   return (
     <main className="flex flex-1 flex-col" data-testid="done">
       <ProgressBar current={5} />
-      <div className="flex flex-1 flex-col gap-4 px-4 pb-6">
-        <section className="flex flex-col items-center rounded-card-lg bg-white px-5 py-6 text-center shadow-soft">
-          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-green text-white">
+      <div className="flex flex-1 flex-col gap-4 px-4 pb-6 framed:gap-2 framed:pb-3">
+        <section className="flex flex-col items-center rounded-card-lg bg-white px-5 py-6 text-center shadow-soft framed:flex-row framed:gap-3 framed:px-4 framed:py-3 framed:text-start">
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-green text-white framed:h-11 framed:w-11 framed:[&_svg]:h-6 framed:[&_svg]:w-6">
             <CheckIcon size={48} strokeWidth={3} />
           </span>
-          <h2 className="mt-4 break-words text-2xl font-extrabold text-ink">{t('done.title')}</h2>
-          <p className="mt-1 break-words text-base text-ink-2">
-            {t('done.subtitle', { scheme: t(scheme.nameKey), n: fields.length })}
-          </p>
+          <div className="min-w-0">
+            <h2 className="mt-4 break-words text-2xl font-extrabold text-ink framed:mt-0 framed:text-lg framed:leading-tight">
+              {t('done.title')}
+            </h2>
+            <p className="mt-1 break-words text-base text-ink-2 framed:mt-0 framed:text-sm">
+              {t('done.subtitle', { scheme: t(scheme.nameKey), n: fields.length })}
+            </p>
+          </div>
         </section>
 
         <DocumentList
@@ -121,7 +125,7 @@ export function DoneStep({
           onClick={download}
           disabled={busy}
           data-testid="download-pdf"
-          className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full bg-green px-6 text-lg font-extrabold text-white shadow-soft hover:bg-green-dark disabled:opacity-70"
+          className="inline-flex min-h-[60px] items-center justify-center gap-3 rounded-full bg-green framed:min-h-[50px] px-6 text-lg font-extrabold text-white shadow-soft hover:bg-green-dark disabled:opacity-70"
         >
           {busy ? <SpinnerIcon size={26} /> : <DownloadIcon size={26} />}
           <span className="break-words">{busy ? t('done.downloading') : t('done.download')}</span>
@@ -132,20 +136,23 @@ export function DoneStep({
             type="button"
             onClick={onNext}
             data-testid="next-scheme"
-            className="min-h-[56px] break-words rounded-full border-[2.5px] border-saffron bg-saffron-tint px-6 text-lg font-bold text-saffron-text"
+            className="min-h-[56px] break-words rounded-full border-[2.5px] border-saffron framed:min-h-[46px] framed:text-base bg-saffron-tint px-6 text-lg font-bold text-saffron-text"
           >
             {t('done.next_scheme', { scheme: t(nextScheme.nameKey) })}
           </button>
         )}
-        <button
-          type="button"
-          onClick={onStartOver}
-          className="mx-auto min-h-touch px-4 text-base font-semibold text-muted underline underline-offset-4"
-        >
-          {t('done.start_over')}
-        </button>
+        {/* Side by side inside the laptop phone frame, stacked on phones. */}
+        <div className="flex flex-col items-center gap-4 framed:flex-row-reverse framed:justify-between framed:gap-2">
+          <button
+            type="button"
+            onClick={onStartOver}
+            className="min-h-touch px-4 text-base font-semibold text-muted underline underline-offset-4 framed:px-2 framed:text-sm"
+          >
+            {t('done.start_over')}
+          </button>
+          <ComplaintLink onClick={onComplaint} />
+        </div>
         <InfoNote>{t('common.disclaimer')}</InfoNote>
-        <ComplaintLink onClick={onComplaint} />
       </div>
     </main>
   );

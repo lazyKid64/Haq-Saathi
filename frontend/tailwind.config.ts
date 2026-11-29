@@ -21,6 +21,11 @@ export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   theme: {
     extend: {
+      screens: {
+        // Laptop/desktop: /app is drawn inside a phone frame (components/PhoneFrame.tsx).
+        // Same query as index.css. Tighter spacing so each step fits the phone screen.
+        framed: { raw: '(min-width: 768px) and (min-height: 620px)' },
+      },
       colors: {
         green: {
           DEFAULT: '#166534',

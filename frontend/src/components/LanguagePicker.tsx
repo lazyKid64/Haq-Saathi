@@ -45,17 +45,20 @@ export function LanguagePicker({ onSelect }: { onSelect: (code: LangCode) => voi
   });
 
   return (
-    <div className="flex flex-col gap-5 px-4 pb-8 pt-5">
+    <div className="flex flex-col gap-5 px-4 pb-8 pt-5 framed:gap-3 framed:pb-3 framed:pt-3">
       <div>
-        <h1 className="break-words text-[28px] font-extrabold leading-tight text-ink">
+        <h1 className="break-words text-[28px] font-extrabold leading-tight text-ink framed:text-2xl">
           {t('lang.title')}
         </h1>
-        <p className="mt-1 break-words text-base text-muted">
+        <p className="mt-1 break-words text-base text-muted framed:text-sm">
           {lang === 'en' ? t('lang.subtitle') : `Choose your language · ${t('lang.subtitle')}`}
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3" data-testid="language-grid">
+      <div
+        className="grid grid-cols-2 gap-3 framed:grid-cols-3 framed:gap-2"
+        data-testid="language-grid"
+      >
         {LANGUAGES.map((l) => {
           const selected = chosen && l.code === lang;
           return (
@@ -67,13 +70,13 @@ export function LanguagePicker({ onSelect }: { onSelect: (code: LangCode) => voi
               onClick={() => choose(l.code)}
               aria-current={selected ? 'true' : undefined}
               data-testid={`lang-${l.code}`}
-              className={`flex min-h-[60px] flex-col items-start justify-center rounded-2xl px-4 py-2.5 text-start shadow-soft transition-colors ${
+              className={`flex min-h-[60px] flex-col items-start justify-center rounded-2xl px-4 py-2.5 text-start framed:min-h-[56px] framed:px-3 framed:py-1.5 shadow-soft transition-colors ${
                 selected
                   ? 'border-[2.5px] border-green bg-green-tint'
                   : 'border-[2.5px] border-transparent bg-white hover:border-green/30'
               }`}
             >
-              <span className="w-full break-words text-xl font-bold leading-tight text-ink">
+              <span className="w-full break-words text-xl font-bold leading-tight text-ink framed:text-lg">
                 {l.native}
               </span>
               <span className="w-full break-words text-xs text-muted">{l.english}</span>
@@ -83,7 +86,7 @@ export function LanguagePicker({ onSelect }: { onSelect: (code: LangCode) => voi
       </div>
 
       {stt.supported ? (
-        <div className="flex items-center gap-3 rounded-card bg-white p-3 shadow-soft">
+        <div className="flex items-center gap-3 rounded-card bg-white p-3 shadow-soft framed:py-1">
           <MicButton
             size={72}
             state={stt.status === 'listening' ? 'listening' : 'idle'}

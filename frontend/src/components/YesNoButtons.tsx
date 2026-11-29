@@ -14,7 +14,10 @@ export function YesNoButtons({
   disabled?: boolean;
 }) {
   const { t } = useI18n();
-  const h = size === 'lg' ? 'min-h-[132px] flex-col text-2xl' : 'min-h-[64px] text-xl';
+  const h =
+    size === 'lg'
+      ? 'min-h-[132px] flex-col text-2xl framed:min-h-[84px] framed:flex-row'
+      : 'min-h-[64px] text-xl';
   const icon = size === 'lg' ? 44 : 28;
   return (
     <div className="grid w-full grid-cols-2 gap-3">

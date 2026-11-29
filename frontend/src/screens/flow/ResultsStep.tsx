@@ -45,7 +45,7 @@ export function ResultsStep({
   return (
     <main className="flex flex-1 flex-col">
       <ProgressBar current={3} />
-      <div className="flex flex-1 flex-col gap-4 px-4 pb-6">
+      <div className="flex flex-1 flex-col gap-4 px-4 pb-6 framed:gap-2 framed:pb-3">
         {n > 0 ? (
           <>
             <ResultBanner
@@ -53,7 +53,7 @@ export function ResultsStep({
               title={t('results.banner_title')}
               sub={name ? t('results.banner_sub', { name }) : t('results.banner_sub_noname')}
             />
-            <ReplayButton text={spoken} className="self-start" />
+            <ReplayButton text={spoken} className="self-start framed:min-h-[36px] framed:py-1" />
             {eligible.map((s) => (
               <SchemeCard
                 key={s.id}

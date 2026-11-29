@@ -324,7 +324,7 @@ export default function AppFlowScreen() {
       {step === 'speak' && (
         <main className="flex flex-1 flex-col">
           <ProgressBar current={1} />
-          <div className="flex flex-1 flex-col gap-5 px-4 pb-6">
+          <div className="flex flex-1 flex-col gap-5 px-4 pb-6 framed:gap-3 framed:pb-3">
             <PromptCard
               title={t('speak.title')}
               subtitle={t('speak.subtitle')}
@@ -332,7 +332,9 @@ export default function AppFlowScreen() {
             />
             {said && <ChatBubble from="user">{said}</ChatBubble>}
             <InputBar onSubmit={onSpeak} processing={busy} />
-            <p className="mt-auto text-center text-sm text-muted">{t('common.privacy')}</p>
+            <p className="mt-auto text-center text-sm text-muted framed:text-xs">
+              {t('common.privacy')}
+            </p>
           </div>
         </main>
       )}

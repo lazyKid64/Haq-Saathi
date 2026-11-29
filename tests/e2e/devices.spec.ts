@@ -189,6 +189,13 @@ test.describe('phone frame', () => {
     expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(
       900,
     );
+    // Each step fits the phone screen: no scrolling inside the phone either.
+    const noScroll = async () =>
+      page.getByTestId('phone-scroll').evaluate((s) => s.scrollHeight <= s.clientHeight + 1);
+    await expect.poll(noScroll).toBe(true);
+    await page.goto('/app'); // language list
+    await expect(page.getByTestId('lang-hi')).toBeVisible();
+    await expect.poll(noScroll).toBe(true);
     expect(problems).toEqual([]);
     await ctx.close();
   });

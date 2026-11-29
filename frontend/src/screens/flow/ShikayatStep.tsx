@@ -202,7 +202,11 @@ export function ShikayatStep({
   const inputStage = stage === 'listen' || stage === 'district' || stage === 'village';
 
   return (
-    <div className="flex min-h-[var(--app-h)] flex-col" data-testid="shikayat" data-stage={stage}>
+    <div
+      className="flex min-h-[var(--app-h)] flex-col framed:h-[var(--app-h)] framed:min-h-0"
+      data-testid="shikayat"
+      data-stage={stage}
+    >
       <AppHeader
         variant="shikayat"
         title={t('shikayat.title')}
@@ -211,7 +215,7 @@ export function ShikayatStep({
         onLanguage={onLanguage}
         demo={demo}
       />
-      <main className="flex flex-1 flex-col gap-3 px-4 py-4">
+      <main className="flex flex-1 flex-col gap-3 px-4 py-4 framed:min-h-0 framed:overflow-y-auto">
         {lines.map((l) => (
           <ChatBubble key={l.id} from={l.from}>
             {l.from === 'user' && l.voiceMs !== undefined ? (

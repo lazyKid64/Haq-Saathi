@@ -29,31 +29,50 @@ export function DocumentList({
   attach?: DocumentPhotos;
 }) {
   return (
-    <section className="rounded-card bg-white p-4 shadow-soft" data-testid="document-list">
-      <h3 className="break-words text-lg font-extrabold text-ink">{title}</h3>
-      <ul className="mt-2 divide-y divide-border">
+    <section
+      className="rounded-card bg-white p-4 shadow-soft framed:py-3"
+      data-testid="document-list"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="min-w-0 break-words text-lg font-extrabold text-ink framed:text-base">
+          {title}
+        </h3>
+        {/* In the laptop phone frame, "listen again" sits on the title row to save height. */}
+        {speakText && (
+          <ReplayButton
+            text={speakText}
+            className="hidden shrink-0 framed:inline-flex framed:min-h-[36px] framed:py-1"
+          />
+        )}
+      </div>
+      <ul className="mt-2 divide-y divide-border framed:mt-1">
         {items.map((d, i) => {
           const key = attach?.keys[i];
           return (
-            <li key={d} className="flex flex-wrap items-center gap-3 py-3">
+            <li
+              key={d}
+              className="flex flex-wrap items-center gap-3 py-3 framed:gap-2 framed:py-0.5"
+            >
               {key && attach?.photos[key] ? (
                 <img
                   src={attach.photos[key]}
                   alt={d}
-                  className="h-10 w-10 shrink-0 rounded-xl border border-border object-cover"
+                  className="h-10 w-10 shrink-0 rounded-xl border border-border object-cover framed:h-8 framed:w-8"
                 />
               ) : (
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone text-ink-2">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone text-ink-2 framed:h-8 framed:w-8 framed:[&_svg]:h-5 framed:[&_svg]:w-5">
                   <DocumentIcon size={22} />
                 </span>
               )}
-              <span className="min-w-0 flex-1 break-words text-base text-ink">{d}</span>
+              <span className="min-w-0 flex-1 break-words text-base text-ink framed:text-sm">
+                {d}
+              </span>
               {key && attach && <PhotoControls docKey={key} name={d} attach={attach} />}
             </li>
           );
         })}
       </ul>
-      {speakText && <ReplayButton text={speakText} className="mt-2" />}
+      {speakText && <ReplayButton text={speakText} className="mt-2 framed:hidden" />}
     </section>
   );
 }
@@ -108,7 +127,7 @@ function PhotoControls({
         onClick={() => input.current?.click()}
         data-testid={`photo-add-${id}`}
         aria-label={`${has ? t('doc.change_photo') : t('doc.add_photo')}: ${name}`}
-        className={`inline-flex min-h-touch items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${
+        className={`inline-flex min-h-touch items-center gap-1.5 rounded-full px-3 text-sm font-semibold framed:min-h-[34px] framed:text-xs ${
           has ? 'text-green' : 'border-2 border-green/60 text-green'
         }`}
       >
@@ -121,7 +140,7 @@ function PhotoControls({
           onClick={() => attach.onRemove(docKey)}
           data-testid={`photo-remove-${id}`}
           aria-label={`${t('doc.remove_photo')}: ${name}`}
-          className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full text-muted"
+          className="inline-flex min-h-touch min-w-touch items-center justify-center rounded-full text-muted framed:min-h-[34px] framed:min-w-[34px]"
         >
           <XIcon size={18} />
         </button>

@@ -27,7 +27,8 @@
 .phone-stage,
 .phone-device,
 .phone-screen,
-.phone-scroll {
+.phone-scroll,
+.phone-fit {
   display: contents;
 }
 .phone-statusbar,
@@ -93,6 +94,9 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+  }
+  .phone-fit {
+    display: block;
   }
   .phone-scroll::-webkit-scrollbar {
     display: none;

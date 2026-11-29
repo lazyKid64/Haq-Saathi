@@ -133,7 +133,7 @@ export function InputBar({ onSubmit, processing, placeholder, compact, idleLabel
 
   return (
     <div
-      className="flex w-full flex-col items-center gap-4"
+      className="flex w-full flex-col items-center gap-4 framed:gap-2"
       data-testid="input-bar"
       data-mode={effectiveMode}
     >
