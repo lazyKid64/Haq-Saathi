@@ -1,6 +1,9 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useSpeechRecognition } from '../../hooks/useSpeechRecognition';
+import { useMicDevices } from '../../hooks/useMicDevices';
+import { useVoiceCapture, type CaptureError } from '../../hooks/useVoiceCapture';
+import { canRecord } from '../../lib/recorder';
+import { LevelMeter, MicSettings } from '../MicSettings';
 import { useI18n } from '../../i18n/context';
 import { getLanguage, type LangCode } from '../../i18n/languages';
 import { formatValue } from '../../lib/formatValue';
@@ -9,6 +12,17 @@ import type { ProfileField } from '../../services/types';
 import { Icon, MicIcon, SendIcon, SpinnerIcon } from '../icons';
 
 type Status = 'idle' | 'listening' | 'thinking' | 'done' | 'error';
+
+/** Landing copy is English; one clear next step per failure. */
+const VOICE_ERROR: Partial<Record<CaptureError, string>> = {
+  'not-allowed':
+    'The microphone is blocked. Allow it from the lock icon in the address bar, or type below.',
+  'audio-capture': 'No microphone found. Choose one under “Microphone”, or type below.',
+  network: 'Your browser’s speech service can’t be reached. Type the sentence below instead.',
+  'language-not-supported': 'Speaking isn’t supported in this browser. Type the sentence below.',
+  'stt-failed': 'Couldn’t write down what you said. Try again, or type below.',
+};
+const NOT_HEARD = 'Couldn’t hear you. Tap the mic, speak a little louder, or type below.';
 
 interface Outcome {
   text: string;
@@ -75,15 +89,35 @@ export function TryIt() {
     }
   };
 
-  const stt = useSpeechRecognition({
-    lang: getLanguage(tryLang)!.stt,
-    onStart: () => setStatus('listening'),
-    onFinal: (text) => void run(text),
-    onError: () => {
+  // Same two engines as the app: the browser's speech service, or (chosen mic /
+  // browser engine failing) a recording from your mic written down by our server.
+  const mics = useMicDevices();
+  const [micPanel, setMicPanel] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const sttRef = useRef<{ start: () => void } | null>(null);
+  const stt = useVoiceCapture({
+    lang: tryLang,
+    sttLang: getLanguage(tryLang)!.stt,
+    deviceId: mics.selected,
+    onStart: () => {
+      setError(null);
+      setStatus('listening');
+    },
+    onFinal: (text) => {
+      setNote(null);
+      void run(text);
+    },
+    onError: (err) => {
       setStatus('idle');
-      setError('Couldn’t hear you — type the sentence below instead.');
+      setError(VOICE_ERROR[err] ?? NOT_HEARD);
+    },
+    onSwitched: () => {
+      setError(null);
+      setNote('Switched to the backup voice engine. Speak, then wait a moment.');
+      window.setTimeout(() => sttRef.current?.start(), 0);
     },
   });
+  sttRef.current = stt;
 
   const continueInApp = () => {
     if (!outcome) return;
@@ -91,7 +125,8 @@ export function TryIt() {
     navigate('/app', { state: { transcript: outcome.text, lang: tryLang } });
   };
 
-  const listening = status === 'listening' || stt.status === 'listening';
+  const listening = stt.status === 'listening';
+  const transcribing = stt.status === 'transcribing';
 
   return (
     <div
@@ -110,9 +145,14 @@ export function TryIt() {
                 return;
               }
               if (listening) stt.stop();
-              else stt.start();
+              else {
+                setMicPanel(false);
+                setError(null);
+                stt.start();
+              }
             }}
-            disabled={status === 'thinking'}
+            disabled={status === 'thinking' || transcribing}
+            data-testid="try-mic"
             aria-label={listening ? 'Stop listening' : 'Speak one sentence about yourself'}
             aria-pressed={listening}
             className={`relative inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-white shadow-halo disabled:opacity-70 ${listening ? 'bg-green-dark' : 'bg-green'}`}
@@ -123,7 +163,7 @@ export function TryIt() {
                 className="absolute -inset-2 rounded-full bg-saffron/30 motion-safe:animate-halo"
               />
             )}
-            {status === 'thinking' ? (
+            {status === 'thinking' || transcribing ? (
               <SpinnerIcon size={28} />
             ) : (
               <MicIcon size={30} className="relative" />
@@ -139,12 +179,57 @@ export function TryIt() {
         </div>
       </div>
 
-      {(listening || stt.transcript) && status !== 'done' && (
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+        {listening && stt.engine === 'server' ? (
+          <div className="min-w-[140px] flex-1" aria-hidden="true">
+            <LevelMeter level={stt.level} testId="try-level" />
+          </div>
+        ) : null}
+        {canRecord() && !listening && !transcribing && (
+          <button
+            type="button"
+            data-testid="try-mic-settings"
+            onClick={() => setMicPanel((o) => !o)}
+            aria-expanded={micPanel}
+            className="inline-flex min-h-touch items-center gap-2 rounded-full px-2 text-sm font-semibold text-green underline underline-offset-2"
+          >
+            <MicIcon size={16} />
+            Microphone
+            {mics.selected
+              ? `: ${mics.devices.find((d) => d.deviceId === mics.selected)?.label ?? 'chosen'}`
+              : ''}
+          </button>
+        )}
+      </div>
+      {micPanel && (
+        <div className="mt-2">
+          <MicSettings
+            devices={mics.devices}
+            selected={mics.selected}
+            onSelect={mics.setSelected}
+            onRefresh={() => void mics.refresh()}
+            canChoose={stt.serverOk}
+            onClose={() => setMicPanel(false)}
+          />
+        </div>
+      )}
+      {note && (
+        <p className="mt-2 text-sm font-semibold text-saffron-text" data-testid="try-note">
+          {note}
+        </p>
+      )}
+
+      {(listening || transcribing || stt.transcript) && status !== 'done' && (
         <p
           className="mt-3 rounded-2xl border-2 border-dashed border-green/50 bg-green-tint px-3 py-2 text-base"
           aria-live="polite"
         >
-          {stt.transcript || '…'}
+          {stt.transcript ||
+            (transcribing
+              ? 'Writing down what you said…'
+              : listening
+                ? 'Listening… speak now'
+                : '…')}
         </p>
       )}
 

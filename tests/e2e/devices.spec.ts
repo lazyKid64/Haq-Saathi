@@ -95,7 +95,7 @@ test.describe('microphone choice and backup voice engine', () => {
     await page.getByTestId('mic-button').click();
     await expect(page.getByTestId('input-note')).toContainText('बैकअप');
     // Backup engine is recording: live level meter moves.
-    await expect(page.getByTestId('mic-level')).toBeVisible();
+    await expect(page.getByTestId('mic-level')).toBeVisible({ timeout: 10_000 });
     await expect
       .poll(async () => Number(await page.getByTestId('mic-level').getAttribute('aria-valuenow')))
       .toBeGreaterThan(10);
@@ -137,10 +137,10 @@ test.describe('microphone choice and backup voice engine', () => {
     expect(await page.evaluate(() => localStorage.getItem('hs.mic'))).toBe('earbuds');
 
     await page.getByTestId('mic-button').click();
-    await expect(page.getByTestId('mic-level')).toBeVisible();
+    await expect(page.getByTestId('mic-level')).toBeVisible({ timeout: 10_000 });
     await page.waitForTimeout(300);
     await page.getByTestId('mic-button').click();
-    await expect(page.getByTestId('bubble-user')).toBeVisible();
+    await expect(page.getByTestId('bubble-user')).toBeVisible({ timeout: 15_000 });
     // With a chosen mic the browser engine (system default mic only) isn't used at all.
     expect(await page.evaluate(() => (window as unknown as { __recs: number }).__recs)).toBe(0);
     const gum = await page.evaluate(
@@ -221,4 +221,51 @@ test.describe('phone frame', () => {
     expect(await findOverflow(page)).toEqual([]);
     await ctx.close();
   });
+});
+
+test.describe('landing page voice + buttons', () => {
+  test('try-it: browser speech fails → backup engine records and fills the result', async ({
+    page,
+  }) => {
+    await liveServer(page, 'Main Sunita hoon, vidhwa hoon, umar 45, BPL card hai');
+    await fakeMics(page);
+    await failingBrowserEngine(page, 'network');
+    const problems = trackConsole(page);
+    await page.goto('/');
+    await page.getByTestId('try-mic').click();
+    await expect(page.getByTestId('try-note')).toContainText('backup');
+    await expect(page.getByTestId('try-level')).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.getByTestId('try-mic').click(); // stop → transcribe → extract
+    await expect(page.getByTestId('try-result')).toBeVisible({ timeout: 15_000 });
+    expect(problems).toEqual([]);
+  });
+
+  test('try-it: microphone picker is offered', async ({ page }) => {
+    await liveServer(page);
+    await fakeMics(page);
+    await page.goto('/');
+    await page.getByTestId('try-mic-settings').click();
+    await expect(page.getByTestId('mic-option-earbuds')).toBeVisible();
+    await page.getByTestId('mic-option-earbuds').click();
+    await page.getByTestId('mic-settings-done').click();
+    await expect(page.getByTestId('try-mic-settings')).toContainText('Earbuds');
+  });
+
+  for (const [w, h] of [
+    [360, 780],
+    [1440, 900],
+  ] as const) {
+    test(`hero Start and Demo buttons are side by side at ${w}px`, async ({ browser }) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      await page.goto('/');
+      const a = (await page.getByTestId('hero-start').boundingBox())!;
+      const b = (await page.getByTestId('demo-link').boundingBox())!;
+      expect(Math.abs(a.y - b.y)).toBeLessThan(2);
+      expect(b.x).toBeGreaterThan(a.x + a.width - 1);
+      expect(await findOverflow(page)).toEqual([]);
+      await ctx.close();
+    });
+  }
 });

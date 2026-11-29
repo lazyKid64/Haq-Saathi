@@ -158,22 +158,26 @@ export default function LandingScreen() {
                 Speak in your own language. Haq Saathi finds the government schemes you qualify for,
                 fills the form with you, and reads every detail back — no middleman, no fee.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              {/* Always side by side; labels shorten on small phones so both fit. */}
+              <div className="mt-7 flex flex-nowrap gap-2 sm:gap-3">
                 <Link
                   to="/app"
                   data-testid="hero-start"
-                  className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full bg-green px-7 text-lg font-extrabold text-white shadow-halo hover:bg-green-dark"
+                  className="inline-flex min-h-[56px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-green px-4 text-base font-extrabold text-white shadow-halo hover:bg-green-dark sm:min-h-[60px] sm:flex-none sm:gap-2.5 sm:px-7 sm:text-lg"
                 >
-                  <MicIcon size={24} />
-                  Shuru karein · Start
+                  <MicIcon size={22} className="shrink-0" />
+                  <span>
+                    <span className="hidden sm:inline">Shuru karein ·&nbsp;</span>Start
+                  </span>
                 </Link>
                 <a
                   href={DEMO_URL}
                   data-testid="demo-link"
-                  className="inline-flex min-h-[60px] items-center gap-2.5 rounded-full border-2 border-ink/80 bg-white px-7 text-lg font-bold text-ink hover:bg-stone"
+                  className="inline-flex min-h-[56px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-ink/80 bg-white px-4 text-base font-bold text-ink hover:bg-stone sm:min-h-[60px] sm:flex-none sm:gap-2.5 sm:px-7 sm:text-lg"
                 >
-                  <PlayIcon size={20} />
-                  Watch the demo
+                  <PlayIcon size={20} className="shrink-0" />
+                  <span className="sm:hidden">Demo</span>
+                  <span className="hidden sm:inline">Watch the demo</span>
                 </a>
               </div>
               <TryIt />
