@@ -4,6 +4,10 @@ import type { Page } from '@playwright/test';
 export function trackConsole(page: Page): string[] {
   const problems: string[] = [];
   page.on('console', (msg) => {
+    // Taking a screenshot reads pixels back from the WebGL background; headless
+    // Chromium logs that as a 'GPU stall' performance note. It never happens for
+    // real visitors (nothing reads the canvas), so it isn't an app warning.
+    if (/GPU stall due to ReadPixels/.test(msg.text())) return;
     if (msg.type() === 'error' || msg.type() === 'warning') {
       problems.push(`[${msg.type()}] ${msg.text()}`);
     }

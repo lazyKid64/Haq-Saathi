@@ -42,6 +42,18 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 const H2 = 'mt-2 text-[clamp(1.9rem,4.5vw,2.75rem)] font-extrabold leading-tight';
 
+/**
+ * Soft see-through white over the living background. (No backdrop-blur here: blurring
+ * behind a moving card is re-done every frame — too costly on low-end phones.)
+ */
+const GLASS = 'border border-white/70 bg-white/80';
+/** Cards drift gently; a soft shadow sells the float. Still with reduced motion. */
+const FLOAT =
+  'shadow-[0_18px_40px_-18px_rgba(20,60,35,0.35)] transition-shadow duration-300 hover:shadow-[0_26px_50px_-16px_rgba(20,60,35,0.45)] motion-safe:animate-floaty';
+/** Desynchronise siblings so the cards don't bob in lockstep. */
+const STAGGER =
+  '[&>*:nth-child(2)]:[animation-delay:-1.5s] [&>*:nth-child(3)]:[animation-delay:-3s] [&>*:nth-child(4)]:[animation-delay:-4.5s] [&>*:nth-child(5)]:[animation-delay:-2.2s]';
+
 /** Public landing page (English + Hindi). The app itself lives at /app. */
 export default function LandingScreen() {
   // <html lang=en dir=ltr> on this page is set by I18nProvider (route-aware).
@@ -53,7 +65,7 @@ export default function LandingScreen() {
   }, []);
 
   return (
-    <div className="overflow-x-clip bg-cream text-ink" data-testid="landing">
+    <div className="overflow-x-clip text-ink" data-testid="landing">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-touch focus:items-center focus:rounded-full focus:bg-white focus:px-4"
@@ -62,7 +74,7 @@ export default function LandingScreen() {
       </a>
 
       {/* 1. Nav — the logo's sound wave moves like a voice */}
-      <header className="sticky top-0 z-30 border-b border-border/70 bg-cream/85 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-white/60 bg-cream/70 backdrop-blur-md">
         <Container className="flex min-h-[68px] items-center gap-4">
           <Link
             to="/"
@@ -164,19 +176,15 @@ export default function LandingScreen() {
         </section>
 
         {/* 3. Why it matters — before / after */}
-        <section
-          id="why"
-          className="scroll-mt-20 bg-white py-16 md:py-20"
-          aria-labelledby="problem-h"
-        >
+        <section id="why" className="scroll-mt-20 py-16 md:py-20" aria-labelledby="problem-h">
           <Container>
             <Reveal>
               <Eyebrow>Why it matters</Eyebrow>
               <h2 id="problem-h" className={`${H2} max-w-3xl`}>
                 The benefits exist. The forms keep people out.
               </h2>
-              <div className="mt-10 grid gap-5 md:grid-cols-2">
-                <div className="rounded-card-lg border border-border bg-cream p-6 md:p-8">
+              <div className={`mt-10 grid gap-5 md:grid-cols-2 ${STAGGER}`}>
+                <div className={`rounded-card-lg p-6 md:p-8 ${GLASS} ${FLOAT}`}>
                   <h3 className="flex items-center gap-3 text-xl font-extrabold">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FEE2E2] text-danger">
                       <XIcon size={22} strokeWidth={2.6} />
@@ -197,7 +205,7 @@ export default function LandingScreen() {
                     ))}
                   </dl>
                 </div>
-                <div className="rounded-card-lg bg-green p-6 text-white md:p-8">
+                <div className={`rounded-card-lg bg-green p-6 text-white md:p-8 ${FLOAT}`}>
                   <h3 className="flex items-center gap-3 text-xl font-extrabold">
                     <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15">
                       <CheckIcon size={22} strokeWidth={2.6} />
@@ -219,8 +227,8 @@ export default function LandingScreen() {
                   </dl>
                 </div>
               </div>
-              <div className="mt-5 grid gap-5 md:grid-cols-3">
-                <div className="rounded-card-lg border border-border bg-cream p-6">
+              <div className={`mt-5 grid gap-5 md:grid-cols-3 ${STAGGER}`}>
+                <div className={`rounded-card-lg p-6 ${GLASS} ${FLOAT}`}>
                   <p className="text-4xl font-extrabold text-green">
                     <CountUp to={800} suffix="+" />
                   </p>
@@ -228,7 +236,7 @@ export default function LandingScreen() {
                     central welfare schemes every year
                   </p>
                 </div>
-                <div className="rounded-card-lg border border-border bg-cream p-6">
+                <div className={`rounded-card-lg p-6 ${GLASS} ${FLOAT}`}>
                   <p className="text-4xl font-extrabold text-green">
                     <CountUp to={150} prefix="₹100–" />
                   </p>
@@ -236,7 +244,7 @@ export default function LandingScreen() {
                     charged by cyber cafés to upload a form the government priced at ₹20
                   </p>
                 </div>
-                <div className="rounded-card-lg border border-border bg-cream p-6">
+                <div className={`rounded-card-lg p-6 ${GLASS} ${FLOAT}`}>
                   <p className="text-4xl font-extrabold text-green">
                     1 in <CountUp to={2} />
                   </p>
@@ -260,7 +268,7 @@ export default function LandingScreen() {
               <h2 id="how-h" className={H2}>
                 Three steps. Just your voice.
               </h2>
-              <ol className="mt-10 grid gap-5 md:grid-cols-3">
+              <ol className={`mt-10 grid gap-5 md:grid-cols-3 ${STAGGER}`}>
                 {[
                   {
                     n: 1,
@@ -284,10 +292,7 @@ export default function LandingScreen() {
                     text: 'Every detail is read back for you to confirm. Download the filled details and the papers to carry.',
                   },
                 ].map((s) => (
-                  <li
-                    key={s.n}
-                    className="rounded-card-lg bg-white p-6 shadow-soft transition-transform duration-300 hover:-translate-y-1"
-                  >
+                  <li key={s.n} className={`rounded-card-lg p-6 ${GLASS} ${FLOAT}`}>
                     <span
                       className={`flex h-14 w-14 items-center justify-center rounded-2xl ${s.tile}`}
                     >
@@ -352,7 +357,7 @@ export default function LandingScreen() {
               <h2 id="schemes-h" className={H2}>
                 Four schemes today. 800+ is a data problem, not a code problem.
               </h2>
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+              <div className={`mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5 ${STAGGER}`}>
                 {[
                   {
                     icon: <SproutIcon size={28} />,
@@ -385,10 +390,7 @@ export default function LandingScreen() {
                     text: 'Speak a complaint; get a formal letter',
                   },
                 ].map((c) => (
-                  <article
-                    key={c.name}
-                    className="rounded-card-lg bg-white p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1"
-                  >
+                  <article key={c.name} className={`rounded-card-lg p-5 ${GLASS} ${FLOAT}`}>
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-green-tint text-green">
                       {c.icon}
                     </span>
@@ -400,7 +402,7 @@ export default function LandingScreen() {
                   </article>
                 ))}
               </div>
-              <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              <ul className={`mt-10 grid gap-4 md:grid-cols-3 ${STAGGER}`}>
                 {[
                   'No login, nothing saved',
                   'Every field confirmed by you',
@@ -408,7 +410,7 @@ export default function LandingScreen() {
                 ].map((tp) => (
                   <li
                     key={tp}
-                    className="flex items-center gap-3 rounded-2xl bg-green-tint px-5 py-4 font-semibold text-green-dark"
+                    className={`flex items-center gap-3 rounded-2xl border border-white/70 bg-green-tint/90 px-5 py-4 font-semibold text-green-dark ${FLOAT}`}
                   >
                     <CheckIcon size={22} strokeWidth={2.6} className="shrink-0" />
                     {tp}

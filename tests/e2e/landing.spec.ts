@@ -153,3 +153,53 @@ for (const width of [390, 1440]) {
     await ctx.close();
   });
 }
+
+test.describe('living background', () => {
+  for (const [route, variant] of [
+    ['/', 'landing'],
+    ['/app?lang=hi', 'app'],
+  ] as const) {
+    test(`${route}: WebGL gradient renders behind the page`, async ({ page }) => {
+      const problems = trackConsole(page);
+      await page.goto(route);
+      const bg = page.getByTestId('living-bg');
+      await expect(bg).toHaveAttribute('data-variant', variant);
+      const info = await bg.locator('canvas').evaluate((c: HTMLCanvasElement) => ({
+        w: c.width,
+        h: c.height,
+        cssW: c.clientWidth,
+        webgl: Boolean(c.getContext('webgl')),
+      }));
+      expect(info.webgl).toBe(true);
+      // Drawn at reduced resolution (cheap on low-end phones), stretched to fill.
+      expect(info.w).toBeGreaterThan(0);
+      expect(info.w).toBeLessThan(info.cssW * 2);
+      // Behind content and not interactive.
+      await expect(bg).toHaveCSS('position', 'fixed');
+      await expect(bg).toHaveCSS('pointer-events', 'none');
+      await page.waitForTimeout(800);
+      expect(problems).toEqual([]);
+    });
+  }
+
+  test('not on the metrics page', async ({ page }) => {
+    await page.goto('/metrics');
+    await expect(page.getByTestId('living-bg')).toHaveCount(0);
+  });
+
+  test('landing cards float', async ({ page }) => {
+    page.on('crash', () => console.log('PAGE CRASHED'));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const card = page.locator('#how ol > li').first();
+    await expect(card).toHaveCSS('animation-name', 'floaty');
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('landing cards stay still', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.locator('#how ol > li').first()).toHaveCSS('animation-name', 'none');
+    });
+  });
+});

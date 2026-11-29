@@ -269,7 +269,7 @@ export default function AppFlowScreen() {
 
   if (step === 'shikayat') {
     return (
-      <div className="mx-auto max-w-[480px] bg-cream">
+      <div className="mx-auto max-w-[480px]">
         <ShikayatStep
           name={typeof profile.name === 'string' ? profile.name : null}
           district={typeof profile.district === 'string' ? profile.district : null}
@@ -284,7 +284,7 @@ export default function AppFlowScreen() {
 
   if (step === 'readback' && activeScheme) {
     return (
-      <div className="mx-auto max-w-[480px] bg-cream">
+      <div className="mx-auto max-w-[480px]">
         <ReadbackStep
           key={activeScheme.id}
           scheme={activeScheme}
@@ -301,7 +301,7 @@ export default function AppFlowScreen() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col bg-cream">
+    <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col">
       <AppHeader
         demo={health?.mock}
         onLanguage={step === 'language' ? undefined : openLanguage}

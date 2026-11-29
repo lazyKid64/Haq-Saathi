@@ -95,7 +95,7 @@ export function TryIt() {
 
   return (
     <div
-      className="mt-7 max-w-xl rounded-card-lg border border-border bg-white p-4 shadow-soft"
+      className="mt-7 max-w-xl rounded-card-lg border border-white/70 bg-white/85 p-4 shadow-[0_18px_40px_-18px_rgba(20,60,35,0.35)] backdrop-blur-md"
       data-testid="try-it"
     >
       <div className="flex items-center gap-4">

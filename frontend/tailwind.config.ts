@@ -93,6 +93,10 @@ export default {
           '0%, 16%, 100%': { backgroundColor: 'rgba(255,255,255,0.1)', color: '#fff' },
           '6%, 10%': { backgroundColor: '#F59E0B', color: '#1C1917' },
         },
+        floaty: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
         bob: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-5px)' },
@@ -113,6 +117,7 @@ export default {
         rise: 'rise 0.6s cubic-bezier(0.2,0.8,0.2,1)',
         lit: 'lit 7s ease-in-out infinite',
         bob: 'bob 3.2s ease-in-out infinite',
+        floaty: 'floaty 6s ease-in-out infinite',
         ripple: 'ripple 0.7s ease-out forwards',
         ping: 'ping 1.6s infinite',
       },
