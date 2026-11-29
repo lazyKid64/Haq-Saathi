@@ -71,6 +71,8 @@ export default function AppFlowScreen() {
   const [completed, setCompleted] = useState<Set<string>>(new Set());
   const [doneFields, setDoneFields] = useState<PdfField[]>([]);
   const advanceSeq = useRef(0);
+  /** Synchronous guard: state updates are async, so two taps in one tick both see busy=false. */
+  const answering = useRef(false);
   const [shikayatFrom, setShikayatFrom] = useState<Step>('speak');
   const firstUtteranceAt = useRef(0);
   const sessionTracked = useRef(false);
@@ -113,7 +115,10 @@ export default function AppFlowScreen() {
     } catch (err) {
       setError(err instanceof ApiError ? err.messageKey : 'error.generic');
     } finally {
-      if (my === advanceSeq.current) setBusy(false);
+      if (my === advanceSeq.current) {
+        setBusy(false);
+        answering.current = false;
+      }
     }
   };
 
@@ -136,6 +141,9 @@ export default function AppFlowScreen() {
   };
 
   const applyAnswer = (field: ProfileField, a: Answer) => {
+    // Ignore double taps while the previous answer is still being processed.
+    if (busy || answering.current) return;
+    answering.current = true;
     const p: Profile = { ...profile, [field]: a.value };
     const conf: Confidence = { ...confidence, [field]: a.confidence };
     for (const [k, v] of Object.entries(a.related ?? {})) {
@@ -156,6 +164,8 @@ export default function AppFlowScreen() {
   };
 
   const skip = (field: ProfileField) => {
+    if (busy || answering.current) return;
+    answering.current = true;
     const sk = new Set(skipped).add(field);
     const c = conflicts.filter((x) => x.field !== field);
     setSkipped(sk);
@@ -318,6 +328,7 @@ export default function AppFlowScreen() {
             setForced(question.field);
           }}
           onSkip={() => skip(question.field)}
+          locked={busy}
         />
       )}
 

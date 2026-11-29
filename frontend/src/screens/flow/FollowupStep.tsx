@@ -29,6 +29,7 @@ export function FollowupStep({
   onAnswer,
   onConflictNo,
   onSkip,
+  locked,
 }: {
   question: Question;
   index: number;
@@ -37,10 +38,13 @@ export function FollowupStep({
   /** "No" to "Are you a widow?" — ask marital status as a choice instead. */
   onConflictNo: () => void;
   onSkip: () => void;
+  /** Parent is still processing the previous answer — block input. */
+  locked?: boolean;
 }) {
   const { t, lang } = useI18n();
   const voice = useVoice();
-  const [busy, setBusy] = useState(false);
+  const [working, setBusy] = useState(false);
+  const busy = working || Boolean(locked);
   const [error, setError] = useState<string | null>(null);
 
   const field = question.field;
@@ -124,6 +128,7 @@ export function FollowupStep({
         <button
           type="button"
           onClick={onSkip}
+          disabled={busy}
           data-testid="skip-button"
           className="mx-auto min-h-touch rounded-full px-5 text-base font-semibold text-muted underline underline-offset-4"
         >

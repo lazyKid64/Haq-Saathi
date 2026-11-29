@@ -197,9 +197,23 @@ test('"don\'t know" skips a question and the scheme shows a gentle note', async 
   await page.getByTestId('skip-button').click(); // income tax → skip
   await expect(page.getByTestId('followup')).toHaveAttribute('data-field', 'is_govt_employee');
   await page.getByTestId('no-button').click();
+  await expect(page.getByTestId('followup')).toHaveAttribute('data-field', 'is_rural');
   await page.getByTestId('yes-button').click(); // rural
+  await expect(page.getByTestId('followup')).toHaveAttribute('data-field', 'house_type');
   await page.getByTestId('choice-pucca').click(); // pucca → PMAY-G ineligible
   await expect(page.getByTestId('result-banner')).toContainText('2');
   await expect(page.getByTestId('undecided-pm_kisan')).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/not eligible|अयोग्य|ayogya/i);
+});
+
+test('a fast double tap answers only the current question', async ({ page }) => {
+  await speakStep(page, 'hinglish');
+  const followup = page.getByTestId('followup');
+  await expect(followup).toHaveAttribute('data-field', 'is_income_tax_payer');
+  // Two "No" taps in quick succession (elderly users often double-tap).
+  await page.getByTestId('no-button').dblclick();
+  await expect(followup).toHaveAttribute('data-field', 'is_govt_employee');
+  // The second tap must not have answered "govt employee" too.
+  await page.waitForTimeout(500);
+  await expect(followup).toHaveAttribute('data-field', 'is_govt_employee');
 });
