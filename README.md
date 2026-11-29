@@ -144,6 +144,11 @@ Does reading every field back aloud catch errors before they reach the office? `
 
 ---
 
+### Credits
+
+- Map of India (landing page background): official boundary as per the Survey of India, from [DataMeet’s india-composite.geojson](https://github.com/datameet/maps/blob/master/Country/india-composite.geojson) (CC-0), simplified for display; tiny islands such as Lakshadweep are shown as dots.
+- Fonts: Mukta and Noto (SIL Open Font License), self-hosted via Fontsource.
+
 Built for **Scaler × Wispr Flow — “India Runs on Voice”** (theme: public infrastructure and civic services).
 
 **Team:** _add names here_

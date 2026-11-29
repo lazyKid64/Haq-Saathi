@@ -307,10 +307,21 @@ export default function LandingScreen() {
         {/* 5. Languages — a wave lights up each one in turn */}
         <section
           id="languages"
-          className="scroll-mt-20 bg-green py-16 text-white md:py-20"
+          className="relative scroll-mt-20 overflow-hidden bg-green py-16 text-white md:py-20"
           aria-labelledby="lang-h"
         >
-          <Container className="text-center">
+          {/* India, official boundary (Survey of India) — DataMeet, CC-0. Always shown whole,
+              never cropped. Decorative only. */}
+          <img
+            src="/india-map.svg"
+            alt=""
+            aria-hidden="true"
+            width={1000}
+            height={1120}
+            data-testid="india-map"
+            className="pointer-events-none absolute left-1/2 top-4 h-[calc(100%-2rem)] w-auto max-w-[94%] -translate-x-1/2 select-none object-contain"
+          />
+          <Container className="relative text-center">
             <Reveal>
               <h2 id="lang-h" lang="hi" className={`${H2} mt-0`}>
                 भारत बोल रहा है — 14 भाषाओं में

@@ -127,3 +127,29 @@ test('"Try it right here": one typed sentence → schemes → continue in the ap
   await expect(page.getByTestId('bubble-user')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
+
+for (const width of [390, 1440]) {
+  test(`India map behind the languages band is shown whole, never cropped (${width}px)`, async ({
+    browser,
+  }) => {
+    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+    const page = await ctx.newPage();
+    await page.goto('/');
+    const map = page.getByTestId('india-map');
+    await map.scrollIntoViewIfNeeded();
+    await expect(map).toBeVisible();
+    // Loaded, and decorative only.
+    expect(
+      await map.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    ).toBe(true);
+    await expect(map).toHaveAttribute('aria-hidden', 'true');
+    const m = (await map.boundingBox())!;
+    const s = (await page.locator('#languages').boundingBox())!;
+    // The whole map (incl. J&K at the top, islands at the bottom) sits inside the section.
+    expect(m.y).toBeGreaterThanOrEqual(s.y);
+    expect(m.y + m.height).toBeLessThanOrEqual(s.y + s.height + 0.5);
+    expect(m.x).toBeGreaterThanOrEqual(s.x);
+    expect(m.x + m.width).toBeLessThanOrEqual(s.x + s.width + 0.5);
+    await ctx.close();
+  });
+}
