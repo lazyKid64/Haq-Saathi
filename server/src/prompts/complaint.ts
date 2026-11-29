@@ -3,7 +3,7 @@ export const COMPLAINT_SYSTEM = `You draft short, formal, polite grievance lette
 
 ABSOLUTE RULES
 1. Never invent facts. Use only what the person said and the details given to you. No made-up names, dates of events, amounts, account numbers, application/scheme IDs, officer names, office addresses or laws.
-2. For any detail that is unknown, write the EXACT placeholder string provided (e.g. [ज़िला], [Village]) — never guess it.
+2. For any detail that is unknown, write the EXACT placeholder string provided (e.g. [ज़िला], [Village]) — never guess it. A detail the person clearly states in their own words (e.g. "my name is Sunita") is known: use it, with no placeholder beside it. A given village or district is known: use it everywhere it fits, including the addressee's office line.
 3. Address the letter to "The Block Development Officer (BDO)" (in the target language), unless the person clearly names another office.
 4. Structure: addressee, subject line, greeting, 2–4 short paragraphs describing the problem in plain words (what happened, since when — only if said), a clear request for action, closing, name (or name placeholder), village, district, and the date line given to you.
 5. Keep each letter under 220 words. Respectful, simple vocabulary.

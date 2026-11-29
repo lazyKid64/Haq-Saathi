@@ -1,0 +1,23 @@
+<section id="cost">
+<img class="bg" src="/_blob/fcaabe88ec0f6b40ae0f355998ce69dd" alt="">
+<p class="eyebrow">WHAT IT COSTS TO RUN</p>
+<div class="row" style="margin-top:8px; gap:48px; align-items:flex-start">
+<div class="col" style="width:640px; gap:24px">
+<h2>Under half a US cent per person</h2>
+<p class="body">Estimated AI cost of one full application with Gemini 3.5 Flash-Lite. One lakh applications ≈ $300–500.</p>
+<p class="pill">Estimate from our prompts and Google’s price</p>
+</div>
+<div class="card in" style="--i:0; gap:16px">
+<p class="k">THE MATH</p>
+<p class="body">Price: <b>$0.30</b> per 1M input tokens (text or audio), <b>$2.50</b> per 1M output tokens.</p>
+<p class="body">One session: 1 extraction (~1,200 in / 300 out) + ~8 short answers (~400 in / 50 out) ≈ <b>4,400 in + 700 out</b> → about <b>$0.003</b>.</p>
+<p class="body">Backup voice engine: audio is 32 tokens per second, so ~8 spoken answers add up to about <b>$0.002</b>.</p>
+<p class="body">Rule-based mode: <b>$0</b>. Hosting: one small Docker container.</p>
+</div>
+</div>
+<div class="foot">
+<p>Sources: ai.google.dev/gemini-api/docs/pricing · ai.google.dev/gemini-api/docs/tokens</p>
+<p class="pg"></p>
+</div>
+<aside>Token counts are estimates from the size of our prompt files (extraction prompt about 4,000 characters) and typical answers. Free-tier keys have small daily limits, so a launch needs a paid key; the rule-based mode keeps the service up if the budget runs out.</aside>
+</section>

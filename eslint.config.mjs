@@ -6,7 +6,17 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 export default tseslint.config(
-  { ignores: ['**/dist', '**/node_modules', 'playwright-report', 'test-results'] },
+  {
+    ignores: [
+      '**/dist',
+      '**/node_modules',
+      'playwright-report',
+      'test-results',
+      // Demo-video and pitch-deck tooling (Node + browser automation scripts, not app code)
+      'video/**',
+      'docs/pitch/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

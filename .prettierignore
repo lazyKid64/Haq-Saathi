@@ -4,3 +4,6 @@ package-lock.json
 playwright-report
 test-results
 frontend/public/*.svg
+# Demo-video and pitch-deck tooling and generated slide files
+video
+docs/pitch

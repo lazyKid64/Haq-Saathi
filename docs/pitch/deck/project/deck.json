@@ -1,0 +1,38 @@
+{
+  "v": 5,
+  "createdOnFiles": { "v": 1, "at": "2026-11-30T10:00:00Z" },
+  "lists": "css",
+  "format": { "v": 1, "shared": ["project/deck.css"] },
+  "title": "Haq Saathi — Pitch Deck",
+  "order": [
+    "cover",
+    "problem",
+    "solution",
+    "product",
+    "different",
+    "statement",
+    "users",
+    "depends",
+    "cost",
+    "trust",
+    "launch",
+    "built",
+    "close",
+    "sources"
+  ],
+  "cover": "cover",
+  "sections": {
+    "s1": { "description": "Who we are: Haq Saathi, a voice-first welfare helper for India.", "start": "cover" },
+    "s2": { "description": "Problem and solution: why people miss benefits and how Haq Saathi fixes it.", "start": "problem" },
+    "s3": { "description": "Who it is for and how many people that could be.", "start": "statement" },
+    "s4": { "description": "What it depends on, what it costs, and what happens if a service gets costly or stops.", "start": "depends" },
+    "s5": { "description": "Launch plan, what we built, and sources.", "start": "launch" }
+  },
+  "faces": {
+    "mukta": {
+      "family": "Mukta",
+      "href": "https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap"
+    }
+  },
+  "designSystems": []
+}
