@@ -5,6 +5,7 @@ import App from './App';
 import { VoiceProvider } from './hooks/VoiceProvider';
 import { I18nProvider } from './i18n/I18nProvider';
 import { isLangCode } from './i18n/languages';
+import './fonts';
 import './index.css';
 
 const rootEl = document.getElementById('root');

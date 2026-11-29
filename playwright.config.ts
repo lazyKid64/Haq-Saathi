@@ -6,6 +6,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30_000,
   retries: 0,
+  // Each worker is a full Chromium; with Docker running, more than 2 starves a laptop's RAM
+  // and causes random timeouts. Override with --workers if you have headroom.
+  workers: Number(process.env.E2E_WORKERS) || 2,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL,

@@ -1,0 +1,71 @@
+import { expect, test } from '@playwright/test';
+import { findOverflow, findSmallTargets, trackConsole } from './helpers';
+
+for (const width of [390, 1440]) {
+  test.describe(`landing @ ${width}px`, () => {
+    test.use({ viewport: { width, height: 900 }, isMobile: width < 500, hasTouch: width < 500 });
+
+    test('renders every section with no overflow or console errors', async ({ page }, info) => {
+      const problems = trackConsole(page);
+      await page.goto('/');
+      await page.waitForLoadState('load');
+      await page.evaluate(() => document.fonts.ready);
+
+      await expect(page.locator('h1')).toContainText('बोलिए।');
+      for (const id of ['how', 'languages', 'schemes'])
+        await expect(page.locator(`#${id}`)).toBeVisible();
+      await expect(page.locator('#languages li')).toHaveCount(14);
+      await expect(page.getByTestId('people').locator('figure')).toHaveCount(13);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+
+      expect(await findOverflow(page)).toEqual([]);
+      expect(await findSmallTargets(page)).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`landing-${width}.png`), fullPage: true });
+      expect(problems).toEqual([]);
+    });
+
+    if (width === 1440) {
+      test('footer people sit in a single row on desktop', async ({ page }) => {
+        await page.goto('/');
+        const tops = await page
+          .getByTestId('people')
+          .locator('figure')
+          .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+        expect(new Set(tops).size).toBe(1);
+      });
+    }
+  });
+}
+
+test('all links work', async ({ page, request }) => {
+  await page.goto('/');
+  const hrefs = await page
+    .locator('a[href]')
+    .evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+  for (const href of new Set(hrefs)) {
+    if (href.startsWith('#')) {
+      if (href.length > 1) await expect(page.locator(href)).toHaveCount(1);
+    } else if (href.startsWith('/')) {
+      expect((await request.get(href)).status(), href).toBe(200);
+    } else {
+      expect(href).toBe('https://github.com/lazyKid64/Haq-Saathi');
+    }
+  }
+  // Nav anchor scrolls to the section.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole('link', { name: 'Languages' }).click();
+  await expect(page).toHaveURL(/#languages$/);
+  // Start opens the app, and html lang goes back to the app's language.
+  await page.getByTestId('hero-start').click();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(page.locator('html')).not.toHaveAttribute('lang', 'en');
+});
+
+test('PWA manifest and icons are served', async ({ request }) => {
+  const m = await request.get('/manifest.webmanifest');
+  expect(m.ok()).toBe(true);
+  const json = await m.json();
+  expect(json.start_url).toBe('/app');
+  for (const icon of json.icons) expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
+  expect((await request.get('/apple-touch-icon.png')).ok()).toBe(true);
+});

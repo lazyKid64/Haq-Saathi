@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import en from './locales/en.json';
 import { I18nContext, type I18nValue } from './context';
 import { interpolate, type Messages, type Params } from './format';
@@ -58,11 +59,14 @@ export function I18nProvider({
   const language = getLanguage(lang)!;
 
   // <html lang dir> drive fonts, screen readers and RTL mirroring.
+  // The landing page (/) is English-first regardless of the app language.
+  const { pathname } = useLocation();
+  const onLanding = pathname === '/';
   useEffect(() => {
     const html = document.documentElement;
-    html.lang = lang === 'hinglish' ? 'hi-Latn' : `${lang}-IN`;
-    html.dir = language.dir;
-  }, [lang, language.dir]);
+    html.lang = onLanding ? 'en' : lang === 'hinglish' ? 'hi-Latn' : `${lang}-IN`;
+    html.dir = onLanding ? 'ltr' : language.dir;
+  }, [lang, language.dir, onLanding]);
 
   const setLang = useCallback((code: LangCode) => {
     setLangState(code);

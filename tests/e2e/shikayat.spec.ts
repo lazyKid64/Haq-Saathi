@@ -93,7 +93,8 @@ test('metrics page: counters increase, no personal data', async ({ page, request
   expect(after.sessionsStarted).toBeGreaterThan(before.sessionsStarted);
   expect(after.extractions).toBeGreaterThan(before.extractions);
   expect(after.languages.hinglish ?? 0).toBeGreaterThan(before.languages.hinglish ?? 0);
-  expect(JSON.stringify(after)).not.toMatch(/Kamla|vidhwa|widow|61/);
+  // Names and words never appear (numbers like timings legitimately may).
+  expect(JSON.stringify(after)).not.toMatch(/Kamla|vidhwa|widow/i);
 
   await page.goto('/metrics');
   await expect(page.getByTestId('metrics')).toContainText('Sessions started');

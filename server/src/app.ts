@@ -47,7 +47,18 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   // Built frontend + SPA fallback for client-side routes (/app, /metrics, …).
   const indexHtml = path.join(config.staticDir, 'index.html');
   if (fs.existsSync(indexHtml)) {
-    app.use(express.static(config.staticDir, { index: false, maxAge: '1h' }));
+    app.use(
+      express.static(config.staticDir, {
+        index: false,
+        maxAge: '1h',
+        // Vite's hashed assets (JS, CSS, fonts) never change → cache for a year.
+        setHeaders: (res, filePath) => {
+          if (/[\\/]assets[\\/]/.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          }
+        },
+      }),
+    );
     app.get('*', (_req, res) => {
       res.sendFile(indexHtml);
     });

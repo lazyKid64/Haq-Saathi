@@ -29,7 +29,8 @@ export async function findOverflow(page: Page): Promise<string[]> {
       const style = getComputedStyle(el);
       if (style.display === 'inline' || style.visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) continue;
+      // Skip empty and visually-hidden (sr-only, 1px) elements.
+      if (r.width <= 1 || r.height <= 1) continue;
       // Ignore intentionally scrollable regions and truncated pills.
       if (['auto', 'scroll'].includes(style.overflowX) || style.textOverflow === 'ellipsis')
         continue;
@@ -54,7 +55,8 @@ export async function findSmallTargets(page: Page): Promise<string[]> {
     Array.from(document.querySelectorAll<HTMLElement>('button, a[href], [role="button"]'))
       .filter((el) => {
         const r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0 && (r.width < 43.5 || r.height < 43.5);
+        // Ignore visually-hidden (sr-only, 1px) elements; they get full size when focused.
+        return r.width > 1 && r.height > 1 && (r.width < 43.5 || r.height < 43.5);
       })
       .map(
         (el) =>
