@@ -1,32 +1,8 @@
-// Self-hosted fonts (no third-party requests). Each CSS file uses unicode-range,
-// so a phone only downloads the script subsets it actually renders.
-import '@fontsource/mukta/400.css';
-import '@fontsource/mukta/600.css';
-import '@fontsource/mukta/800.css';
-import '@fontsource/noto-sans-bengali/400.css';
-import '@fontsource/noto-sans-bengali/600.css';
-import '@fontsource/noto-sans-bengali/700.css';
-import '@fontsource/noto-sans-gurmukhi/400.css';
-import '@fontsource/noto-sans-gurmukhi/600.css';
-import '@fontsource/noto-sans-gurmukhi/700.css';
-import '@fontsource/noto-sans-gujarati/400.css';
-import '@fontsource/noto-sans-gujarati/600.css';
-import '@fontsource/noto-sans-gujarati/700.css';
-import '@fontsource/noto-sans-telugu/400.css';
-import '@fontsource/noto-sans-telugu/600.css';
-import '@fontsource/noto-sans-telugu/700.css';
-import '@fontsource/noto-sans-kannada/400.css';
-import '@fontsource/noto-sans-kannada/600.css';
-import '@fontsource/noto-sans-kannada/700.css';
-import '@fontsource/noto-sans-tamil/400.css';
-import '@fontsource/noto-sans-tamil/600.css';
-import '@fontsource/noto-sans-tamil/700.css';
-import '@fontsource/noto-sans-malayalam/400.css';
-import '@fontsource/noto-sans-malayalam/600.css';
-import '@fontsource/noto-sans-malayalam/700.css';
-import '@fontsource/noto-sans-oriya/400.css';
-import '@fontsource/noto-sans-oriya/600.css';
-import '@fontsource/noto-sans-oriya/700.css';
-import '@fontsource/noto-naskh-arabic/400.css';
-import '@fontsource/noto-naskh-arabic/600.css';
-import '@fontsource/noto-naskh-arabic/700.css';
+// Critical fonts: Mukta (Latin + Devanagari) — what the first screen needs.
+// Self-hosted, no third-party requests. Other scripts: see fonts-scripts.ts.
+import '@fontsource/mukta/latin-400.css';
+import '@fontsource/mukta/devanagari-400.css';
+import '@fontsource/mukta/latin-600.css';
+import '@fontsource/mukta/devanagari-600.css';
+import '@fontsource/mukta/latin-800.css';
+import '@fontsource/mukta/devanagari-800.css';

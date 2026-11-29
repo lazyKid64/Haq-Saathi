@@ -1,9 +1,21 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { LivingBackground } from './components/LivingBackground';
-import AppFlowScreen from './screens/AppFlowScreen';
-import DevComponentsScreen from './screens/DevComponentsScreen';
 import LandingScreen from './screens/LandingScreen';
-import MetricsScreen from './screens/MetricsScreen';
+
+// Code-split: the landing page ships first; the app, metrics and dev gallery are
+// fetched only when visited (keeps the first download small on slow networks).
+const AppFlowScreen = lazy(() => import('./screens/AppFlowScreen'));
+const MetricsScreen = lazy(() => import('./screens/MetricsScreen'));
+const DevComponentsScreen = lazy(() => import('./screens/DevComponentsScreen'));
+
+function RouteLoading() {
+  return (
+    <div className="flex min-h-dvh items-center justify-center" role="status" aria-label="Loading">
+      <span className="h-10 w-10 animate-spin rounded-full border-4 border-green/20 border-t-green" />
+    </div>
+  );
+}
 
 export default function App() {
   const { pathname } = useLocation();
@@ -11,14 +23,16 @@ export default function App() {
   return (
     <>
       {bg && <LivingBackground variant={bg} />}
-      <Routes>
-        <Route path="/" element={<LandingScreen />} />
-        <Route path="/app" element={<AppFlowScreen />} />
-        <Route path="/metrics" element={<MetricsScreen />} />
-        {/* Not linked: component gallery for visual checks in every language. */}
-        <Route path="/dev/components" element={<DevComponentsScreen />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<RouteLoading />}>
+        <Routes>
+          <Route path="/" element={<LandingScreen />} />
+          <Route path="/app" element={<AppFlowScreen />} />
+          <Route path="/metrics" element={<MetricsScreen />} />
+          {/* Not linked: component gallery for visual checks in every language. */}
+          <Route path="/dev/components" element={<DevComponentsScreen />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
     </>
   );
 }

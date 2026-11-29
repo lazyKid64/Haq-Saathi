@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import compression from 'compression';
 import express, { type Express } from 'express';
 import type { AppConfig } from './config';
 import type { LlmProvider } from './llm';
@@ -22,6 +23,9 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   const app = express();
   app.disable('x-powered-by');
   app.set('trust proxy', 'loopback');
+  // gzip text responses (JS, CSS, JSON, SVG): ~3× smaller on slow rural networks.
+  // Already-compressed files (fonts, PNGs) and PDFs are left alone by its filter.
+  app.use(compression({ threshold: 1024 }));
   app.use(express.json({ limit: '256kb' }));
 
   const llm = deps.llm ?? null;
@@ -59,6 +63,13 @@ export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
         },
       }),
     );
+    // '/' gets the prerendered landing page (paints before JS on slow phones).
+    const landingHtml = path.join(config.staticDir, 'landing.html');
+    const hasLanding = fs.existsSync(landingHtml);
+    app.get('/', (_req, res) => {
+      res.setHeader('Cache-Control', 'no-cache');
+      res.sendFile(hasLanding ? landingHtml : indexHtml);
+    });
     app.get('*', (_req, res) => {
       res.sendFile(indexHtml);
     });

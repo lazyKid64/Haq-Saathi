@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CheckIcon,
@@ -14,9 +14,24 @@ import {
 } from '../components/icons';
 import { CountUp, LivingBars, Reveal, SpeakRotator } from '../components/landing/Motion';
 import { PeopleRow } from '../components/landing/People';
-import { PhoneDemo } from '../components/landing/PhoneDemo';
 import { TryIt } from '../components/landing/TryIt';
 import { LANGUAGES } from '../i18n/languages';
+
+// The phone demo pulls in many app components: load it after the hero text.
+const PhoneDemo = lazy(() =>
+  import('../components/landing/PhoneDemo').then((m) => ({ default: m.PhoneDemo })),
+);
+
+/** Same footprint as the phone, so nothing jumps when the demo arrives. */
+function PhoneSkeleton() {
+  return (
+    <div className="flex justify-center" aria-hidden="true">
+      <div className="h-[584px] w-[292px] -rotate-3 rounded-[44px] bg-[#0f0f0f]/90 p-3">
+        <div className="h-full w-full rounded-[34px] bg-cream" />
+      </div>
+    </div>
+  );
+}
 
 const REPO = 'https://github.com/lazyKid64/Haq-Saathi';
 /** YouTube demo — set when the video is published. */
@@ -167,7 +182,9 @@ export default function LandingScreen() {
               </p>
             </div>
             <div className="pt-4 lg:pt-0">
-              <PhoneDemo />
+              <Suspense fallback={<PhoneSkeleton />}>
+                <PhoneDemo />
+              </Suspense>
               <p className="mt-8 text-center text-sm text-muted">
                 Speak · Questions · Schemes · Read-back · PDF
               </p>

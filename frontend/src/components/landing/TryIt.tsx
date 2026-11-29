@@ -99,10 +99,19 @@ export function TryIt() {
       data-testid="try-it"
     >
       <div className="flex items-center gap-4">
-        {stt.supported && (
+        {
           <button
             type="button"
-            onClick={() => (listening ? stt.stop() : stt.start())}
+            onClick={() => {
+              if (!stt.supported) {
+                setError(
+                  'Speaking isn’t available in this browser — type the sentence below instead.',
+                );
+                return;
+              }
+              if (listening) stt.stop();
+              else stt.start();
+            }}
             disabled={status === 'thinking'}
             aria-label={listening ? 'Stop listening' : 'Speak one sentence about yourself'}
             aria-pressed={listening}
@@ -120,7 +129,7 @@ export function TryIt() {
               <MicIcon size={30} className="relative" />
             )}
           </button>
-        )}
+        }
         <div className="min-w-0">
           <p className="text-lg font-extrabold leading-tight">Try it right here — tap and speak</p>
           <p className="mt-0.5 text-sm text-muted">

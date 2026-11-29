@@ -8,6 +8,18 @@ import { isLangCode } from './i18n/languages';
 import './fonts';
 import './index.css';
 
+// Other scripts' fonts load once the page is up and the browser is idle.
+const loadScriptFonts = () => void import('./fonts-scripts');
+const whenIdle = () => {
+  // requestIdleCallback is missing on older Safari: fall back to a short timeout.
+  const ric = (window as { requestIdleCallback?: Window['requestIdleCallback'] })
+    .requestIdleCallback;
+  if (ric) ric(loadScriptFonts, { timeout: 2000 });
+  else setTimeout(loadScriptFonts, 300);
+};
+if (document.readyState === 'complete') whenIdle();
+else window.addEventListener('load', whenIdle, { once: true });
+
 const rootEl = document.getElementById('root');
 if (!rootEl) throw new Error('Root element #root not found');
 
