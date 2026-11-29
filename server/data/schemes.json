@@ -1,0 +1,145 @@
+{
+  "_meta": {
+    "description": "Single source of truth for supported schemes. Adding a scheme = adding an entry here (plus locale strings); no code changes.",
+    "lastChecked": "2026-11-29",
+    "verificationNote": "Each scheme has a per-facet 'verification' block. 'verified: false' means the official source could not be opened from the build environment on lastChecked; the values come from the project spec and MUST be checked by a human before relying on them."
+  },
+  "schemes": [
+    {
+      "id": "pm_kisan",
+      "icon": "sprout",
+      "nameKey": "scheme.pm_kisan.name",
+      "benefitKey": "scheme.pm_kisan.benefit",
+      "en": {
+        "name": "PM-KISAN",
+        "benefit": "₹6,000 a year, paid in 3 instalments of ₹2,000"
+      },
+      "eligibility": {
+        "all": [{ "field": "owns_farmland", "op": "eq", "value": true }]
+      },
+      "exclusions": [
+        { "field": "is_income_tax_payer", "op": "eq", "value": true, "reasonKey": "reason.income_tax_payer" },
+        { "field": "is_govt_employee", "op": "eq", "value": true, "reasonKey": "reason.govt_employee" }
+      ],
+      "noteKeys": ["note.pm_kisan.other_exclusions"],
+      "formFields": ["name", "gender", "age", "state", "district", "village", "owns_farmland", "land_value", "land_unit"],
+      "documents": ["doc.aadhaar", "doc.bank_passbook", "doc.land_record", "doc.mobile_number"],
+      "sources": ["https://pmkisan.gov.in/"],
+      "verified": false,
+      "verification": {
+        "eligibility": { "verified": false, "note": "pmkisan.gov.in failed TLS verification; myscheme.gov.in page returned an error. Rule taken from spec." },
+        "benefit": { "verified": false, "note": "Not verified; spec value." },
+        "documents": { "verified": false, "note": "Not verified; spec value." }
+      },
+      "lastChecked": "2026-11-29"
+    },
+    {
+      "id": "nsap_widow",
+      "icon": "person",
+      "nameKey": "scheme.nsap_widow.name",
+      "benefitKey": "scheme.nsap_widow.benefit",
+      "en": {
+        "name": "Widow Pension (IGNWPS)",
+        "benefit": "₹300+ a month (state top-up varies)"
+      },
+      "eligibility": {
+        "all": [
+          { "field": "gender", "op": "eq", "value": "female" },
+          { "field": "marital_status", "op": "eq", "value": "widow" },
+          { "field": "age", "op": "between", "value": [40, 79] },
+          { "field": "has_bpl_card", "op": "eq", "value": true }
+        ]
+      },
+      "exclusions": [],
+      "noteKeys": ["note.nsap_widow.state_topup"],
+      "formFields": ["name", "age", "gender", "marital_status", "has_bpl_card", "state", "district", "village", "has_bank_account"],
+      "documents": ["doc.aadhaar", "doc.bpl_card", "doc.death_certificate", "doc.age_proof", "doc.bank_passbook", "doc.photo"],
+      "sources": ["https://nsap.nic.in/"],
+      "verified": false,
+      "verification": {
+        "eligibility": { "verified": false, "note": "nsap.nic.in did not resolve (DNS) and myscheme.gov.in returned an error. Age 40–79 + BPL rule from spec." },
+        "benefit": { "verified": false, "note": "Central share ₹300/month from spec; not verified." },
+        "documents": { "verified": false, "note": "Not verified; spec value." }
+      },
+      "lastChecked": "2026-11-29"
+    },
+    {
+      "id": "pmuy",
+      "icon": "flame",
+      "nameKey": "scheme.pmuy.name",
+      "benefitKey": "scheme.pmuy.benefit",
+      "en": {
+        "name": "PM Ujjwala Yojana (LPG)",
+        "benefit": "Deposit-free LPG connection; first refill and stove free"
+      },
+      "eligibility": {
+        "all": [
+          { "field": "gender", "op": "eq", "value": "female" },
+          { "field": "age", "op": "gte", "value": 18 },
+          { "field": "has_lpg_connection", "op": "eq", "value": false },
+          {
+            "any": [
+              { "field": "has_bpl_card", "op": "eq", "value": true },
+              { "field": "has_ration_card", "op": "eq", "value": true }
+            ]
+          }
+        ]
+      },
+      "exclusions": [],
+      "noteKeys": ["note.pmuy.poor_household"],
+      "formFields": ["name", "age", "gender", "has_lpg_connection", "has_ration_card", "has_bpl_card", "state", "district", "village"],
+      "documents": ["doc.kyc_form", "doc.aadhaar_family", "doc.ration_card", "doc.bank_passbook", "doc.deprivation_declaration"],
+      "sources": ["https://www.pmuy.gov.in/", "https://www.pmuy.gov.in/about.html"],
+      "verified": true,
+      "verification": {
+        "eligibility": {
+          "verified": true,
+          "partial": true,
+          "note": "Verified on pmuy.gov.in: woman 18+, no other LPG connection in the household, poor household (listed categories or deprivation declaration). The app uses BPL card OR ration card as a proxy for 'poor household' — the gas agency decides."
+        },
+        "benefit": {
+          "verified": true,
+          "note": "Deposit-free connection; first refill and stove free (pmuy.gov.in). Rupee amounts differ between the homepage (₹2050) and about page (₹1600), so no amount is shown."
+        },
+        "documents": { "verified": true, "note": "From pmuy.gov.in 'Documents Required'. Photo was in the spec but is not listed there, so it was removed." }
+      },
+      "lastChecked": "2026-11-29"
+    },
+    {
+      "id": "pmay_g",
+      "icon": "house",
+      "nameKey": "scheme.pmay_g.name",
+      "benefitKey": "scheme.pmay_g.benefit",
+      "en": {
+        "name": "PM Awaas Yojana – Gramin",
+        "benefit": "₹1.20 lakh (plains) / ₹1.30 lakh (hilly areas) to build a pucca house"
+      },
+      "eligibility": {
+        "all": [
+          { "field": "is_rural", "op": "eq", "value": true },
+          { "field": "house_type", "op": "in", "value": ["kaccha", "none"] }
+        ]
+      },
+      "exclusions": [
+        { "field": "is_income_tax_payer", "op": "eq", "value": true, "reasonKey": "reason.income_tax_payer" },
+        { "field": "is_govt_employee", "op": "eq", "value": true, "reasonKey": "reason.govt_employee" },
+        { "field": "annual_income", "op": "gt", "value": 180000, "reasonKey": "reason.income_above_limit", "soft": true }
+      ],
+      "noteKeys": ["note.pmay_g.survey_list"],
+      "formFields": ["name", "age", "gender", "is_rural", "house_type", "state", "district", "village", "has_bank_account"],
+      "documents": ["doc.aadhaar", "doc.bank_passbook", "doc.job_card", "doc.photo"],
+      "sources": ["https://pmayg.dord.gov.in/", "https://pmayg.dord.gov.in/netiayHome/questions.html"],
+      "verified": false,
+      "verification": {
+        "eligibility": {
+          "verified": true,
+          "partial": true,
+          "note": "Verified on pmayg.dord.gov.in eligibility questionnaire: houseless or kutcha house; exclusions include govt employee, income-tax payer, member earning > ₹15,000/month, and others (vehicles, KCC ≥ ₹50,000, land limits) not modelled here. Selection is from the Awaas+ 2024 survey / Permanent Wait List. (pmayg.nic.in from the spec no longer resolves.)"
+        },
+        "benefit": { "verified": false, "note": "₹1.20/1.30 lakh from spec; amounts not found on pages read (guidelines PDF not text-extractable)." },
+        "documents": { "verified": false, "note": "Not verified; spec value. Portal confirms payment by DBT to bank account." }
+      },
+      "lastChecked": "2026-11-29"
+    }
+  ]
+}

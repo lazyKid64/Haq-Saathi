@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "description": "Extendable synonym map: user words (any script, lower-case) → canonical values. Matching is whole-word/phrase after normalisation. Machine-assembled; needs native-speaker review.",
+    "verified": false
+  },
+  "marital_status": {
+    "widow": ["vidhwa", "vidhva", "widhwa", "bewa", "bevaa", "beva", "widow", "विधवा", "बेवा", "विधवा हूँ", "বিধবা", "విధవ", "விதவை", "વિધવા", "بیوہ", "ವಿಧವೆ", "ବିଧବା", "വിധവ", "ਵਿਧਵਾ"],
+    "widower": ["vidhur", "widower", "विधुर", "रंडुआ"],
+    "married": ["shaadishuda", "shadishuda", "vivahit", "married", "शादीशुदा", "विवाहित", "shaadi ho gayi", "shadi hui hai"],
+    "single": ["kunwara", "kunwari", "avivahit", "unmarried", "single", "कुंवारा", "कुंवारी", "अविवाहित"],
+    "divorced": ["talaak", "talaq", "talakshuda", "divorced", "divorce", "तलाक", "तलाकशुदा"],
+    "separated": ["alag rehti", "alag rehta", "separated", "अलग रहती", "अलग रहता"]
+  },
+  "gender": {
+    "female": ["aurat", "mahila", "stree", "woman", "female", "lady", "औरत", "महिला", "स्त्री"],
+    "male": ["aadmi", "purush", "man", "male", "आदमी", "पुरुष"]
+  },
+  "gender_from_marital": {
+    "widow": "female",
+    "widower": "male"
+  },
+  "house_type": {
+    "kaccha": ["kaccha", "kachcha", "kacha", "kachha", "kaccha ghar", "kachcha ghar", "mitti ka ghar", "mitti ka makaan", "jhopdi", "jhonpdi", "kutcha", "mud house", "कच्चा", "कच्चा घर", "मिट्टी का घर", "झोपड़ी"],
+    "pucca": ["pakka", "pucca", "pukka", "pakka ghar", "pakka makaan", "पक्का", "पक्का घर"],
+    "semi-pucca": ["semi pucca", "semi-pucca", "aadha pakka", "आधा पक्का"],
+    "none": ["beghar", "ghar nahi", "ghar nahin", "homeless", "बेघर", "घर नहीं"]
+  },
+  "keywords": {
+    "farmland": ["khet", "kheti", "zameen", "jameen", "zamin", "jamin", "bhoomi", "farmland", "land", "farm", "खेत", "खेती", "ज़मीन", "जमीन", "भूमि"],
+    "lpg": ["gas", "gas connection", "silendar", "silender", "cylinder", "lpg", "ujjwala", "गैस", "सिलेंडर", "सिलिंडर", "एलपीजी"],
+    "bpl": ["bpl", "bpl card", "garibi rekha", "बीपीएल", "गरीबी रेखा"],
+    "ration": ["ration card", "rashan card", "ration", "राशन कार्ड", "राशन"],
+    "aadhaar": ["aadhaar", "aadhar", "adhar", "आधार"],
+    "bank": ["bank khata", "bank account", "khata", "बैंक खाता", "खाता"],
+    "rural": ["gaon", "gaanv", "gav", "gaun", "village", "dehat", "गाँव", "गांव", "देहात"],
+    "income_tax": ["income tax", "incometax", "aaykar", "आयकर", "इनकम टैक्स"],
+    "govt_job": ["sarkari naukri", "sarkari job", "government job", "govt job", "govt employee", "government employee", "सरकारी नौकरी"],
+    "children": ["bachche", "bacche", "bache", "bachhe", "baccha", "bachcha", "children", "kids", "बच्चे", "बच्चा", "बच्चें"],
+    "husband": ["pati", "husband", "पति"],
+    "farmer": ["kisan", "kisaan", "farmer", "kheti karti", "kheti karta", "किसान"],
+    "labourer": ["mazdoor", "majdoor", "mazdur", "labourer", "laborer", "मजदूर", "मज़दूर"]
+  },
+  "negation": ["nahi", "nahin", "nahi hai", "nai", "na", "nahi he", "no", "not", "don't", "dont", "nahi hain", "नहीं", "नही", "ना", "न"],
+  "land_units": {
+    "bigha": ["bigha", "beegha", "bighaa", "बीघा", "बिघा"],
+    "acre": ["acre", "acres", "ekad", "ekar", "एकड़", "एकड़", "एकर"],
+    "hectare": ["hectare", "hectares", "hector", "हेक्टेयर"],
+    "guntha": ["guntha", "gunta", "गुंठा"],
+    "kanal": ["kanal", "कनाल"],
+    "cent": ["cent", "cents", "सेंट"]
+  }
+}

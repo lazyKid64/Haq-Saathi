@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "description": "Per-language yes/no words for spoken answers. Hindi + English are always also checked (code-mixing). Machine-assembled; needs native-speaker review.",
+    "verified": false
+  },
+  "_unknown": ["pata nahi", "pata nahin", "nahi pata", "nahin pata", "maloom nahi", "malum nahi", "maaloom nahi", "nahi maloom", "nahi malum", "shayad", "shaayad", "पता नहीं", "नहीं पता", "मालूम नहीं", "नहीं मालूम", "शायद", "don't know", "dont know", "do not know", "not sure", "maybe", "জানি না", "माहीत नाही", "తెలియదు", "தெரியாது", "ખબર નથી", "پتا نہیں", "معلوم نہیں", "ಗೊತ್ತಿಲ್ಲ", "ଜାଣିନି", "അറിയില്ല", "ਪਤਾ ਨਹੀਂ", "নাজানো"],
+  "hi": {
+    "yes": ["haan", "han", "haa", "ha", "haanji", "hanji", "haan ji", "ji haan", "ji han", "ji", "jee", "sahi", "sahi hai", "theek hai", "thik hai", "bilkul", "हाँ", "हां", "हा", "हाँजी", "जी", "जी हाँ", "जी हां", "सही", "सही है", "ठीक है", "बिल्कुल"],
+    "no": ["nahi", "nahin", "nahi hai", "nai", "na", "naa", "galat", "galat hai", "नहीं", "नही", "ना", "न", "गलत", "ग़लत"]
+  },
+  "en": {
+    "yes": ["yes", "yeah", "yep", "yup", "correct", "right", "sure", "ok", "okay", "true"],
+    "no": ["no", "nope", "wrong", "incorrect", "not", "false"]
+  },
+  "bn": { "yes": ["হ্যাঁ", "হ্যা", "হাঁ", "ঠিক", "ঠিক আছে", "হুম"], "no": ["না", "নেই", "ভুল"] },
+  "mr": { "yes": ["हो", "होय", "हो ना", "बरोबर", "हं"], "no": ["नाही", "नको", "चूक"] },
+  "te": { "yes": ["అవును", "ఔను", "సరే", "అవునండి"], "no": ["కాదు", "లేదు", "వద్దు"] },
+  "ta": { "yes": ["ஆம்", "ஆமா", "ஆமாம்", "சரி"], "no": ["இல்லை", "இல்ல", "வேண்டாம்", "தப்பு"] },
+  "gu": { "yes": ["હા", "હાં", "બરાબર", "હાજી"], "no": ["ના", "નહીં", "ખોટું"] },
+  "ur": { "yes": ["ہاں", "جی", "جی ہاں", "درست", "ٹھیک"], "no": ["نہیں", "نا", "غلط"] },
+  "kn": { "yes": ["ಹೌದು", "ಸರಿ", "ಹೂಂ"], "no": ["ಇಲ್ಲ", "ಅಲ್ಲ", "ಬೇಡ"] },
+  "or": { "yes": ["ହଁ", "ହଁ ହଁ", "ଠିକ୍", "ଠିକ"], "no": ["ନା", "ନାହିଁ", "ଭୁଲ"] },
+  "ml": { "yes": ["അതെ", "ശരി", "ഉവ്വ്"], "no": ["ഇല്ല", "അല്ല", "വേണ്ട"] },
+  "pa": { "yes": ["ਹਾਂ", "ਜੀ", "ਹਾਂਜੀ", "ਹਾਂ ਜੀ", "ਠੀਕ"], "no": ["ਨਹੀਂ", "ਨਾ", "ਗ਼ਲਤ", "ਗਲਤ"] },
+  "as": { "yes": ["হয়", "হয় হয়", "ঠিক"], "no": ["নহয়", "নাই", "না"] }
+}

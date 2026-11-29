@@ -2,14 +2,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Express } from 'express';
 import type { AppConfig } from './config';
+import type { LlmProvider } from './llm';
+import { rateLimit } from './middleware/rateLimit';
+import { engineRouter } from './routes/engine';
 import { healthRouter } from './routes/health';
 
-export function createApp(config: AppConfig): Express {
+export interface AppDeps {
+  /** null = mock / rule-based mode. */
+  llm?: LlmProvider | null;
+}
+
+export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', 'loopback');
   app.use(express.json({ limit: '256kb' }));
 
-  app.use('/api', healthRouter(config));
+  const llm = deps.llm ?? null;
+  // Report mock when no provider could be built (e.g. unknown LLM_PROVIDER).
+  const effective = { ...config, mock: config.mock || !llm };
+
+  app.use('/api', healthRouter(effective));
+  app.use('/api', rateLimit({ windowMs: 60_000, max: config.rateLimitPerMin }));
+  app.use('/api', engineRouter(llm));
 
   // Unknown API routes → JSON 404 (never fall through to the SPA).
   app.use('/api', (_req, res) => {
@@ -32,6 +47,7 @@ export function createApp(config: AppConfig): Express {
         typeof err === 'object' && err && 'status' in err && typeof err.status === 'number'
           ? err.status
           : 500;
+      if (status >= 500) console.error('Unhandled error:', (err as Error)?.message ?? err);
       res.status(status).json({ error: status === 400 ? 'bad_request' : 'server_error' });
     },
   );

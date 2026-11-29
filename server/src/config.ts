@@ -8,6 +8,8 @@ export interface AppConfig {
   /** True when no LLM key is configured or MOCK_LLM=true — rule-based demo mode. */
   mock: boolean;
   staticDir: string;
+  /** Requests per minute per IP on /api. */
+  rateLimitPerMin: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -21,5 +23,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     staticDir: env.STATIC_DIR
       ? path.resolve(env.STATIC_DIR)
       : path.resolve(__dirname, '../../frontend/dist'),
+    rateLimitPerMin: Number(env.RATE_LIMIT_PER_MIN) || 60,
   };
 }

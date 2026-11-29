@@ -1,11 +1,15 @@
 import { createApp } from './app';
 import { loadConfig } from './config';
+import { getSchemes } from './eligibility/schemes';
+import { createLlm } from './llm';
 
 const config = loadConfig();
-const app = createApp(config);
+getSchemes(); // fail fast on invalid schemes.json
+const llm = createLlm(config, process.env.LLM_API_KEY?.trim());
+const app = createApp(config, { llm });
 
 app.listen(config.port, () => {
   console.log(
-    `Haq Saathi listening on http://localhost:${config.port} (mode: ${config.mock ? 'demo/mock' : `llm:${config.llmProvider ?? 'unset'}`})`,
+    `Haq Saathi listening on http://localhost:${config.port} (mode: ${llm ? `llm:${llm.name}/${llm.model}` : 'demo/mock'})`,
   );
 });

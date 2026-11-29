@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "verified": false,
+    "note": "DISPLAY ONLY ('≈ 1.24 acre'). Never used for eligibility. Bigha varies widely by state and even by district; the per-state values below are approximate and unverified. Guntha (1/40 acre), cent (1/100 acre), kanal (1/8 acre) and hectare are standard conversions."
+  },
+  "fixed": {
+    "acre": 1,
+    "hectare": 2.47105,
+    "guntha": 0.025,
+    "cent": 0.01,
+    "kanal": 0.125
+  },
+  "bigha": {
+    "default": 0.62,
+    "byState": {
+      "uttar pradesh": 0.62,
+      "bihar": 0.62,
+      "rajasthan": 0.62,
+      "madhya pradesh": 0.28,
+      "gujarat": 0.4,
+      "west bengal": 0.33,
+      "assam": 0.33,
+      "tripura": 0.33,
+      "punjab": 0.21,
+      "haryana": 0.21,
+      "himachal pradesh": 0.2,
+      "uttarakhand": 0.2,
+      "jharkhand": 0.33
+    }
+  }
+}
