@@ -15,7 +15,7 @@ for (const route of ['/', '/app', '/metrics']) {
     await page.goto(route);
     await page.waitForLoadState('load');
     await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('h1').first()).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
     expect(await findOverflow(page)).toEqual([]);
     expect(problems).toEqual([]);
   });

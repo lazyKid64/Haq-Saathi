@@ -26,6 +26,8 @@ export async function findOverflow(page: Page): Promise<string[]> {
     const vw = doc.clientWidth;
     for (const el of Array.from(document.querySelectorAll<HTMLElement>('body *'))) {
       if (el instanceof SVGElement || el.closest('svg')) continue;
+      // Decorative regions (aria-hidden / inert) can't be read or tapped.
+      if (el.closest('[aria-hidden="true"], [inert]')) continue;
       const style = getComputedStyle(el);
       if (style.display === 'inline' || style.visibility === 'hidden') continue;
       const r = el.getBoundingClientRect();
@@ -54,6 +56,7 @@ export async function findSmallTargets(page: Page): Promise<string[]> {
   return page.evaluate(() =>
     Array.from(document.querySelectorAll<HTMLElement>('button, a[href], [role="button"]'))
       .filter((el) => {
+        if (el.closest('[inert], [aria-hidden="true"]')) return false;
         const r = el.getBoundingClientRect();
         // Ignore visually-hidden (sr-only, 1px) elements; they get full size when focused.
         return r.width > 1 && r.height > 1 && (r.width < 43.5 || r.height < 43.5);

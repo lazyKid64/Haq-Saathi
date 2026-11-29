@@ -11,7 +11,7 @@ for (const width of [390, 1440]) {
       await page.waitForLoadState('load');
       await page.evaluate(() => document.fonts.ready);
 
-      await expect(page.locator('h1')).toContainText('बोलिए।');
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('बोलिए।');
       for (const id of ['how', 'languages', 'schemes'])
         await expect(page.locator(`#${id}`)).toBeVisible();
       await expect(page.locator('#languages li')).toHaveCount(14);
@@ -68,4 +68,62 @@ test('PWA manifest and icons are served', async ({ request }) => {
   expect(json.start_url).toBe('/app');
   for (const icon of json.icons) expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
   expect((await request.get('/apple-touch-icon.png')).ok()).toBe(true);
+});
+
+test.describe('landing — motion', () => {
+  test('headline cycles "speak" through languages; phone demo plays the flow', async ({ page }) => {
+    const problems = trackConsole(page);
+    await page.goto('/');
+    const lang = page.getByTestId('speak-lang');
+    const first = await lang.textContent();
+    await expect(lang).not.toHaveText(first!, { timeout: 5000 });
+    const demo = page.getByTestId('phone-demo');
+    // The demo pauses while offscreen (on phones it sits below the fold).
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo).toHaveAttribute('data-scene', 'language');
+    await expect(demo).toHaveAttribute('data-scene', 'speak', { timeout: 6000 });
+    await expect(demo).toHaveAttribute('data-scene', 'question', { timeout: 12_000 });
+    await expect(demo).toHaveAttribute('data-scene', 'results', { timeout: 6000 });
+    // The demo is decorative: hidden from screen readers and not focusable.
+    await expect(demo.locator('[inert]')).toHaveCount(1);
+    expect(problems).toEqual([]);
+  });
+
+  test.describe('reduced motion', () => {
+    test.use({ reducedMotion: 'reduce' });
+    test('everything stays still', async ({ page }) => {
+      await page.goto('/');
+      await expect(page.getByTestId('phone-demo')).toHaveAttribute('data-scene', 'results');
+      const lang = page.getByTestId('speak-lang');
+      await expect(lang).toHaveText('Hindi');
+      await page.waitForTimeout(2500);
+      await expect(lang).toHaveText('Hindi');
+      await expect(page.getByTestId('phone-demo')).toHaveAttribute('data-scene', 'results');
+    });
+  });
+});
+
+test('"Try it right here": one typed sentence → schemes → continue in the app', async ({
+  page,
+  request,
+}) => {
+  const { mock } = await (await request.get('/api/health')).json();
+  test.skip(!mock, 'needs a demo-mode server for deterministic extraction');
+  const problems = trackConsole(page);
+  await page.goto('/');
+  await page
+    .getByTestId('try-input')
+    .fill('Main Sunita hoon, vidhwa hoon, umar 45, BPL card hai, gas connection nahi hai');
+  await page.getByTestId('try-send').click();
+  const result = page.getByTestId('try-result');
+  await expect(result).toBeVisible();
+  await expect(result).toContainText('Sunita');
+  await expect(result).toContainText('विधवा पेंशन');
+  await expect(result).toContainText('उज्ज्वला गैस');
+  await page.getByTestId('try-continue').click();
+  await expect(page).toHaveURL(/\/app$/);
+  // The app picks up the same sentence and goes straight to the first follow-up.
+  await expect(page.getByTestId('followup')).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('bubble-user')).toHaveCount(0);
+  expect(problems).toEqual([]);
 });

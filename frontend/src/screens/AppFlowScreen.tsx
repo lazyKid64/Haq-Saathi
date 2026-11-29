@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { ChatBubble } from '../components/ChatBubble';
 import { ErrorBanner } from '../components/ErrorBanner';
@@ -10,7 +11,7 @@ import { PromptCard } from '../components/PromptCard';
 import { useHealth } from '../hooks/useHealth';
 import { useVoice } from '../hooks/voiceContext';
 import { useI18n } from '../i18n/context';
-import type { LangCode } from '../i18n/languages';
+import { isLangCode, type LangCode } from '../i18n/languages';
 import { formatValue } from '../lib/formatValue';
 import { ApiError, checkEligibility, extract, getSchemes, type PdfField } from '../services/api';
 import {
@@ -75,6 +76,9 @@ export default function AppFlowScreen() {
   const answering = useRef(false);
   const [shikayatFrom, setShikayatFrom] = useState<Step>('speak');
   const firstUtteranceAt = useRef(0);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const handoff = useRef(false);
   const sessionTracked = useRef(false);
 
   // Anonymous counters: one session per page load, once a language is known.
@@ -122,13 +126,16 @@ export default function AppFlowScreen() {
     }
   };
 
-  const onSpeak = async (text: string) => {
+  const onSpeak = (text: string) => speakIn(text, lang);
+
+  /** Extract from one utterance in a given language, then move on. */
+  const speakIn = async (text: string, inLang: LangCode) => {
     if (!firstUtteranceAt.current) firstUtteranceAt.current = Date.now();
     setSaid(text);
     setBusy(true);
     setError(null);
     try {
-      const r = await extract(text, lang, hasAny(profile) ? profile : undefined);
+      const r = await extract(text, inLang, hasAny(profile) ? profile : undefined);
       setProfile(r.profile);
       setConfidence((c) => ({ ...c, ...r.confidence }));
       setTerms((tm) => ({ ...tm, ...r.originalTerms }));
@@ -139,6 +146,20 @@ export default function AppFlowScreen() {
       setBusy(false);
     }
   };
+
+  // Arrived from the landing page's "Try it" card: continue with that sentence.
+  // (Router state lives in memory only; it's cleared so a refresh doesn't resend.)
+  useEffect(() => {
+    const st = location.state as { transcript?: string; lang?: string } | null;
+    if (handoff.current || !st?.transcript) return;
+    handoff.current = true;
+    const l = isLangCode(st.lang) ? st.lang : lang;
+    if (l !== lang) setLang(l);
+    navigate(location.pathname, { replace: true, state: null });
+    setStep('speak');
+    void speakIn(st.transcript, l);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on arrival
+  }, []);
 
   const applyAnswer = (field: ProfileField, a: Answer) => {
     // Ignore double taps while the previous answer is still being processed.

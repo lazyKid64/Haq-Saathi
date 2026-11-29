@@ -292,7 +292,10 @@ function Person({ p, idx }: { p: PersonSpec; idx: number }) {
   };
   const id = `p${idx}`;
   return (
-    <figure className="flex w-[104px] shrink-0 flex-col items-center gap-1 sm:w-[112px] lg:w-[80px]">
+    <figure
+      className="flex w-[104px] shrink-0 flex-col items-center gap-1 sm:w-[112px] lg:w-[80px] motion-safe:animate-bob"
+      style={{ animationDelay: `${(idx % 5) * 0.45}s` }}
+    >
       <span
         lang={p.lang}
         dir={p.dir}
