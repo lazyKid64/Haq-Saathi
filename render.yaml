@@ -7,8 +7,10 @@ services:
     dockerfilePath: ./Dockerfile
     # Closest Render region to India.
     region: singapore
-    # 2 GB RAM: the PDF feature runs a headless Chromium (512 MB plans can run out of memory).
-    plan: standard
+    # Free plan (no card needed): 512 MB, ~0.1 CPU, sleeps after ~15 min idle.
+    # Tested at those limits: ~230 MB used; PDFs work but take ~40 s each.
+    # For faster PDFs, switch to 'starter' or 'standard' (needs a card on file).
+    plan: free
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
@@ -28,3 +30,8 @@ services:
         value: 'true'
       - key: RATE_LIMIT_PER_MIN
         value: '60'
+      # Start Chrome at boot so the first PDF isn't a 2-minute wait on a small plan.
+      - key: PDF_WARMUP
+        value: 'true'
+      - key: PDF_TIMEOUT_MS
+        value: '90000'

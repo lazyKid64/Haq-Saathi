@@ -33,6 +33,8 @@ async function getBrowser(): Promise<Browser> {
   browserPromise = puppeteer.launch({
     executablePath,
     headless: true,
+    // Small hosting plans (e.g. 0.1 CPU) can take well over the 30 s default to start Chrome.
+    timeout: 120_000,
     // Container runs as non-root without user namespaces → no sandbox.
     args: [
       '--no-sandbox',
@@ -49,7 +51,10 @@ async function getBrowser(): Promise<Browser> {
 }
 
 /** Renders self-contained HTML (no network) to an A4 PDF. */
-export async function htmlToPdf(html: string, timeoutMs = 20_000): Promise<Buffer> {
+/** Per-step PDF timeout. Small hosting plans are slow: PDF_TIMEOUT_MS overrides (default 60 s). */
+const PDF_TIMEOUT_MS = Number(process.env.PDF_TIMEOUT_MS) || 60_000;
+
+export async function htmlToPdf(html: string, timeoutMs = PDF_TIMEOUT_MS): Promise<Buffer> {
   const browser = await getBrowser();
   const page = await browser.newPage();
   try {
@@ -62,6 +67,20 @@ export async function htmlToPdf(html: string, timeoutMs = 20_000): Promise<Buffe
     return Buffer.from(pdf);
   } finally {
     await page.close().catch(() => undefined);
+  }
+}
+
+/**
+ * Start Chrome and render one tiny page in the background, so the first person to
+ * download a PDF doesn't wait for Chrome to boot (about 2 minutes on a 0.1-CPU plan).
+ * Never throws.
+ */
+export async function warmUpPdf(): Promise<void> {
+  try {
+    await htmlToPdf('<!doctype html><html><body><p>warm-up</p></body></html>');
+    console.log('PDF renderer ready');
+  } catch (err) {
+    console.warn('PDF warm-up skipped:', (err as Error)?.message);
   }
 }
 
