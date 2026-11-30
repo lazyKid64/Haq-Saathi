@@ -23,7 +23,7 @@ export interface AppDeps {
 export function createApp(config: AppConfig, deps: AppDeps = {}): Express {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 'loopback');
+  app.set('trust proxy', config.trustProxy);
   // gzip text responses (JS, CSS, JSON, SVG): ~3× smaller on slow rural networks.
   // Already-compressed files (fonts, PNGs) and PDFs are left alone by its filter.
   app.use(compression({ threshold: 1024 }));

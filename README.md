@@ -96,6 +96,16 @@ Tap **Microphone** under the mic button to see every microphone the browser can 
 
 On laptops the app is shown inside a portrait phone frame; on phones it is full-screen.
 
+### Deploy on Render
+
+`render.yaml` in this repo is a Render Blueprint (Docker, Singapore region, 2 GB plan, health check, auto-deploy on push).
+
+1. In the Render dashboard: **New → Blueprint**, connect GitHub and pick this repository.
+2. When asked for `LLM_API_KEY`, paste a Gemini key (or leave it empty for demo mode).
+3. **Apply**. The first build takes a few minutes; the app is served over HTTPS at `https://<name>.onrender.com`, so the microphone works on phones.
+
+Every push to `main` redeploys. `TRUST_PROXY=true` makes rate limits apply per visitor behind Render's load balancer.
+
 ### Development
 
 ```bash

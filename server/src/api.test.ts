@@ -2,7 +2,7 @@ import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { createApp } from './app';
-import { loadConfig } from './config';
+import { loadConfig, parseTrustProxy } from './config';
 import { GeminiProvider } from './llm/gemini';
 import { LlmError, type LlmProvider } from './llm/provider';
 import { ConflictSchema, PROFILE_FIELDS, ProfileSchema } from './profile';
@@ -337,6 +337,45 @@ describe('health + rate limit', () => {
     const res = await post();
     expect(res.status).toBe(429);
     expect(res.body).toEqual({ error: 'rate_limited' });
+  });
+
+  it('behind a proxy (TRUST_PROXY=true), each visitor gets their own limit', async () => {
+    const app = createApp({
+      ...loadConfig({ RATE_LIMIT_PER_MIN: '2', TRUST_PROXY: 'true' }),
+      staticDir: '/x',
+    });
+    const post = (ip: string) =>
+      request(app)
+        .post('/api/normalize-answer')
+        .set('X-Forwarded-For', ip)
+        .send({ field: 'age', transcript: '45', lang: 'hi' });
+    expect((await post('203.0.113.1')).status).toBe(200);
+    expect((await post('203.0.113.1')).status).toBe(200);
+    expect((await post('203.0.113.1')).status).toBe(429);
+    // A different visitor through the same proxy is not blocked.
+    expect((await post('203.0.113.2')).status).toBe(200);
+  });
+
+  it('TRUST_PROXY=false ignores X-Forwarded-For (no spoofing a fresh limit)', async () => {
+    const app = createApp({
+      ...loadConfig({ RATE_LIMIT_PER_MIN: '1', TRUST_PROXY: 'false' }),
+      staticDir: '/x',
+    });
+    const post = (ip: string) =>
+      request(app)
+        .post('/api/normalize-answer')
+        .set('X-Forwarded-For', ip)
+        .send({ field: 'age', transcript: '45', lang: 'hi' });
+    expect((await post('203.0.113.1')).status).toBe(200);
+    expect((await post('203.0.113.9')).status).toBe(429);
+  });
+
+  it('parses TRUST_PROXY', () => {
+    expect(parseTrustProxy(undefined)).toBe('loopback');
+    expect(parseTrustProxy('true')).toBe(true);
+    expect(parseTrustProxy('false')).toBe(false);
+    expect(parseTrustProxy('1')).toBe(1);
+    expect(parseTrustProxy('loopback, 10.0.0.0/8')).toBe('loopback, 10.0.0.0/8');
   });
 });
 

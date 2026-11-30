@@ -1,0 +1,30 @@
+# Render Blueprint: deploys Haq Saathi from this repo's Dockerfile.
+# In Render: New → Blueprint → pick this repo → paste the Gemini key when asked → Apply.
+services:
+  - type: web
+    name: haq-saathi
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    # Closest Render region to India.
+    region: singapore
+    # 2 GB RAM: the PDF feature runs a headless Chromium (512 MB plans can run out of memory).
+    plan: standard
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: '8080'
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      # Secret: Render asks for it on the first deploy; never commit it.
+      # Leave it empty to run in demo (rule-based) mode.
+      - key: LLM_API_KEY
+        sync: false
+      # Render's load balancer passes the visitor's IP in X-Forwarded-For, so rate
+      # limits apply per visitor instead of to everyone at once.
+      - key: TRUST_PROXY
+        value: 'true'
+      - key: RATE_LIMIT_PER_MIN
+        value: '60'
