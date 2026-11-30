@@ -55,7 +55,11 @@ function micShim() {
 
 async function setup(viewport) {
   const browser = await chromium.launch({
-    args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
+    // GPU=hw: draw with the real graphics card (software drawing left half-painted
+    // shadow tiles during scrolls, seen as black streaks).
+    args: process.env.GPU === 'hw'
+      ? ['--autoplay-policy=no-user-gesture-required', '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization']
+      : ['--autoplay-policy=no-user-gesture-required', '--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'],
   });
   const context = await browser.newContext({
     viewport,
@@ -115,6 +119,57 @@ async function landing() {
   await sleep(1500);
   mark('end');
   await cdp.send('Page.stopScreencast');
+  await browser.close();
+}
+
+/**
+ * Landing, captured frame by frame: scroll one step, wait until the page has fully
+ * painted, then screenshot. (Live screencast caught half-painted shadow tiles during
+ * the scroll, which showed up as black streaks.) Frames get 30 fps timestamps, and
+ * the page's CSS animations are slowed to match the slower capture.
+ */
+async function landingStepped() {
+  const { browser, page, cdp } = await setup({ width: 1280, height: 720 });
+  await page.goto(BASE + '/');
+  await page.waitForSelector('[data-testid="living-bg"] canvas', { timeout: 20000 }).catch(() => {});
+  await sleep(2500);
+  const settle = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30)))));
+  // Measure how long one captured frame takes, then slow the page's animations to match.
+  let n = 0;
+  const shot = async () => {
+    const file = `f${String(n).padStart(6, '0')}.jpg`;
+    await page.screenshot({ path: path.join(OUT, 'frames', file), type: 'jpeg', quality: 90 });
+    frames.push({ file, t: n / 30 });
+    n++;
+  };
+  const t0 = Date.now();
+  for (let i = 0; i < 10; i++) {
+    await settle();
+    await shot();
+  }
+  const perFrame = (Date.now() - t0) / 10 / 1000;
+  const rate = Math.min(1, 1 / 30 / perFrame);
+  await cdp.send('Animation.enable');
+  await cdp.send('Animation.setPlaybackRate', { playbackRate: rate });
+  console.log(`capture ${(perFrame * 1000).toFixed(0)} ms/frame → animations at ${rate.toFixed(2)}x`);
+  marks.push({ name: 'start', t: 0 });
+  for (let i = 0; i < 80; i++) {
+    await settle();
+    await shot(); // hold on the hero (~3 s with the first 10)
+  }
+  const total = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  const steps = 32 * 30; // 32 s of steady scroll
+  for (let i = 1; i <= steps; i++) {
+    await page.evaluate((v) => window.scrollTo(0, v), Math.round((total * i) / steps));
+    await settle();
+    await shot();
+  }
+  marks.push({ name: 'bottom', t: n / 30 });
+  for (let i = 0; i < 40; i++) {
+    await settle();
+    await shot();
+  }
+  marks.push({ name: 'end', t: n / 30 });
   await browser.close();
 }
 
@@ -260,6 +315,51 @@ async function app() {
 }
 
 /** Complaint as its own conversation: the app asks district and village. */
+/** Murugan, a farmer, uses the app in Tamil (language diversity). */
+async function tamil() {
+  const { browser, page, cdp, startCapture } = await setup({ width: 1280, height: 720 });
+  const tid = (id) => page.getByTestId(id);
+  await page.addInitScript(() => localStorage.setItem('hs.mic', 'earbuds'));
+  await page.goto(BASE + '/app');
+  await tid('lang-ta').waitFor();
+  await sleep(1500);
+  await startCapture();
+  mark('start');
+  await sleep(1200);
+  await tid('lang-ta').click();
+  mark('tamil');
+  await tid('input-bar').waitFor();
+  await sleep(1500);
+  await speak(page, 't01_story');
+  await tid('mic-button').click();
+  mark('speak');
+  const f = tid('followup');
+  const r = tid('result-banner');
+  await f.or(r).first().waitFor({ timeout: 60000 });
+  mark('followup');
+  const ans = { is_income_tax_payer: 'no', is_govt_employee: 'no', is_rural: 'yes', has_bpl_card: 'no', has_ration_card: 'yes', has_lpg_connection: 'yes', has_bank_account: 'yes', has_aadhaar: 'yes' };
+  for (let i = 0; i < 12; i++) {
+    await f.or(r).first().waitFor({ timeout: 30000 });
+    if (await r.isVisible()) break;
+    const field = await f.getAttribute('data-field');
+    await sleep(1100);
+    const yes = page.getByTestId('yes-button');
+    if (await yes.isVisible().catch(() => false)) {
+      if ((ans[field] ?? 'no') === 'yes') await yes.click();
+      else await tid('no-button').click();
+    } else {
+      await page.locator('[data-testid^="choice-"]').first().click();
+    }
+    await page.locator(`[data-testid="followup"][data-field="${field}"]`).waitFor({ state: 'detached', timeout: 30000 });
+  }
+  await r.waitFor({ timeout: 30000 });
+  mark('results');
+  await sleep(5000);
+  mark('end');
+  await cdp.send('Page.stopScreencast');
+  await browser.close();
+}
+
 async function complaint() {
   const { browser, page, cdp, startCapture } = await setup({ width: 1280, height: 720 });
   const tid = (id) => page.getByTestId(id);
@@ -322,8 +422,10 @@ async function complaint() {
 (async () => {
   try {
     if (WHICH === 'landing') await landing();
+    else if (WHICH === 'landing-stepped') await landingStepped();
     else if (WHICH === 'app') await app();
     else if (WHICH === 'complaint') await complaint();
+    else if (WHICH === 'tamil') await tamil();
     else throw new Error('usage: node record.cjs landing|app|complaint');
   } finally {
     fs.writeFileSync(path.join(OUT, 'frames.json'), JSON.stringify(frames));

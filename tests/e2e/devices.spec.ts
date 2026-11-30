@@ -138,6 +138,12 @@ test.describe('microphone choice and backup voice engine', () => {
 
     await page.getByTestId('mic-button').click();
     await expect(page.getByTestId('mic-level')).toBeVisible({ timeout: 10_000 });
+    // Stop only once the recorder has actually heard the "voice" (busy machines lag).
+    await expect
+      .poll(async () => Number(await page.getByTestId('mic-level').getAttribute('aria-valuenow')), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThan(10);
     await page.waitForTimeout(300);
     await page.getByTestId('mic-button').click();
     await expect(page.getByTestId('bubble-user')).toBeVisible({ timeout: 15_000 });
@@ -235,6 +241,12 @@ test.describe('landing page voice + buttons', () => {
     await page.getByTestId('try-mic').click();
     await expect(page.getByTestId('try-note')).toContainText('backup');
     await expect(page.getByTestId('try-level')).toBeVisible();
+    // Stop only once the recorder has actually heard the "voice" (busy machines lag).
+    await expect
+      .poll(async () => Number(await page.getByTestId('try-level').getAttribute('aria-valuenow')), {
+        timeout: 10_000,
+      })
+      .toBeGreaterThan(10);
     await page.waitForTimeout(400);
     await page.getByTestId('try-mic').click(); // stop → transcribe → extract
     await expect(page.getByTestId('try-result')).toBeVisible({ timeout: 15_000 });

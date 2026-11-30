@@ -35,7 +35,7 @@ function PhoneSkeleton() {
 
 const REPO = 'https://github.com/lazyKid64/Haq-Saathi';
 /** YouTube demo — set when the video is published. */
-const DEMO_URL = '#';
+const DEMO_URL = 'https://youtu.be/5sGNAeSFT1M';
 
 function Container({
   children,
@@ -172,6 +172,8 @@ export default function LandingScreen() {
                 </Link>
                 <a
                   href={DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-testid="demo-link"
                   className="inline-flex min-h-[56px] min-w-0 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-ink/80 bg-white px-4 text-base font-bold text-ink hover:bg-stone sm:min-h-[60px] sm:flex-none sm:gap-2.5 sm:px-7 sm:text-lg"
                 >

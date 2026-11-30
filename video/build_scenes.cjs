@@ -76,7 +76,7 @@ const intro = `<template>
 `;
 fs.writeFileSync(path.join(P, 'compositions', 'intro.html'), intro);
 
-// ---------------- outro (12.5 s) ----------------
+// ---------------- outro (11.5 s) ----------------
 const THANKS = [
   ['धन्यवाद', 'Hindi', 'Mukta'],
   ['Thank you', 'English', 'Mukta'],
@@ -112,7 +112,7 @@ const outro = `<template>
   .ty .l { margin-top: 6px; font-size: 28px; font-weight: 600; color: #57534e; }
   #link { position: absolute; left: 0; top: 960px; width: 1920px; text-align: center; font-size: 34px; font-weight: 600; color: #44403c; opacity: 0; }
 </style>
-<div id="root" data-composition-id="outro" data-start="0" data-duration="12.5" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="outro" data-start="0" data-duration="11.5" data-width="1920" data-height="1080">
   <img id="bg" src="assets/img/bg.png" alt="">
   ${map('omap', 'map')}
   <div id="slogan">बोलिए। अपना हक़ पाइए।</div>
@@ -129,7 +129,7 @@ const outro = `<template>
     .fromTo('#sub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, 1.1)
     .fromTo('.ty', { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.5)', stagger: 0.22 }, 3.6)
     .fromTo('#link', { opacity: 0 }, { opacity: 1, duration: 0.8 }, 7.4)
-    .to(['#slogan', '#sub', '#grid', '#link', '#omap'], { opacity: 0, duration: 0.6, ease: 'power1.in' }, 11.9);
+    .to(['#slogan', '#sub', '#grid', '#link', '#omap'], { opacity: 0, duration: 0.6, ease: 'power1.in' }, 10.9);
   window.__timelines = window.__timelines || {};
   window.__timelines['outro'] = tl;
 </script>

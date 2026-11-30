@@ -20,7 +20,7 @@
 
 > 📽️ Demo video: _link coming soon_
 >
-> _Screenshots / GIF: add `docs/demo.gif` here._
+> ▶ **Demo video (2:58):** https://youtu.be/5sGNAeSFT1M
 
 ## What it does
 

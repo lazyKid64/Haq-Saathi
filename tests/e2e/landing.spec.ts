@@ -48,7 +48,10 @@ test('all links work', async ({ page, request }) => {
     } else if (href.startsWith('/')) {
       expect((await request.get(href)).status(), href).toBe(200);
     } else {
-      expect(href).toBe('https://github.com/lazyKid64/Haq-Saathi');
+      // The only external links: the code and the demo video.
+      expect(['https://github.com/lazyKid64/Haq-Saathi', 'https://youtu.be/5sGNAeSFT1M']).toContain(
+        href,
+      );
     }
   }
   // Nav anchor scrolls to the section.
